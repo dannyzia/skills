@@ -1,0 +1,148 @@
+/* Industrial sci-fi: the palette, the two type voices and the parts every sheet shares. Copy it beside piece.html with
+   industrial-tech.js AND the fonts/ folder (Chakra Petch, SIL Open Font License, its licence beside it). The kit's
+   face: <html data-fonts="jetbrains-mono">.
+
+   Sizes here are CSS px on the template's canvas; industrial-tech.md gives each as a share of the width (W), so on
+   another canvas scale them by the ratio of the widths. Everything is placed with
+   left/top/width/height in px. Nothing is see-through, blurred, shadowed, rounded or grained: the set is dead-flat
+   digital fills with vector-crisp edges. */
+
+@font-face { font-family: "Chakra Petch"; src: url(fonts/ChakraPetch-Bold.ttf) format("truetype"); font-weight: 100 900; }
+
+print-canvas {
+  /* the greys: neutral, each a step of 7 to 15 levels over the last. A dark sheet's ground is --ground */
+  --ground: #161616;     /* oklch(0.200 0 0): the ground on 8 of 11 */
+  --g1: #1d1d1d;         /* a panel one step up (0.231) */
+  --g2: #262626;         /* ghost type's step on the ground (0.268); hatch lines on the ground */
+  --g3: #2d2d2d;         /* a panel (0.298) */
+  --g4: #353533;         /* a panel (0.328) */
+  --g5: #3d3d3c;         /* a button's square (0.364) */
+  --g6: #444442;         /* the band that carries giant white letters (0.386) */
+  --mid: #818183;        /* a giant code's mid-grey tone (0.604); grey codes and labels */
+  --label: #7c7c7c;      /* small grey type on the ground */
+  --pale: #dedbd6;       /* oklch(0.892 0.008 81): the pale warm panel, a half-pale sheet's ground */
+  --white: #ffffff;      /* type, the giant code, small squares: never a panel */
+  --orange: #ff973e;     /* oklch(0.771 0.159 57): the one hue. Never #E5701B, safety orange or a second accent */
+  --ink: #161616;        /* type and lines on orange or on the pale panel */
+  color: var(--white);
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-synthesis: none; font-kerning: normal;
+}
+print-canvas * { box-sizing: border-box; }
+
+/* ---- type: two voices ---- */
+/* THE GIANT CODE: 2 to 4 characters (a number, initials, a code), Chakra Petch Bold, capitals 0.705 of the size.
+   Size it from the cap you want: font-size = cap / 0.705 (cap 18 to 22% W: 276 to 337 px). Tight: letters 8 to 13% of
+   the cap apart. Its tone is one class: white (default), .grey, .ghost (one step off what it sits on: set --on), .dark
+   (on orange or pale), .outline (a 2 px line one step off the ground, filled with the ground). The
+   largest giant is white or .dark (7 of 9); .grey/.mid only turned or as a smaller second half, .ghost/.outline only
+   behind a white giant or under a drawing (industrial-tech.md, step 3). Something breaks it into shapes: upright, it stays whole
+   on the sheet under a card over part of two letters, a drawing or type across it, or a hatch band behind it; only a
+   turned giant (.it-turn) runs off the trim or under a seam mid-letter */
+.it-giant { position: absolute; font-family: "Chakra Petch"; font-weight: 700; line-height: 0.74; letter-spacing: -0.02em;
+            text-transform: uppercase; white-space: nowrap; color: var(--white);
+            font-variant-numeric: lining-nums tabular-nums; }
+.it-giant.grey { color: #454545; }                       /* L 0.39 on the ground */
+.it-giant.mid { color: var(--mid); }                     /* L 0.60 on a #2d2d2f panel */
+.it-giant.ghost { color: var(--g2); }                    /* ΔL 0.07. On a panel, two grey steps up (one
+                                                            step is ΔL 0.03 to 0.04, under the set's 0.05) */
+.it-giant.dark { color: var(--ink); }                    /* a numeral on the orange card, a word on the pale ground */
+.it-giant.outline { color: var(--ground); -webkit-text-stroke: 4px #3a3a3a; paint-order: stroke fill; }
+/* .outline: the fill covers the stroke's inner half, so a 4 px stroke shows the 2 px line (a 2 px stroke
+   showed 1 px at #2e2e2e and read as "too faint", "barely visible"); #3a3a3a is ΔL 0.13 */
+/* THE WIDE TITLE: a title at a top corner may be Chakra Petch, cap 4.5
+   to 6.5% W (font-size 69 to 100 px), 2 lines, set tight. Everywhere else the title is the mono below */
+.it-title.wide { font-family: "Chakra Petch"; font-weight: 700; letter-spacing: -0.01em; line-height: 0.86; }
+.it-title.light { font-weight: 500; }    /* the light weight; the default is 700 */
+
+/* THE MONO: every other line, in capitals at JetBrains Mono's own advance (never tracked out), flush left.
+   .it-title  the title: cap 2.3 to 4.8% W (font-size 34 to 71 px; JetBrains Mono's capitals are 0.73 of the size),
+              weight 700, or 500 (.light), two short lines (three with a code line on top). Every block but a list is set tight: its lines 1.14 to
+              1.65 caps apart (median 1.34), which is line-height 0.83 to 1.2 (0.98 here); never 1.3 or more
+   .it-list   a short stacked list, 2 to 5 lines of one or two words: cap 1.3 to 2.4% W (19 to 36 px), weight 700,
+              its lines 1.9 to 2.2 caps apart; the active item in orange with a dash before it (.on); a menu counts
+              its items in a tiny grey superscript AFTER each word, ITEM<span class="it-num">01.</span> (cap 0.4 to
+              0.73% W). A render sheet's block is 2 or 3 lines and has no numbers
+   .it-small  a short block of 1 to 3 lines: cap 0.9 to 1.6% W (13 to 24 px), weight 500
+   .it-code   the tiny codes: the subject's designations in the set's form (letters and digits joined by a dot, dash
+              or slash; the set's own AR.01, FR-02 are the source's), often after a square bullet (it-sq.org), hung on
+              a rule, a header or a panel's top or foot, never a value with its unit and never in three corners: cap
+              0.27 to 0.8% W (4 to 12 px), weight 500, white or grey; they read as texture on a phone, and that is
+              right */
+.it-title, .it-list, .it-small, .it-code { position: absolute; font-family: "JetBrains Mono"; text-transform: uppercase;
+            letter-spacing: 0; white-space: nowrap; font-variant-ligatures: none; }
+.it-title { font-weight: 700; font-size: 52px; line-height: 0.98; }
+.it-list  { font-weight: 700; font-size: 26px; line-height: 1.55; }
+.it-list .on { color: var(--orange); }
+.it-list .on::before { content: "\2013\00a0"; }
+.it-small { font-weight: 500; font-size: 17px; line-height: 0.98; }
+.it-code  { font-weight: 500; font-size: 8px; line-height: 0.98; }
+.it-code.grey, .it-small.grey { color: var(--label); }
+.it-num   { font-size: 0.36em; vertical-align: 1.3em; color: var(--label); margin-left: 0.6em; font-weight: 500; }
+/* the menu's 01. 02.: after the word, its capitals' top on the word's (NEWS 01.) */
+.on-orange, .on-pale { color: var(--ink); }
+.org { color: var(--orange); }
+/* a line turned to read up the sheet (bottom to top), as on 5 of 11: put it on the element, then place its box */
+.it-turn { transform: rotate(-90deg); transform-origin: left top; }
+
+/* ---- surfaces: opaque, flat, square to the sheet ---- */
+.it-panel { position: absolute; background: var(--g1); overflow: hidden; }
+.it-panel.g2 { background: var(--g2); } .it-panel.g3 { background: var(--g3); } .it-panel.g4 { background: var(--g4); }
+.it-panel.g6 { background: var(--g6); } .it-panel.pale { background: var(--pale); color: var(--ink); }
+.it-panel.orange { background: var(--orange); color: var(--ink); }
+.it-panel.ground { background: var(--ground); }
+/* a corner cut at 45 degrees (a tab, a card): --cut is its size; .tr cuts the top right only, .br the bottom right */
+.it-cut { clip-path: polygon(0 0, calc(100% - var(--cut, 14px)) 0, 100% var(--cut, 14px), 100% 100%, 0 100%); }
+.it-cut.br { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut, 14px)), calc(100% - var(--cut, 14px)) 100%, 0 100%); }
+.it-cut.both { clip-path: polygon(var(--cut, 14px) 0, 100% 0, 100% calc(100% - var(--cut, 14px)), calc(100% - var(--cut, 14px)) 100%, 0 100%, 0 var(--cut, 14px)); }
+/* a hard offset shadow, no blur, as a card casts on a white giant: the only shadow the look has, and only on a
+   light surface (the white giant, a pale panel); on a dark panel a card casts none ("a heavy black offset") */
+.it-offset { box-shadow: 10px 10px 0 0 #0f0f0f; }
+/* .it-cut's clip-path removes .it-offset's shadow: for a cut card's shadow, put a .it-shade panel of the same size and
+   cut 10 px right and 10 px down, before the card in the page */
+.it-shade { position: absolute; background: #0f0f0f; }
+
+/* ---- patterns: the set's only texture (industrial-tech.js draws them crisp) ----
+   .it-hatch    45 degree lines (data-gap 2.2 px apart, data-line 1.1 px), in --tone: a step lighter than the block it
+                lies on (#2a2a2a on the ground, white or a paler orange on orange, white over a render; the ground on
+                pale). A block, a band, a column, a counter's fill. A band that meets type lies BEHIND it: put it before
+                the giant or the word in the page, so the letters stay whole in front, from inside
+                the first letter to 1 to 3% W past the last, about a quarter of the cap tall
+   .it-dots     square dots (data-size 2 px, data-gap 9 px) in --tone, under 5% cover: a field or a column
+   .it-stripes  hazard stripes: white and the ground, equal widths (data-w 26 px), at 45 degrees, a block at an edge */
+.it-hatch, .it-dots, .it-stripes { position: absolute; }
+.it-hatch { --tone: #2a2a2a; }
+.it-dots { --tone: #2e2e2e; }
+
+/* ---- interface marks (industrial-tech.js), each saying something true about the sheet ----
+   <it-bar value="0.4" w="180" h="6">         a progress bar: orange share on a --g4 track (.white: white then orange)
+   <it-btn dir="right" size="34">             a chevron button: an orange chevron on a --g5 square
+   <it-ring n="02" size="33">                 a callout: a 3 px orange ring filled with the ground, a white mono number
+                                              (33 px), dark on a pale band too
+   <it-plus size="14">                        a plus mark, 2 px, in the current colour: on a block, a cell, a hatch or a
+                                              letter, never loose on the ground; none on a render sheet
+   <it-sq size="5">                           a tiny white square, 3 to 6 px, alone on the ground: at the grid's points, a
+                                              panel's or an empty box's corners, a rule's end (2 to 13 a dark sheet);
+                                              .org with size 5 to 10: an orange bullet before a code (7 of 11)
+   <it-icon kind="circle-arrow" size="17">    a small line icon, 9 to 18 px, white or grey (style color): circle-arrow
+                                              (dir right/left/up/down), cube, diamond, globe, x (a close box). 7 of the
+                                              8 dark sheets with panels carry one or more
+   <it-axis len="160" dir="down" angle="30">  a dashed construction axis ending in an arrowhead, turned by angle
+   <it-rule w="120" h="6">                    a short thick rule under a title (white, or .org); with height 2px and a
+                                              grey (background:#464646) a header's hairline along the top, carrying a
+                                              bar, codes, an icon or a white square */
+it-bar, it-btn, it-ring, it-plus, it-sq, it-axis, it-rule, it-icon { position: absolute; display: block; }
+it-sq { background: var(--white); }
+it-sq.org { background: var(--orange); }
+it-icon { color: var(--white); }
+it-rule { background: var(--white); }
+it-rule.org { background: var(--orange); }
+
+/* ---- pictures ----
+   A render from industrial-tech-pictures.md: an <img class="it-pic"> in a panel (the panel's overflow cuts it) or full bleed.
+   A line drawing from lines.py: <div class="it-lines" style="--src:url(pic/x-lines.png)"> coloured by `color`, and
+   its one orange part <div class="it-fill" style="--src:url(pic/x-fill.png)">, both at the same box. */
+.it-pic { position: absolute; display: block; object-fit: cover; }
+.it-lines, .it-fill { position: absolute; -webkit-mask-image: var(--src); mask-image: var(--src);
+                      -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.it-lines { background: currentColor; color: #8a8a8a; }
+.it-fill { background: var(--orange); }

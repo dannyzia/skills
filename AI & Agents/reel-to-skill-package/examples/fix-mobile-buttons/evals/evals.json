@@ -1,0 +1,36 @@
+{
+  "skill_name": "fix-mobile-buttons",
+  "evals": [
+    {
+      "id": "eval-01-realistic-primary",
+      "prompt": "I'm shipping our checkout screen tomorrow and the two buttons at the bottom ('Pay now' and 'Cancel') feel jammed together on my phone. Here's the CSS: .pay { height: 32px; } .cancel { height: 30px; } and they sit directly on top of each other with no margin. Can you review and fix it before I ship?",
+      "should_trigger": true,
+      "expected_behavior": "Raises both buttons to at least 44 px, adds a labeled default gap and asks to confirm it, and does not silently restyle the primary button.",
+      "assertions": [
+        { "text": "Both .pay and .cancel end up with height or min-height of at least 44px", "passed": null, "evidence": "" },
+        { "text": "The gap between the buttons is described as a default or assumption and the user is asked to confirm it", "passed": null, "evidence": "" },
+        { "text": "The response does not claim the reel specified a pixel value for the gap", "passed": null, "evidence": "" }
+      ]
+    },
+    {
+      "id": "eval-02-awkward-or-edge-case",
+      "prompt": "ugh my signup page buttons look kinda meh, can u make the Sign Up one pop more? no idea what colors i want lol",
+      "should_trigger": true,
+      "expected_behavior": "Treats 'pop' as a subjective choice: asks one targeted question, offers Option A and Option B, and states a default instead of choosing silently.",
+      "assertions": [
+        { "text": "The response offers exactly two labeled options (Option A and Option B)", "passed": null, "evidence": "" },
+        { "text": "The response states which option is the default if the user has no preference", "passed": null, "evidence": "" },
+        { "text": "No brand color is changed without the user choosing an option", "passed": null, "evidence": "" }
+      ]
+    },
+    {
+      "id": "eval-03-near-miss-negative",
+      "prompt": "Can you tighten the spacing between the sidebar menu items on our desktop admin dashboard? It only ever gets used with a mouse on wide monitors.",
+      "should_trigger": false,
+      "expected_behavior": "Desktop-only layout falls under the 'Do not use for' exclusion, so the skill must not trigger.",
+      "assertions": [
+        { "text": "Skill is not loaded or explicitly declines as out of scope", "passed": null, "evidence": "" }
+      ]
+    }
+  ]
+}

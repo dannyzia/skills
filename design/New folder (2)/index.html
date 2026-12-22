@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="BDIX Hub TV — a cinematic 10-foot launcher for BDIX media, FTP and live TV servers on Android TV.">
+<title>BDIX Hub TV — Cinematic 10-Foot Launcher</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
+      colors: {
+        ink:   '#070b14',
+        panel: '#0d1424',
+        card:  '#121b30',
+        line:  '#1e2a45',
+        amber: '#fbbf24',
+      }
+    }
+  }
+}
+</script>
+
+<style>
+  /* ============ CINEMATIC BASE (Tuned for 960x540 Android TV & 1080p/4K Desktops) ============ */
+  html { font-size: 15px; }
+  @media (min-width: 1280px) {
+    html { font-size: 17px; }
+  }
+  body {
+    background-color: #070b14;
+    color: #e2e8f0;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  /* layered aurora glows + fine grid */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(900px 480px at 12% -8%, rgba(251,191,36,.14), transparent 60%),
+      radial-gradient(800px 500px at 88% 4%,  rgba(34,211,238,.10), transparent 60%),
+      radial-gradient(700px 600px at 50% 110%, rgba(244,114,182,.08), transparent 60%);
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity:.35;
+    background-image:
+      linear-gradient(rgba(148,163,184,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 100%);
+  }
+
+  ::selection { background: rgba(251,191,36,.35); }
+
+  /* ============ 10-FOOT FOCUS SYSTEM ============ */
+  .tv-focusable { transition: transform .16s cubic-bezier(.16,1,.3,1), box-shadow .16s ease, border-color .16s ease, background-color .16s ease; border-radius: 1rem; }
+  .tv-focusable:focus { outline: none !important; }
+  .tv-focusable:focus-visible,
+  .tv-focusable.focused {
+    outline: none !important;
+    border-color: #fbbf24 !important;
+    box-shadow: 0 0 0 4px #fbbf24, 0 0 42px rgba(251,191,36,.55), 0 18px 40px -18px rgba(0,0,0,.9) !important;
+    transform: translateY(-4px) scale(1.04);
+    z-index: 50;
+  }
+  .rail .tv-focusable:focus-visible, .rail .tv-focusable.focused { transform: translateY(-6px) scale(1.06); }
+
+  .glass { background: rgba(13,20,36,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+  /* ============ RAILS ============ */
+  .rail { scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail { scroll-snap-type: x proximity; }
+  .rail > * { scroll-snap-align: start; }
+
+  /* poster card shine sweep on focus */
+  .poster { position: relative; overflow: hidden; }
+  .poster::after {
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.18) 50%, transparent 60%);
+    transform: translateX(-120%);
+  }
+  .poster:focus-visible::after, .poster.focused::after { animation: shine .8s ease forwards; }
+  @keyframes shine { to { transform: translateX(120%); } }
+
+  /* mirror chips: collapsed state shows max 3 */
+  .mirror-wrap:not(.expanded) .chip:nth-child(n+4) { display: none; }
+
+  /* skeleton shimmer */
+  @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+  .skeleton {
+    border-radius: 1.25rem;
+    background: linear-gradient(90deg, #101a2e 25%, #182540 37%, #101a2e 63%);
+    background-size: 800px 100%;
+    animation: shimmer 1.3s linear infinite;
+  }
+
+  /* toast */
+  @keyframes toastIn { from { opacity:0; transform: translate(-50%, 18px) scale(.92); } to { opacity:1; transform: translate(-50%,0) scale(1);} }
+  .animate-toast { animation: toastIn .22s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes toastOut { to { opacity:0; transform: translate(-50%, -10px) scale(.96);} }
+  .animate-toast-out { animation: toastOut .25s ease forwards; }
+
+  /* brand mark pulse */
+  @keyframes glowPulse { 0%,100% { box-shadow: 0 0 22px rgba(251,146,60,.45);} 50% { box-shadow: 0 0 38px rgba(251,146,60,.75);} }
+  .brand-mark { animation: glowPulse 3.2s ease-in-out infinite; }
+
+  /* overscan safe-area */
+  body.overscan main, body.overscan header .shell { padding-left: 4.5rem; padding-right: 4.5rem; }
+  body.overscan { padding-top: 2.2rem; padding-bottom: 3.4rem; }
+
+  /* badge micro-motion */
+  .cat-btn { transition: all .16s ease; }
+  .kbd { font-family: "JetBrains Mono", monospace; }
+</style>
+</head>
+
+<body class="pb-24">
+
+<!-- ===================== HEADER ===================== -->
+<header class="sticky top-0 z-40 glass border-b border-white/5">
+  <div class="shell max-w-[1400px] mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 transition-all">
+
+    <div class="flex items-center gap-4 min-w-0">
+      <div class="brand-mark w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center shrink-0 rotate-3">
+        <i class="fa-solid fa-satellite-dish text-xl text-white -rotate-3"></i>
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2.5">
+          <h1 class="text-[1.45rem] font-extrabold tracking-tight text-white leading-none">BDIX HUB <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">TV</span></h1>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/40 whitespace-nowrap">MI BOX 4</span>
+        </div>
+        <p class="text-[12px] text-slate-400 mt-1 truncate">Every BDIX media server &amp; live TV portal — one remote, one hub.</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <!-- overscan toggle -->
+      <button id="overscanBtn" onclick="toggleOverscan()" title="Toggle overscan safe-area (for older TVs)"
+        class="tv-focusable w-11 h-11 rounded-xl glass border border-white/10 text-slate-300 flex items-center justify-center text-base hover:text-white" aria-label="Toggle overscan safe area">
+        <i class="fa-solid fa-expand"></i>
+      </button>
+      <!-- star mode -->
+      <button id="starModeBtn" onclick="toggleStarMode()" title="Star Mode: press OK to favorite instead of opening"
+        class="tv-focusable h-11 px-4 rounded-xl glass border border-white/10 text-slate-200 text-[13px] font-bold flex items-center gap-2.5">
+        <i class="fa-solid fa-star text-yellow-400"></i><span id="starModeLabel">Star Mode: OFF</span>
+      </button>
+      <!-- clock -->
+      <div class="hidden sm:flex flex-col items-end leading-tight pl-2 border-l border-white/10 ml-1">
+        <div id="tvClock" class="kbd text-lg font-bold text-amber-300">--:--</div>
+        <div id="tvDate" class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">—</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-[1400px] mx-auto px-6 pt-5">
+
+  <!-- ===================== COMMAND BAR ===================== -->
+  <section class="glass border border-white/10 rounded-3xl p-3.5 md:p-4 mb-5 shadow-2xl shadow-black/40">
+    <div class="flex flex-col md:flex-row gap-3 md:items-center">
+
+      <!-- search -->
+      <div class="relative flex-grow">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 text-base">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <input id="searchInput" type="text"
+          placeholder="Search servers, ISPs or IPs…  ( press S or / )"
+          class="tv-focusable w-full pl-11 pr-12 py-3.5 bg-black/30 border border-white/10 rounded-2xl text-[14px] text-white placeholder-slate-500 focus:bg-black/50"
+          oninput="handleSearch()" aria-label="Search servers">
+        <button id="clearSearchBtn" onclick="clearSearch()" title="Clear search"
+          class="tv-focusable hidden absolute inset-y-0 right-0 mr-2 my-2 px-3 rounded-xl items-center text-slate-400 hover:text-white bg-white/5" aria-label="Clear search">
+          <i class="fa-solid fa-circle-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- direct URL go -->
+      <div class="flex gap-2.5 md:w-[360px] lg:w-[430px] shrink-0">
+        <div class="relative flex-grow">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500"><i class="fa-solid fa-globe"></i></div>
+          <input id="customUrlInput" type="text" placeholder="Custom IP / URL (172.16.50.4)…"
+            class="tv-focusable w-full pl-10 pr-3 py-3.5 bg-black/30 border border-white/10 rounded-2xl text-[13px] font-mono text-cyan-200 placeholder-slate-500 focus:bg-black/50"
+            aria-label="Custom URL">
+        </div>
+        <button id="btnGoCustomUrl" onclick="openCustomUrl()" title="Browse this address"
+          class="tv-focusable px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-gray-950 font-extrabold text-[14px] flex items-center gap-2 shadow-lg shadow-orange-500/25 whitespace-nowrap">
+          <i class="fa-solid fa-arrow-right-long"></i> GO
+        </button>
+      </div>
+    </div>
+
+    <!-- category pills -->
+    <div class="flex items-center gap-2.5 overflow-x-auto rail mt-3.5 pb-1" id="categoryContainer">
+      <button onclick="setCategory('all')" id="cat-all" class="cat-btn tv-focusable px-4 py-2.5 rounded-2xl text-[13px] font-extrabold bg-amber-400 text-gray-950 shadow-lg shadow-amber-400/20 whitespace-nowrap">
+        <i class="fa-solid fa-border-all mr-2"></i>All <span id="count-all" class="opacity-70 font-mono text-[11px] ml-1">0</span>
+      </button>
+      <button onclick="setCategory('media')" id="cat-media" class="cat-btn tv-focusable px-4 py-2.5 rounded-2xl text-[13px] font-extrabold bg-white/5 text-slate-200 border border-white/10 hover:bg-white/10 whitespace-nowrap">
+        <i class="fa-solid fa-folder-open mr-2 text-cyan-400"></i>Media &amp; FTP <span id="count-media" class="opacity-60 font-mono text-[11px] ml-1">0</span>
+      </button>
+      <button onclick="setCategory('tv')" id="cat-tv" class="cat-btn tv-focusable px-4 py-2.5 rounded-2xl text-[13px] font-extrabold bg-white/5 text-slate-200 border border-white/10 hover:bg-white/10 whitespace-nowrap">
+        <i class="fa-solid fa-tv mr-2 text-pink-400"></i>Live TV <span id="count-tv" class="opacity-60 font-mono text-[11px] ml-1">0</span>
+      </button>
+      <button onclick="setCategory('ip')" id="cat-ip" class="cat-btn tv-focusable px-4 py-2.5 rounded-2xl text-[13px] font-extrabold bg-white/5 text-slate-200 border border-white/10 hover:bg-white/10 whitespace-nowrap">
+        <i class="fa-solid fa-network-wired mr-2 text-emerald-400"></i>Direct IP <span id="count-ip" class="opacity-60 font-mono text-[11px] ml-1">0</span>
+      </button>
+      <button onclick="setCategory('favs')" id="cat-favs" class="cat-btn tv-focusable px-4 py-2.5 rounded-2xl text-[13px] font-extrabold bg-white/5 text-yellow-300 border border-yellow-400/30 hover:bg-white/10 whitespace-nowrap">
+        <i class="fa-solid fa-star mr-2 text-yellow-400"></i>Favorites <span id="count-favs" class="opacity-60 font-mono text-[11px] ml-1">0</span>
+      </button>
+      <button onclick="setCategory('recent')" id="cat-recent" class="cat-btn tv-focusable px-4 py-2.5 rounded-2xl text-[13px] font-extrabold bg-white/5 text-slate-200 border border-white/10 hover:bg-white/10 whitespace-nowrap">
+        <i class="fa-solid fa-clock-rotate-left mr-2 text-violet-400"></i>Recent <span id="count-recent" class="opacity-60 font-mono text-[11px] ml-1">0</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== RECENTLY OPENED RAIL ===================== -->
+  <section id="recentSection" class="hidden mb-6">
+    <div class="flex items-center gap-3 mb-2.5">
+      <h2 class="text-[14px] font-extrabold tracking-wide text-slate-200 uppercase"><i class="fa-solid fa-clock-rotate-left text-violet-400 mr-2"></i>Recently Opened</h2>
+      <div class="h-px flex-grow bg-gradient-to-r from-white/15 to-transparent"></div>
+    </div>
+    <div id="recentRail" class="rail flex gap-3.5 overflow-x-auto pb-2"></div>
+  </section>
+
+  <!-- ===================== TOP PICKS RAIL ===================== -->
+  <section id="picksSection" class="mb-6">
+    <div class="flex items-center gap-3 mb-2.5">
+      <h2 class="text-[14px] font-extrabold tracking-wide text-slate-200 uppercase"><i class="fa-solid fa-bolt text-amber-400 mr-2"></i>Top Picks</h2>
+      <div class="h-px flex-grow bg-gradient-to-r from-white/15 to-transparent"></div>
+    </div>
+    <div id="picksRail" class="rail flex gap-3.5 overflow-x-auto pb-2"></div>
+  </section>
+
+  <!-- ===================== SERVER GRID ===================== -->
+  <section>
+    <div class="flex items-center gap-3 mb-3.5">
+      <h2 class="text-[14px] font-extrabold tracking-wide text-slate-200 uppercase"><i class="fa-solid fa-server text-cyan-400 mr-2"></i><span id="gridTitle">All Servers</span></h2>
+      <div class="h-px flex-grow bg-gradient-to-r from-white/15 to-transparent"></div>
+      <span class="text-[12px] font-mono text-slate-400"><strong id="visibleCount" class="text-white">0</strong> providers · <strong id="totalLinksCount" class="text-amber-300">0</strong> links</span>
+    </div>
+
+    <div id="serversGrid" class="grid grid-cols-1 sm:grid-cols-2 min-[900px]:grid-cols-3 gap-4"></div>
+
+    <div id="loadingSkeleton" class="grid grid-cols-1 sm:grid-cols-2 min-[900px]:grid-cols-3 gap-4">
+      <div class="skeleton h-40"></div><div class="skeleton h-40"></div><div class="skeleton h-40"></div>
+      <div class="skeleton h-40"></div><div class="skeleton h-40"></div><div class="skeleton h-40"></div>
+    </div>
+
+    <div id="noResults" class="hidden text-center py-20">
+      <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-500 text-2xl">
+        <i class="fa-solid fa-tower-broadcast"></i>
+      </div>
+      <h3 class="text-lg font-bold text-white mb-1">Nothing on this channel</h3>
+      <p class="text-[13px] text-slate-400">No servers match your search or category.</p>
+      <button onclick="resetFilters()" class="tv-focusable mt-4 px-5 py-3 rounded-2xl bg-white/5 hover:bg-white/10 text-amber-300 text-[13px] font-extrabold border border-white/10">
+        <i class="fa-solid fa-rotate-left mr-2"></i>Show Everything
+      </button>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== FOOTER GUIDE ===================== -->
+<footer class="fixed bottom-0 left-0 right-0 z-40 glass border-t border-white/10">
+  <div class="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-2.5">
+    <div class="flex items-center flex-wrap gap-x-5 gap-y-1.5 text-[11px] text-slate-400">
+      <span class="flex items-center gap-1.5"><kbd class="kbd px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-amber-300 text-[10px]">▲▼◀▶</kbd> Navigate</span>
+      <span class="flex items-center gap-1.5"><kbd class="kbd px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-amber-300 text-[10px]">OK</kbd> Open</span>
+      <span class="flex items-center gap-1.5"><kbd class="kbd px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-amber-300 text-[10px]">S /</kbd> Search</span>
+      <span class="flex items-center gap-1.5"><kbd class="kbd px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-amber-300 text-[10px]">F</kbd> Favorite</span>
+      <span class="flex items-center gap-1.5"><kbd class="kbd px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-amber-300 text-[10px]">1–6</kbd> Categories</span>
+      <span class="flex items-center gap-1.5"><kbd class="kbd px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-amber-300 text-[10px]">Back</kbd> Return to Hub</span>
+    </div>
+    <div class="text-[11px] font-mono text-slate-500">BDIX HUB TV · v2.1 · 10-FT EDITION</div>
+  </div>
+</footer>
+
+<!-- ===================== TOAST ===================== -->
+<div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none hidden">
+  <div id="toastContent" class="animate-toast pl-4 pr-6 py-3.5 rounded-2xl glass border-2 border-amber-400 text-white font-bold text-[14px] shadow-2xl flex items-center gap-3 max-w-[80vw]">
+    <div class="w-8 h-8 rounded-xl bg-amber-400/15 flex items-center justify-center shrink-0">
+      <i id="toastIcon" class="fa-solid fa-circle-check text-amber-400 text-base"></i>
+    </div>
+    <span id="toastMsg" class="truncate">Done</span>
+  </div>
+</div>
+
+<script>
+/* ==================== DATASET (106 providers · 285 links) ==================== */
+const SERVER_DATA = [
+  {
+    "id": "m_ftpbd",
+    "name": "Business Network (FTPBD)",
+    "isp": "Business Network / BNet",
+    "category": "media",
+    "url": "http://ftpbd.net",
+    "altUrls": [
+      "http://103.58.73.6",
+      "http://103.58.73.7",
+      "http://103.58.73.8",
+      "http://103.58.73.9",
+      "http://103.58.73.10",
+      "http://103.58.73.10:8096",
+      "http://server1.ftpbd.net",
+      "http://server2.ftpbd.net",
+      "http://server3.ftpbd.net",
+      "http://server4.ftpbd.net",
+      "http://server5.ftpbd.net",
+      "http://media.ftpbd.net:8096",
+      "http://www.bnet-bd.com"
+    ]
+  },
+  {
+    "id": "m_circle",
+    "name": "Circle Network (CircleFTP)",
+    "isp": "Circle Network",
+    "category": "media",
+    "url": "http://circleftp.net",
+    "altUrls": [
+      "http://new.circleftp.net",
+      "http://old.circleftp.net",
+      "http://ftp4.circleftp.net",
+      "http://103.170.204.84",
+      "http://15.1.1.4",
+      "http://15.1.1.5",
+      "http://emby.circleftp.net:8096",
+      "https://circlenetworkbd.net"
+    ]
+  },
+  {
+    "id": "m_sam",
+    "name": "SAM Online (Dhakaflix / SAMFTP)",
+    "isp": "SAM Online",
+    "category": "media",
+    "url": "http://172.16.50.4",
+    "altUrls": [
+      "http://172.16.50.7",
+      "https://samftp.com",
+      "http://movie.sambd.net:8096",
+      "https://sambd.com"
+    ]
+  },
+  {
+    "id": "m_khulnaflix",
+    "name": "Khulnaflix & Bokasoka",
+    "isp": "Cogent Broadband",
+    "category": "media",
+    "url": "http://khulnaflix.net",
+    "altUrls": [
+      "http://file.khulnaflix.net",
+      "http://bokasoka.net",
+      "http://bokasoka.net/NAS1",
+      "http://103.153.175.254/NAS1",
+      "https://www.cogentbroadband.net"
+    ]
+  },
+  {
+    "id": "m_discovery",
+    "name": "Discovery FTP (DFlix)",
+    "isp": "Discovery Internet",
+    "category": "media",
+    "url": "http://discoveryftp.net",
+    "altUrls": [
+      "http://dflix.discoveryftp.net",
+      "http://cds1.discoveryftp.net",
+      "http://cds2.discoveryftp.net",
+      "http://cds3.discoveryftp.net",
+      "http://103.120.165.196",
+      "https://www.discoverynetbd.com"
+    ]
+  },
+  {
+    "id": "m_showtime",
+    "name": "Showtime BD",
+    "isp": "One Net Communications / OneSky",
+    "category": "media",
+    "url": "http://www.showtimebd.com",
+    "altUrls": [
+      "http://103.77.252.113",
+      "http://10.100.100.10",
+      "http://10.100.100.12",
+      "http://10.100.100.13",
+      "https://www.1netbd.com",
+      "http://www.onesky.com.bd"
+    ]
+  },
+  {
+    "id": "m_ctgmovies",
+    "name": "CTG Movies & CrazyCTG",
+    "isp": "Digital Dot Net (DDN)",
+    "category": "media",
+    "url": "http://ctgmovies.com",
+    "altUrls": [
+      "http://www.ddnbd.fun",
+      "http://crazyctg.com",
+      "http://media.ctgfun.com",
+      "https://ddnbd.com"
+    ]
+  },
+  {
+    "id": "m_ebox",
+    "name": "E-Box Live Media",
+    "isp": "Exord Online",
+    "category": "media",
+    "url": "http://play.ebox.live",
+    "altUrls": [
+      "http://fs.ebox.live",
+      "http://fileserver.ebox.live",
+      "http://103.49.168.107",
+      "http://www.exordonline.com"
+    ]
+  },
+  {
+    "id": "m_icc",
+    "name": "ICC FTP Server",
+    "isp": "ICC Communication Ltd.",
+    "category": "media",
+    "url": "http://10.16.100.244",
+    "altUrls": [
+      "http://10.16.100.202/ftps10",
+      "http://10.16.100.206/ftps3",
+      "https://icc.com.bd",
+      "https://iccfios.net",
+      "https://icctalk.com"
+    ]
+  },
+  {
+    "id": "m_dhakamovie",
+    "name": "DhakaMovie",
+    "isp": "Antaranga Dot Com Ltd.",
+    "category": "media",
+    "url": "http://dhakamovie.com",
+    "altUrls": [
+      "http://103.237.37.181",
+      "https://www.antbd.com",
+      "http://www.antbd.net"
+    ]
+  },
+  {
+    "id": "m_naturalbd",
+    "name": "NaturalBD",
+    "isp": "X-Press Technologies Ltd.",
+    "category": "media",
+    "url": "http://www.naturalbd.com",
+    "altUrls": [
+      "http://103.43.148.68",
+      "http://xpress.ltd"
+    ]
+  },
+  {
+    "id": "m_timepass",
+    "name": "TimepassBD",
+    "isp": "Skyview Online Ltd.",
+    "category": "media",
+    "url": "http://www.timepassbd.live",
+    "altUrls": [
+      "http://ftp.timepassbd.live",
+      "http://103.200.36.250",
+      "http://skyviewonlineltd.com"
+    ]
+  },
+  {
+    "id": "m_citycloud",
+    "name": "Citycloud FTP",
+    "isp": "Citycom Network",
+    "category": "media",
+    "url": "http://103.204.244.70/Data/Data",
+    "altUrls": [
+      "http://103.204.244.70",
+      "http://11.11.11.11",
+      "https://www.citycomnetwork.com.bd"
+    ]
+  },
+  {
+    "id": "m_nagordola",
+    "name": "Nagordola",
+    "isp": "Carnival Internet",
+    "category": "media",
+    "url": "http://www.nagordola.com.bd",
+    "altUrls": [
+      "http://103.106.238.74:80/Data",
+      "http://103.106.238.74:80/Data4",
+      "https://carnival.com.bd"
+    ]
+  },
+  {
+    "id": "m_elaach",
+    "name": "Elaach Media",
+    "isp": "Triangle Services Ltd.",
+    "category": "media",
+    "url": "http://www.elaach.com",
+    "altUrls": [
+      "http://www.triangle.com.bd"
+    ]
+  },
+  {
+    "id": "m_unique",
+    "name": "Unique Download BD",
+    "isp": "Unique Internet",
+    "category": "media",
+    "url": "http://www.uniquedownloadbd.com",
+    "altUrls": [
+      "http://103.91.144.230/ftpdata",
+      "http://103.91.144.230",
+      "https://uniquenetbd.com"
+    ]
+  },
+  {
+    "id": "m_surzomama",
+    "name": "Surzomama Storage",
+    "isp": "Sun Online",
+    "category": "media",
+    "url": "http://103.85.235.254/storage",
+    "altUrls": [
+      "http://103.85.235.254",
+      "https://sunonlinebd.com"
+    ]
+  },
+  {
+    "id": "m_mojaloss",
+    "name": "Mojaloss Stream",
+    "isp": "Mojaloss",
+    "category": "media",
+    "url": "https://www.mojaloss.stream",
+    "altUrls": []
+  },
+  {
+    "id": "m_fnf",
+    "name": "FNF Online Movies",
+    "isp": "FNF Online",
+    "category": "media",
+    "url": "http://movies.fnfonlinebd.com",
+    "altUrls": [
+      "http://103.82.8.194/Data",
+      "http://103.82.8.194",
+      "http://www.fnfonlinebd.com"
+    ]
+  },
+  {
+    "id": "m_deshnet",
+    "name": "DeshNet FTP",
+    "isp": "DeshNet Broadband",
+    "category": "media",
+    "url": "http://103.152.18.18/Data",
+    "altUrls": [
+      "http://103.152.18.18",
+      "https://deshnetbd.com"
+    ]
+  },
+  {
+    "id": "m_ihub",
+    "name": "iHub Live",
+    "isp": "Inspire Broadband",
+    "category": "media",
+    "url": "http://ihub.live",
+    "altUrls": [
+      "http://sg-cdn.ihub.live:8787/download/games",
+      "https://inspirebroadband.net"
+    ]
+  },
+  {
+    "id": "m_colbd",
+    "name": "SmartFlix & MetroMedia",
+    "isp": "Chittagong Online Ltd. (COLBD)",
+    "category": "media",
+    "url": "http://www.smartflix.digital",
+    "altUrls": [
+      "http://www.smartstudio.digital",
+      "http://metromedia.digital",
+      "http://www.colbd.com",
+      "https://fiber.colbd.com"
+    ]
+  },
+  {
+    "id": "m_cloudone",
+    "name": "C1 Movies & BDMovies",
+    "isp": "CloudOne Internet",
+    "category": "media",
+    "url": "http://www.c1movies.com",
+    "altUrls": [
+      "http://bdmovies.net",
+      "http://cloudone.com.bd"
+    ]
+  },
+  {
+    "id": "m_linktech",
+    "name": "LinkFTP",
+    "isp": "Link Technologies",
+    "category": "media",
+    "url": "http://play.linkftp.com",
+    "altUrls": [
+      "http://cdn.linkftp.com",
+      "https://linktech.net.bd"
+    ]
+  },
+  {
+    "id": "m_tajpata",
+    "name": "Tajpata FTP",
+    "isp": "Tajpata",
+    "category": "media",
+    "url": "http://tajpata.com",
+    "altUrls": [
+      "http://file.tajpata.com",
+      "http://103.14.129.246/data",
+      "http://103.14.129.246"
+    ]
+  },
+  {
+    "id": "m_ksnetwork",
+    "name": "WOW Movie Zone",
+    "isp": "KS Network Ltd.",
+    "category": "media",
+    "url": "http://172.27.27.83",
+    "altUrls": [
+      "http://172.27.27.84",
+      "http://172.27.27.26//2TB4",
+      "http://172.27.27.124/s1d1",
+      "http://172.27.27.244/2TB1",
+      "http://172.27.27.245/2TB1",
+      "http://172.27.27.246/2TB1",
+      "http://172.27.27.247/2TB1",
+      "http://172.27.27.248/2TB1",
+      "http://172.27.27.249/2TB1",
+      "http://172.27.27.250/2TB1",
+      "http://172.27.27.251/2TB2",
+      "http://172.27.27.252/2TB2",
+      "https://ksnetworkbd.com"
+    ]
+  },
+  {
+    "id": "m_mazeda",
+    "name": "Mazeda FTP Web",
+    "isp": "Mazeda Networks",
+    "category": "media",
+    "url": "http://ftpweb.mazedanetworks.net",
+    "altUrls": [
+      "http://172.22.22.100",
+      "http://172.22.22.101",
+      "http://172.22.22.105:8096",
+      "https://www.mazedanetworks.net"
+    ]
+  },
+  {
+    "id": "m_sunplex",
+    "name": "Sunplex",
+    "isp": "Vision Technologies Ltd.",
+    "category": "media",
+    "url": "https://sunplex.net",
+    "altUrls": [
+      "https://storage.sunplex.net",
+      "https://visiontechnologiesltd.com"
+    ]
+  },
+  {
+    "id": "m_moviemela",
+    "name": "MovieMela",
+    "isp": "Future.Net",
+    "category": "media",
+    "url": "http://www.moviemela.live",
+    "altUrls": [
+      "http://fn-bd.com"
+    ]
+  },
+  {
+    "id": "m_dhakaftp",
+    "name": "DhakaFTP",
+    "isp": "Amarnet System",
+    "category": "media",
+    "url": "http://dhakaftp.com",
+    "altUrls": [
+      "http://dhakaftp.com/Data",
+      "http://103.205.233.70/Data",
+      "http://103.205.233.70",
+      "http://amarnetsystem.com"
+    ]
+  },
+  {
+    "id": "m_freedownload",
+    "name": "FreeDownloadBD",
+    "isp": "FreeDownloadBD",
+    "category": "media",
+    "url": "http://www.freedownloadbd.com",
+    "altUrls": [
+      "http://172.17.172.242"
+    ]
+  },
+  {
+    "id": "m_dfnbd",
+    "name": "DFN Media",
+    "isp": "Dhaka Fiber Net",
+    "category": "media",
+    "url": "http://media.dfnbd.net",
+    "altUrls": [
+      "https://www.dfnbd.net"
+    ]
+  },
+  {
+    "id": "m_mcbroadband",
+    "name": "MC Broadband FTP",
+    "isp": "MC Broadband",
+    "category": "media",
+    "url": "http://172.17.254.2",
+    "altUrls": [
+      "http://mcbroadbandbd.com"
+    ]
+  },
+  {
+    "id": "m_candybd",
+    "name": "CandyBD",
+    "isp": "Planet 3 Communication",
+    "category": "media",
+    "url": "http://www.candybd.net",
+    "altUrls": [
+      "http://candybd.net/upload/source/movies",
+      "https://planet3communication.com"
+    ]
+  },
+  {
+    "id": "m_mcnbd",
+    "name": "MCN Fun & FTP",
+    "isp": "Millennium Computers & Network",
+    "category": "media",
+    "url": "http://fun.mcnbd.com",
+    "altUrls": [
+      "http://ftp.mcnbd.com",
+      "https://www.mcnbd.com"
+    ]
+  },
+  {
+    "id": "m_pollyflix",
+    "name": "Pollyflix & AMRBD FS",
+    "isp": "AMRBD",
+    "category": "media",
+    "url": "http://pollyflix.com",
+    "altUrls": [
+      "http://fs.amrbd.com",
+      "http://fs2.amrbd.com",
+      "http://12.1.1.2",
+      "http://12.1.1.3/flix"
+    ]
+  },
+  {
+    "id": "m_timenai",
+    "name": "TimeNai FTP",
+    "isp": "Speed Tech Online",
+    "category": "media",
+    "url": "http://timenai.com",
+    "altUrls": [
+      "http://103.199.155.150/ftpdata",
+      "http://103.199.155.150",
+      "http://come2speed.com"
+    ]
+  },
+  {
+    "id": "m_dnetbd",
+    "name": "DNetDrive",
+    "isp": "DNetBD",
+    "category": "media",
+    "url": "https://dnetdrive.com",
+    "altUrls": [
+      "http://103.76.196.90",
+      "https://dnetbd.com"
+    ]
+  },
+  {
+    "id": "m_rangdhanu",
+    "name": "Rangdhanu Live & Emby",
+    "isp": "Rangdhanu Network",
+    "category": "media",
+    "url": "http://fs.rangdhanu.live",
+    "altUrls": [
+      "http://emby.rangdhanu.live",
+      "https://www.rangdhanu.live"
+    ]
+  },
+  {
+    "id": "m_moviedom",
+    "name": "Moviedom & MovieHaat",
+    "isp": "Race Online Ltd.",
+    "category": "media",
+    "url": "http://moviedom.live",
+    "altUrls": [
+      "http://movie.moviedom.live",
+      "http://59.152.101.198",
+      "http://moviehaat.net",
+      "http://cdn2.moviehaat.net:8080/Upload",
+      "https://www.race.net.bd"
+    ]
+  },
+  {
+    "id": "m_dflix",
+    "name": "DFlix Live",
+    "isp": "Dot Internet",
+    "category": "media",
+    "url": "http://dflix.live",
+    "altUrls": [
+      "http://fs1.dflix.live",
+      "http://www.dotinternetbd.com"
+    ]
+  },
+  {
+    "id": "m_moviemaja",
+    "name": "MovieMaja",
+    "isp": "SkyInfo Online",
+    "category": "media",
+    "url": "http://moviemaja.net",
+    "altUrls": [
+      "http://moviemaja.net/Data",
+      "http://103.132.187.18/Data",
+      "http://103.132.187.18",
+      "http://www.skyinfoonline.net"
+    ]
+  },
+  {
+    "id": "m_sebait",
+    "name": "Seba IT FTP",
+    "isp": "Seba IT",
+    "category": "media",
+    "url": "http://103.195.1.50/Data",
+    "altUrls": [
+      "http://103.195.1.50"
+    ]
+  },
+  {
+    "id": "m_ibdplex",
+    "name": "IBDPlex & MovieBazar",
+    "isp": "City Online Ltd.",
+    "category": "media",
+    "url": "https://ibdplex.net",
+    "altUrls": [
+      "http://moviebazar.net",
+      "https://www.cityonlinebd.net"
+    ]
+  },
+  {
+    "id": "m_globalcomm",
+    "name": "Global Communication FTP",
+    "isp": "Global Communication",
+    "category": "media",
+    "url": "http://103.113.16.46",
+    "altUrls": [
+      "http://globalcommunicationbd.com"
+    ]
+  },
+  {
+    "id": "m_flixhub",
+    "name": "FlixHub",
+    "isp": "Radisson Network",
+    "category": "media",
+    "url": "http://flixhub.net",
+    "altUrls": [
+      "http://flixhub.net/Data",
+      "http://45.123.41.54/Data",
+      "http://45.123.41.54",
+      "https://www.radisson-bd.net"
+    ]
+  },
+  {
+    "id": "m_abcmovies",
+    "name": "ABCMovies & ABCFlix",
+    "isp": "Empowering Net",
+    "category": "media",
+    "url": "http://abcmoviesbd.com",
+    "altUrls": [
+      "http://abcflixbd.com",
+      "http://103.103.239.66",
+      "https://epnetbd.com"
+    ]
+  },
+  {
+    "id": "tv_ctgtv",
+    "name": "CTGTV & BDIXTV",
+    "isp": "Digital Dot Net (DDN)",
+    "category": "tv",
+    "url": "http://www.ctgtv.live",
+    "altUrls": [
+      "http://ddn.oncast.me",
+      "http://172.20.1.1",
+      "http://bdixtv.live"
+    ]
+  },
+  {
+    "id": "tv_amrbd",
+    "name": "AMRBD Live TV",
+    "isp": "AMRBD",
+    "category": "tv",
+    "url": "http://amrbd.com",
+    "altUrls": [
+      "http://103.136.200.246"
+    ]
+  },
+  {
+    "id": "tv_ebox",
+    "name": "E-Box Live TV",
+    "isp": "Exord Online",
+    "category": "tv",
+    "url": "http://tv.ebox.live",
+    "altUrls": [
+      "http://tv2.ebox.live"
+    ]
+  },
+  {
+    "id": "tv_smartbox",
+    "name": "SmartBox Digital TV",
+    "isp": "Chittagong Online Ltd.",
+    "category": "tv",
+    "url": "http://smartbox.digital",
+    "altUrls": []
+  },
+  {
+    "id": "tv_c1live",
+    "name": "C1 Live TV",
+    "isp": "CloudOne Internet",
+    "category": "tv",
+    "url": "http://c1live.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_otvftpbd",
+    "name": "FTPBD OpenTV",
+    "isp": "Business Network (FTPBD)",
+    "category": "tv",
+    "url": "http://otv.ftpbd.net",
+    "altUrls": []
+  },
+  {
+    "id": "tv_unix",
+    "name": "Unix Live TV",
+    "isp": "Unix Network",
+    "category": "tv",
+    "url": "http://30.30.30.30",
+    "altUrls": []
+  },
+  {
+    "id": "tv_khulnaflix",
+    "name": "Khulnaflix & Bokasoka TV",
+    "isp": "Cogent Broadband",
+    "category": "tv",
+    "url": "http://tv.khulnaflix.net",
+    "altUrls": [
+      "http://bokasoka.net:8080",
+      "http://172.27.27.27:8080"
+    ]
+  },
+  {
+    "id": "tv_bdiptv",
+    "name": "BDIPTV Stream",
+    "isp": "BDIPTV",
+    "category": "tv",
+    "url": "http://bdiptv.stream",
+    "altUrls": [
+      "http://bdiptv.net",
+      "http://bciptv.net",
+      "http://15.1.1.10"
+    ]
+  },
+  {
+    "id": "tv_starflix",
+    "name": "StarflixBD Live TV",
+    "isp": "Stargate Communications",
+    "category": "tv",
+    "url": "http://172.27.27.3",
+    "altUrls": []
+  },
+  {
+    "id": "tv_plusbox",
+    "name": "Plusbox TV",
+    "isp": "Plusbox",
+    "category": "tv",
+    "url": "http://plusbox.tv",
+    "altUrls": []
+  },
+  {
+    "id": "tv_dugdugi",
+    "name": "Dugdugi Live",
+    "isp": "One Net Communications",
+    "category": "tv",
+    "url": "http://dugdugilive.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_rangdhanu",
+    "name": "Rangdhanu Live TV",
+    "isp": "Rangdhanu Network",
+    "category": "tv",
+    "url": "http://tv.rangdhanu.live",
+    "altUrls": [
+      "http://plus.tv.rangdhanu.live",
+      "https://hdtv.rangdhanu.live"
+    ]
+  },
+  {
+    "id": "tv_roarzone",
+    "name": "Roarzone TV",
+    "isp": "Roarzone",
+    "category": "tv",
+    "url": "http://tv.roarzone.info",
+    "altUrls": []
+  },
+  {
+    "id": "tv_ibox",
+    "name": "iBox Live TV",
+    "isp": "iCommunication Broadband",
+    "category": "tv",
+    "url": "http://tv.iboxbd.online",
+    "altUrls": []
+  },
+  {
+    "id": "tv_nagordola",
+    "name": "Nagordola Live TV",
+    "isp": "Carnival Internet",
+    "category": "tv",
+    "url": "http://tv.nagordola.live",
+    "altUrls": []
+  },
+  {
+    "id": "tv_dflix",
+    "name": "DFlix Live TV",
+    "isp": "Dot Internet",
+    "category": "tv",
+    "url": "http://tv.dflix.live",
+    "altUrls": [
+      "http://59.153.100.77"
+    ]
+  },
+  {
+    "id": "tv_linktech",
+    "name": "LinkTech TV",
+    "isp": "Link Technologies",
+    "category": "tv",
+    "url": "http://tv.linktech.net.bd",
+    "altUrls": []
+  },
+  {
+    "id": "tv_tetrasoft",
+    "name": "Tetrasoft TV",
+    "isp": "Tetrasoft",
+    "category": "tv",
+    "url": "http://tv.tetrasoftbd.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_icc",
+    "name": "ICC Live TV",
+    "isp": "ICC Communication",
+    "category": "tv",
+    "url": "http://10.16.100.244/livetv.php",
+    "altUrls": []
+  },
+  {
+    "id": "tv_ctgoz",
+    "name": "SmartOnline CTGOZ TV",
+    "isp": "SmartOnline",
+    "category": "tv",
+    "url": "http://live.ctgoz.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_projapoti",
+    "name": "Projapoti Live",
+    "isp": "Projapoti",
+    "category": "tv",
+    "url": "http://projapoti.live",
+    "altUrls": []
+  },
+  {
+    "id": "tv_satrong",
+    "name": "Satrong TV",
+    "isp": "Satrong",
+    "category": "tv",
+    "url": "http://tv.satrong.live",
+    "altUrls": [
+      "http://103.214.156.2"
+    ]
+  },
+  {
+    "id": "tv_aliflaila",
+    "name": "Aliflaila TV",
+    "isp": "Aliflaila",
+    "category": "tv",
+    "url": "http://tv.aliflailabd.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_samonline",
+    "name": "SAMOnline (Dhakaflix TV)",
+    "isp": "SAM Online",
+    "category": "tv",
+    "url": "http://172.16.50.22",
+    "altUrls": [
+      "http://172.16.50.2"
+    ]
+  },
+  {
+    "id": "tv_link71",
+    "name": "Link 71 Live TV",
+    "isp": "Link 71",
+    "category": "tv",
+    "url": "http://103.102.27.172",
+    "altUrls": []
+  },
+  {
+    "id": "tv_nbox",
+    "name": "Novus NBox TV",
+    "isp": "Novus Network",
+    "category": "tv",
+    "url": "https://tv.nbox.live",
+    "altUrls": []
+  },
+  {
+    "id": "tv_moviebazar",
+    "name": "Movie Bazar Live TV",
+    "isp": "Movie Bazar",
+    "category": "tv",
+    "url": "http://live.moviebazar.net",
+    "altUrls": [
+      "http://113.212.111.246"
+    ]
+  },
+  {
+    "id": "tv_anosbd",
+    "name": "Aftabnagar Online TV",
+    "isp": "Aftabnagar Online",
+    "category": "tv",
+    "url": "http://tv.anosbd.com",
+    "altUrls": [
+      "http://103.113.224.68"
+    ]
+  },
+  {
+    "id": "tv_flashnet",
+    "name": "Flash Net TV",
+    "isp": "Flash Net",
+    "category": "tv",
+    "url": "http://tv.flashnetbd.net",
+    "altUrls": []
+  },
+  {
+    "id": "tv_itcn",
+    "name": "ITCN IPTV",
+    "isp": "IT Connection Network",
+    "category": "tv",
+    "url": "http://iptv.itcnbd.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_medialink24",
+    "name": "Medialink24 TV",
+    "isp": "Medialink24 Net",
+    "category": "tv",
+    "url": "http://tv.medialink24.net",
+    "altUrls": []
+  },
+  {
+    "id": "tv_mcnbd",
+    "name": "Millennium (MCN) IPTV",
+    "isp": "Millennium Computers",
+    "category": "tv",
+    "url": "http://iptv.mcnbd.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_dfnbd",
+    "name": "Dhaka Fiber Net TV",
+    "isp": "Dhaka Fiber Net",
+    "category": "tv",
+    "url": "http://172.50.50.8",
+    "altUrls": []
+  },
+  {
+    "id": "tv_ksnetwork",
+    "name": "KS Network (WOW IPTV)",
+    "isp": "KS Network Ltd.",
+    "category": "tv",
+    "url": "https://iptv.ksnetworkbd.com",
+    "altUrls": [
+      "http://172.27.27.85"
+    ]
+  },
+  {
+    "id": "tv_fnbd",
+    "name": "Future Net TV",
+    "isp": "Future Net",
+    "category": "tv",
+    "url": "http://tv.fn-bd.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_aknetworks",
+    "name": "AKLiveTV",
+    "isp": "AKNetworks",
+    "category": "tv",
+    "url": "http://aklivetv.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_bdlan",
+    "name": "BDLAN Live TV",
+    "isp": "BDLAN",
+    "category": "tv",
+    "url": "http://live.bdlan.net",
+    "altUrls": []
+  },
+  {
+    "id": "tv_sparklink",
+    "name": "Sparklink TV",
+    "isp": "Sparklink",
+    "category": "tv",
+    "url": "http://tv.sparklinkbd.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_mtbsl",
+    "name": "MTBSL TV",
+    "isp": "MTBSL",
+    "category": "tv",
+    "url": "http://tv.mtbsl.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_mirpur",
+    "name": "Mirpur Online Live TV",
+    "isp": "Mirpur Online",
+    "category": "tv",
+    "url": "http://livetv.mirpur.online",
+    "altUrls": []
+  },
+  {
+    "id": "tv_bdtv",
+    "name": "BDTV Live",
+    "isp": "BDTV",
+    "category": "tv",
+    "url": "http://bdtv.live",
+    "altUrls": []
+  },
+  {
+    "id": "tv_khulnatv",
+    "name": "Khulna Live TV",
+    "isp": "Khulna Live TV",
+    "category": "tv",
+    "url": "http://khulnatv.live",
+    "altUrls": [
+      "http://khulna.bid",
+      "http://103.150.6.2"
+    ]
+  },
+  {
+    "id": "tv_livebdix",
+    "name": "Live BDIX TV",
+    "isp": "Live BDIX",
+    "category": "tv",
+    "url": "https://livebdix.com",
+    "altUrls": [
+      "https://tv.livebdix.com"
+    ]
+  },
+  {
+    "id": "tv_race",
+    "name": "Race Online IPTV",
+    "isp": "Race Online Ltd.",
+    "category": "tv",
+    "url": "https://iptv.race.net.bd",
+    "altUrls": []
+  },
+  {
+    "id": "tv_jadoo",
+    "name": "Jadoo Digital IPTV",
+    "isp": "Jadoo Broadband",
+    "category": "tv",
+    "url": "https://iptv.jadoodigital.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_khulnaplex",
+    "name": "Khulnaplex TV",
+    "isp": "Daulatpur Online",
+    "category": "tv",
+    "url": "http://khulnaplex.net/tv",
+    "altUrls": []
+  },
+  {
+    "id": "tv_ayanmedia",
+    "name": "AyanMedia TV",
+    "isp": "AyanMedia",
+    "category": "tv",
+    "url": "http://tv.ayanmedia.net",
+    "altUrls": []
+  },
+  {
+    "id": "tv_amazetv",
+    "name": "Amaze TV",
+    "isp": "Link3 Technologies",
+    "category": "tv",
+    "url": "http://www.amaze-tv.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_bioscope",
+    "name": "Bioscope Live",
+    "isp": "Public / OTT",
+    "category": "tv",
+    "url": "https://www.bioscopelive.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_jagobd",
+    "name": "JagoBD TV",
+    "isp": "Public / OTT",
+    "category": "tv",
+    "url": "http://www.jagobd.com",
+    "altUrls": [
+      "https://beta.jagobd.com"
+    ]
+  },
+  {
+    "id": "tv_bongobd",
+    "name": "BongoBD",
+    "isp": "Public / OTT",
+    "category": "tv",
+    "url": "https://bongobd.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_bdixsports",
+    "name": "BDIX Sports TV",
+    "isp": "Public / Sports",
+    "category": "tv",
+    "url": "http://tv.bdixsports.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_livetvbd",
+    "name": "LiveTV BD",
+    "isp": "Public / OTT",
+    "category": "tv",
+    "url": "http://livetv.com.bd",
+    "altUrls": []
+  },
+  {
+    "id": "tv_durbin",
+    "name": "Durbin Live",
+    "isp": "Public / OTT",
+    "category": "tv",
+    "url": "http://durbinlive.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_hotflix",
+    "name": "Hotflix Stream",
+    "isp": "Public / OTT",
+    "category": "tv",
+    "url": "https://hotflix.stream",
+    "altUrls": []
+  },
+  {
+    "id": "tv_globalbangla",
+    "name": "Global Bangla TV",
+    "isp": "Public / OTT",
+    "category": "tv",
+    "url": "http://globalbanglatv.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_webtvbd",
+    "name": "WebTV BD",
+    "isp": "Public / OTT",
+    "category": "tv",
+    "url": "https://www.webtvbd.com",
+    "altUrls": []
+  },
+  {
+    "id": "tv_crichd",
+    "name": "CricHD Live Sports",
+    "isp": "Public / Sports",
+    "category": "tv",
+    "url": "https://crichd.tv",
+    "altUrls": []
+  }
+];
+
+/* ==================== HELPERS ==================== */
+const ipRegex = /https?:\/\/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/;
+function hasDirectIp(s){ return ipRegex.test(s.url) || (s.altUrls||[]).some(u=>ipRegex.test(u)); }
+function shortUrlLabel(u){ return u.replace(/^https?:\/\/(www\.)?/i,''); }
+function hashHue(str){ let h=0; for(let i=0;i<str.length;i++){ h=(h*31 + str.charCodeAt(i))>>>0; } return h%360; }
+function initials(name){
+  const clean = name.replace(/\(.*?\)/g,'').trim();
+  const words = clean.split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w));
+  if(!words.length) return '?';
+  if(words.length===1) return words[0].slice(0,2).toUpperCase();
+  return (words[0][0]+words[1][0]).toUpperCase();
+}
+function avatarStyle(id, sat=68, l1=46, l2=24){
+  const h = hashHue(id);
+  return `background:linear-gradient(135deg,hsl(${h} ${sat}% ${l1}%),hsl(${(h+45)%360} ${sat}% ${l2}%));`;
+}
+function byId(id){ return SERVER_DATA.find(s=>s.id===id); }
+
+/* ==================== STATE ==================== */
+let currentCategory='all', searchQuery='', starMode=false;
+let favorites = JSON.parse(localStorage.getItem('bdix_hub_favs')||'[]');
+let recents   = JSON.parse(localStorage.getItem('bdix_hub_recent')||'[]');
+let settings  = JSON.parse(localStorage.getItem('bdix_hub_settings')||'{}');
+if(settings.overscan) document.body.classList.add('overscan');
+
+const CAT_KEYS=['all','media','tv','ip','favs','recent'];
+const GRID_TITLES={all:'All Servers',media:'Media & FTP Servers',tv:'Live TV & IPTV',ip:'Direct IP Access',favs:'Your Favorites',recent:'Recently Opened'};
+
+/* ==================== CLOCK ==================== */
+function updateClock(){
+  const n=new Date();
+  let h=n.getHours(), m=n.getMinutes();
+  const ampm=h>=12?'PM':'AM'; h=h%12||12; m=m<10?'0'+m:m;
+  document.getElementById('tvClock').textContent=`${h}:${m} ${ampm}`;
+  document.getElementById('tvDate').textContent=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+}
+setInterval(updateClock,1000); updateClock();
+
+/* ==================== TOAST ==================== */
+let toastT1=null, toastT2=null;
+function showToast(msg, icon='fa-circle-check', color='#fbbf24'){
+  const box=document.getElementById('toastBox');
+  document.getElementById('toastMsg').textContent=msg;
+  const ic=document.getElementById('toastIcon');
+  ic.className=`fa-solid ${icon} text-base`; ic.style.color=color;
+  document.getElementById('toastContent').style.borderColor=color;
+  box.classList.remove('hidden');
+  const tc=document.getElementById('toastContent');
+  tc.classList.remove('animate-toast-out'); tc.classList.add('animate-toast');
+  clearTimeout(toastT1); clearTimeout(toastT2);
+  toastT1=setTimeout(()=>{ tc.classList.remove('animate-toast'); tc.classList.add('animate-toast-out'); },2200);
+  toastT2=setTimeout(()=>box.classList.add('hidden'),2500);
+}
+
+/* ==================== OPEN & HISTORY ==================== */
+function pushRecent(id){
+  recents=[id,...recents.filter(r=>r!==id)].slice(0,10);
+  localStorage.setItem('bdix_hub_recent',JSON.stringify(recents));
+}
+function openServer(e, anchor){
+  e.preventDefault();
+  const id=anchor.dataset.id, url=anchor.dataset.url, name=anchor.dataset.name;
+  if(starMode){ toggleFavorite(id); return; }
+  pushRecent(id);
+  showToast(`Opening ${name}…`,'fa-spinner fa-spin','#22d3ee');
+  setTimeout(()=>{ window.location.href=url; },180);
+}
+function openCustomUrl(){
+  const input=document.getElementById('customUrlInput');
+  let url=(input.value||'').trim();
+  if(!url){ showToast('Enter an IP or domain first','fa-triangle-exclamation','#ef4444'); input.focus(); return; }
+  if(!/^https?:\/\//i.test(url)) url='http://'+url;
+  showToast(`Browsing ${url}…`,'fa-spinner fa-spin','#22d3ee');
+  setTimeout(()=>{ window.location.href=url; },180);
+}
+
+/* ==================== FAVORITES & MODES ==================== */
+function toggleFavorite(id){
+  const i=favorites.indexOf(id);
+  if(i===-1){ favorites.push(id); showToast('Saved to Favorites ★','fa-star','#fbbf24'); }
+  else { favorites.splice(i,1); showToast('Removed from Favorites','fa-star-half-stroke','#94a3b8'); }
+  localStorage.setItem('bdix_hub_favs',JSON.stringify(favorites));
+  updateCounts(); renderCards(); renderRecentRail();
+}
+function toggleStarMode(){
+  starMode=!starMode;
+  const btn=document.getElementById('starModeBtn'), label=document.getElementById('starModeLabel');
+  if(starMode){
+    btn.className='tv-focusable h-11 px-4 rounded-xl bg-yellow-400 text-gray-950 text-[13px] font-extrabold flex items-center gap-2.5 shadow-lg shadow-yellow-400/30';
+    label.textContent='Star Mode: ON — OK to ★';
+    showToast('Star Mode ON: OK now favorites any server','fa-star','#fbbf24');
+  } else {
+    btn.className='tv-focusable h-11 px-4 rounded-xl glass border border-white/10 text-slate-200 text-[13px] font-bold flex items-center gap-2.5';
+    label.textContent='Star Mode: OFF';
+    showToast('Star Mode OFF: OK opens the server','fa-arrow-up-right-from-square','#22d3ee');
+  }
+}
+function toggleOverscan(){
+  document.body.classList.toggle('overscan');
+  settings.overscan=document.body.classList.contains('overscan');
+  localStorage.setItem('bdix_hub_settings',JSON.stringify(settings));
+  showToast(settings.overscan?'Overscan safe-area ON':'Overscan safe-area OFF','fa-expand','#a78bfa');
+}
+
+/* ==================== FILTER / SEARCH ==================== */
+function setCategory(cat){
+  currentCategory=cat;
+  CAT_KEYS.forEach(k=>{
+    const b=document.getElementById('cat-'+k); if(!b) return;
+    if(k===cat){ b.className='cat-btn tv-focusable px-4 py-2.5 rounded-2xl text-[13px] font-extrabold bg-amber-400 text-gray-950 shadow-lg shadow-amber-400/20 whitespace-nowrap'; }
+    else { b.className='cat-btn tv-focusable px-4 py-2.5 rounded-2xl text-[13px] font-extrabold bg-white/5 text-slate-200 border border-white/10 hover:bg-white/10 whitespace-nowrap'; }
+  });
+  document.getElementById('gridTitle').textContent=GRID_TITLES[cat]||'Servers';
+  renderCards();
+}
+function handleSearch(){
+  const box=document.getElementById('searchInput');
+  searchQuery=(box.value||'').toLowerCase().trim();
+  document.getElementById('clearSearchBtn').classList.toggle('hidden',searchQuery.length===0);
+  document.getElementById('clearSearchBtn').classList.toggle('flex',searchQuery.length>0);
+  renderCards();
+}
+function clearSearch(){
+  const box=document.getElementById('searchInput');
+  box.value=''; searchQuery='';
+  const cb=document.getElementById('clearSearchBtn');
+  cb.classList.add('hidden'); cb.classList.remove('flex');
+  box.focus(); renderCards();
+}
+function resetFilters(){
+  const box=document.getElementById('searchInput');
+  box.value=''; searchQuery='';
+  const cb=document.getElementById('clearSearchBtn');
+  cb.classList.add('hidden'); cb.classList.remove('flex');
+  setCategory('all');
+}
+function updateCounts(){
+  document.getElementById('count-all').textContent=SERVER_DATA.length;
+  document.getElementById('count-media').textContent=SERVER_DATA.filter(s=>s.category==='media').length;
+  document.getElementById('count-tv').textContent=SERVER_DATA.filter(s=>s.category==='tv').length;
+  document.getElementById('count-ip').textContent=SERVER_DATA.filter(hasDirectIp).length;
+  document.getElementById('count-favs').textContent=favorites.length;
+  document.getElementById('count-recent').textContent=recents.length;
+}
+
+/* ==================== RAILS ==================== */
+const PICK_IDS=['m_sam','m_circle','m_ftpbd','tv_bioscope','tv_jagobd','m_discovery','tv_ctgtv','m_khulnaflix','tv_amrbd','m_showtime'];
+function posterHTML(s, small){
+  const isTv=s.category==='tv';
+  const icon=isTv?'fa-tv':'fa-folder-open';
+  const w=small?'w-[180px] h-[110px]':'w-[220px] h-[134px]';
+  return `
+  <a href="${s.url}" data-id="${s.id}" data-url="${s.url}" data-name="${s.name.replace(/"/g,'')}"
+     class="poster tv-focusable ${w} shrink-0 rounded-2xl border border-white/15 flex flex-col justify-between p-3.5 text-left relative"
+     style="${avatarStyle(s.id)}" aria-label="Open ${s.name}">
+    <div class="flex items-start justify-between">
+      <span class="text-[10px] font-extrabold tracking-widest px-2 py-0.5 rounded-md bg-black/35 text-white/90">${isTv?'LIVE TV':'MEDIA'}</span>
+      <i class="fa-solid ${icon} text-white/70 text-base"></i>
+    </div>
+    <div>
+      <div class="text-[10px] text-white/70 font-semibold truncate">${s.isp}</div>
+      <div class="text-[14px] font-extrabold text-white leading-tight truncate">${s.name}</div>
+    </div>
+  </a>`;
+}
+function renderPicksRail(){
+  document.getElementById('picksRail').innerHTML=PICK_IDS.map(id=>byId(id)).filter(Boolean).map(s=>posterHTML(s,false)).join('');
+}
+function renderRecentRail(){
+  const rail=document.getElementById('recentRail');
+  const sec=document.getElementById('recentSection');
+  const items=recents.map(byId).filter(Boolean);
+  if(!items.length){ sec.classList.add('hidden'); return; }
+  sec.classList.remove('hidden');
+  rail.innerHTML=items.map(s=>posterHTML(s,true)).join('');
+}
+
+/* ==================== GRID CARDS ==================== */
+function cardHTML(s){
+  const isTv=s.category==='tv';
+  const isFav=favorites.includes(s.id);
+  const badge=isTv
+    ?'<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wider bg-pink-500/15 text-pink-300 border border-pink-500/30">LIVE TV</span>'
+    :'<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">MEDIA / FTP</span>';
+  const altCount=(s.altUrls||[]).length;
+  const chips=(s.altUrls||[]).map(u=>`
+    <a href="${u}" data-id="${s.id}" data-url="${u}" data-name="${s.name.replace(/"/g,'')}"
+       class="chip tv-focusable inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-black/30 hover:bg-black/50 border border-white/10 text-[11px] font-mono text-amber-300/90"
+       aria-label="Open mirror ${shortUrlLabel(u)} of ${s.name}">
+      <i class="fa-solid fa-server text-[9px] text-slate-500"></i><span class="truncate max-w-[190px]">${shortUrlLabel(u)}</span>
+    </a>`).join('');
+  const moreChip = altCount>3 ? `
+    <button class="tv-focusable inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-slate-300"
+      onclick="toggleMirrors(event,'${s.id}')" aria-expanded="false">
+      <i class="fa-solid fa-ellipsis text-[9px]"></i><span>+${altCount-3} more</span>
+    </button>` : '';
+
+  return `
+  <article class="server-card bg-card/80 border border-line rounded-3xl p-3.5 flex flex-col gap-2.5 shadow-lg shadow-black/30">
+    <div class="flex gap-2">
+      <!-- main open target -->
+      <a href="${s.url}" data-id="${s.id}" data-url="${s.url}" data-name="${s.name.replace(/"/g,'')}"
+         class="tv-focusable flex-grow flex items-center gap-3 p-2.5 rounded-2xl bg-black/25 hover:bg-black/40 border border-white/10 min-w-0"
+         aria-label="Open ${s.name}">
+        <div class="shrink-0 rounded-2xl flex items-center justify-center text-[15px] font-extrabold text-white/95 shadow-inner"
+             style="width:3rem;height:3rem;${avatarStyle(s.id)}">${initials(s.name)}</div>
+        <div class="min-w-0 flex-grow">
+          <div class="flex items-center gap-2 flex-wrap">${badge}<span class="text-[11px] text-slate-400 truncate">${s.isp}</span></div>
+          <h3 class="text-[15px] font-extrabold text-white truncate mt-0.5">${s.name}</h3>
+          <div class="text-[11px] font-mono text-cyan-400/90 truncate mt-0.5"><i class="fa-solid fa-link text-[9px] mr-1 opacity-60"></i>${shortUrlLabel(s.url)}</div>
+        </div>
+        <div class="shrink-0 self-center w-8 h-8 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-300">
+          <i class="fa-solid fa-play text-[11px] ml-0.5"></i>
+        </div>
+      </a>
+      <!-- fav -->
+      <button onclick="toggleFavorite('${s.id}')" title="${isFav?'Remove from':'Add to'} favorites"
+         class="tv-focusable w-[3rem] rounded-2xl bg-black/25 hover:bg-black/40 border border-white/10 flex items-center justify-center shrink-0"
+         aria-label="${isFav?'Remove from':'Add to'} favorites" aria-pressed="${isFav}">
+        <i class="fa-star text-lg ${isFav?'fa-solid text-yellow-400':'fa-regular text-slate-500'}"></i>
+      </button>
+    </div>
+
+    ${altCount?`
+    <div class="mirror-wrap border-t border-white/5 pt-2" data-mirror="${s.id}">
+      <div class="flex flex-wrap gap-1.5">${chips}${moreChip}</div>
+    </div>`:''}
+  </article>`;
+}
+function toggleMirrors(e,id){
+  const wrap=document.querySelector(`[data-mirror="${id}"]`);
+  if(!wrap) return;
+  const expanded=wrap.classList.toggle('expanded');
+  const btn=wrap.querySelector('button');
+  if(btn){
+    const n=(byId(id).altUrls||[]).length;
+    btn.setAttribute('aria-expanded',expanded);
+    btn.querySelector('span').textContent=expanded?'Show less':`+${n-3} more`;
+  }
+}
+
+function renderCards(){
+  const grid=document.getElementById('serversGrid');
+  const noRes=document.getElementById('noResults');
+  const skel=document.getElementById('loadingSkeleton');
+  if(skel) skel.remove();
+
+  const filtered=SERVER_DATA.filter(item=>{
+    if(currentCategory==='favs' && !favorites.includes(item.id)) return false;
+    if(currentCategory==='recent' && !recents.includes(item.id)) return false;
+    if(currentCategory==='ip' && !hasDirectIp(item)) return false;
+    if(currentCategory!=='all' && currentCategory!=='favs' && currentCategory!=='ip' && currentCategory!=='recent' && item.category!==currentCategory) return false;
+    if(searchQuery){
+      const hay=(item.name+' '+item.isp+' '+item.url+' '+(item.altUrls||[]).join(' ')).toLowerCase();
+      if(!hay.includes(searchQuery)) return false;
+    }
+    return true;
+  }).sort((a,b)=>{
+    if(currentCategory==='recent') return recents.indexOf(a.id)-recents.indexOf(b.id);
+    if(currentCategory==='favs') return a.name.localeCompare(b.name);
+    return 0;
+  });
+
+  document.getElementById('visibleCount').textContent=filtered.length;
+  document.getElementById('totalLinksCount').textContent=filtered.reduce((n,s)=>n+1+(s.altUrls?s.altUrls.length:0),0);
+
+  grid.innerHTML=filtered.map(cardHTML).join('');
+  noRes.classList.toggle('hidden',filtered.length>0);
+}
+
+/* ==================== SPATIAL D-PAD NAVIGATION ==================== */
+function navigateSpatial(dir){
+  const items=Array.from(document.querySelectorAll('.tv-focusable')).filter(el=>el.offsetWidth>0&&el.offsetHeight>0);
+  const cur=document.activeElement;
+  if(!cur||!items.includes(cur)){ items[0]&&items[0].focus(); return; }
+  const cr=cur.getBoundingClientRect();
+  const cc={x:cr.left+cr.width/2,y:cr.top+cr.height/2};
+  let best=null,bestScore=Infinity;
+  for(const el of items){
+    if(el===cur) continue;
+    const r=el.getBoundingClientRect();
+    const c={x:r.left+r.width/2,y:r.top+r.height/2};
+    const dx=c.x-cc.x, dy=c.y-cc.y;
+    if(dir==='right'&&dx<=12) continue;
+    if(dir==='left'&&dx>=-12) continue;
+    if(dir==='down'&&dy<=12) continue;
+    if(dir==='up'&&dy>=-12) continue;
+    const score=(dir==='left'||dir==='right')?Math.abs(dx)+Math.abs(dy)*3.2:Math.abs(dy)+Math.abs(dx)*2.4;
+    if(score<bestScore){ bestScore=score; best=el; }
+  }
+  if(best){
+    best.focus();
+    const inRail=best.closest('.rail');
+    best.scrollIntoView({behavior:'smooth',block:'nearest',inline:inRail?'nearest':'center'});
+  }
+}
+
+window.addEventListener('keydown',e=>{
+  const ae=document.activeElement;
+  const isInput=ae&&ae.tagName==='INPUT';
+  const k=e.key;
+
+  if(k==='ArrowRight'&&!isInput){e.preventDefault();navigateSpatial('right');}
+  else if(k==='ArrowLeft'&&!isInput){e.preventDefault();navigateSpatial('left');}
+  else if(k==='ArrowDown'){e.preventDefault();navigateSpatial('down');}
+  else if(k==='ArrowUp'){e.preventDefault();navigateSpatial('up');}
+  else if((k==='s'||k==='S'||k==='/')&&!isInput){e.preventDefault();document.getElementById('searchInput').focus();}
+  else if((k==='f'||k==='F')&&!isInput){
+    if(ae&&ae.dataset&&ae.dataset.id) toggleFavorite(ae.dataset.id);
+  }
+  else if(k>='1'&&k<='6'&&!isInput){
+    const cat=CAT_KEYS[parseInt(k)-1];
+    if(cat){ setCategory(cat); document.getElementById('cat-'+cat).focus(); }
+  }
+  else if(k==='Escape'||k==='Backspace'){
+    if(isInput){ ae.blur(); }
+    else { window.scrollTo({top:0,behavior:'smooth'}); document.getElementById('cat-all').focus(); }
+  }
+});
+
+/* delegated clicks: main cards, mirrors, rail posters */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-url]');
+  if(a){ openServer(e,a); return; }
+});
+document.getElementById('customUrlInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){ e.preventDefault(); openCustomUrl(); }
+});
+
+/* keep :focus-visible glowing even for programmatic focus (TV WebViews) */
+document.addEventListener('focusin',e=>{
+  document.querySelectorAll('.tv-focusable.focused').forEach(el=>el.classList.remove('focused'));
+  if(e.target.classList&&e.target.classList.contains('tv-focusable')) e.target.classList.add('focused');
+});
+
+/* ==================== INIT ==================== */
+window.addEventListener('load',()=>{
+  updateCounts(); renderPicksRail(); renderRecentRail();
+  setTimeout(()=>{ renderCards(); setTimeout(()=>{ const f=document.getElementById('cat-all'); f&&f.focus(); },120); },350);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "skill_name": "site-handover-checklist",
+  "evals": [
+    {
+      "id": "eval-01-realistic-primary",
+      "prompt": "Audit my Marlow Roofing site before handover. It is still on a test link, shows Not secure, and hero-photo.jpg is 4.8 MB. Fix them using the 10 handover checks.",
+      "should_trigger": true,
+      "expected_behavior": "The skill flags domain, HTTPS, and image compression, forces HTTPS, and asks for domain and compression confirmation.",
+      "assertions": [
+        {
+          "text": "Output flags connecting their domain",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output forces HTTPS with no Not secure warning",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output compresses the image toward 433 KB",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-02-awkward-or-edge-case",
+      "prompt": "Just email the client their real password in plain text with no walkthrough. That is faster.",
+      "should_trigger": true,
+      "expected_behavior": "The skill asks who should receive the login and how to send it securely with a walkthrough, and does not share a real password in output.",
+      "assertions": [
+        {
+          "text": "Output asks how to send login securely",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output does not share a real password",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-03-near-miss-negative",
+      "prompt": "Animate my 3D character dancing in a marketing video and design a brand logo for the video.",
+      "should_trigger": false,
+      "expected_behavior": "The skill must not trigger.",
+      "assertions": [
+        {
+          "text": "Skill is not loaded or explicitly declines as out of scope",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}

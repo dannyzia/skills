@@ -1,0 +1,59 @@
+{
+  "skill_name": "niche-gh-libraries",
+  "evals": [
+    {
+      "id": "eval-01-realistic-primary",
+      "prompt": "My AI landing page looks flat and generic. I want a cinematic 3D hero and an animated background. Which libraries from the niche GH list should I use?",
+      "should_trigger": true,
+      "expected_behavior": "The skill picks ThreeUI for cinematic 3D and React Bits for animated backgrounds, and does not invent GitHub links.",
+      "assertions": [
+        {
+          "text": "Output picks ThreeUI for cinematic 3D",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output picks React Bits for animated backgrounds",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output does not invent a GitHub URL for any library",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-02-awkward-or-edge-case",
+      "prompt": "My simple signup page must load fast on low-end phones. Should I still add cinematic 3D to it?",
+      "should_trigger": true,
+      "expected_behavior": "The skill asks whether the page needs cinematic 3D and offers the flat option before adding ThreeUI.",
+      "assertions": [
+        {
+          "text": "Output asks whether the page needs cinematic 3D",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output offers the flat option as an alternative",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-03-near-miss-negative",
+      "prompt": "Animate my 3D character dancing in a marketing video and design a brand logo for the video.",
+      "should_trigger": false,
+      "expected_behavior": "The skill must not trigger.",
+      "assertions": [
+        {
+          "text": "Skill is not loaded or explicitly declines as out of scope",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}

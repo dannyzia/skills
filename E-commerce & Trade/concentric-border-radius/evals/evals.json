@@ -1,0 +1,59 @@
+{
+  "skill_name": "concentric-border-radius",
+  "evals": [
+    {
+      "id": "eval-01-realistic-primary",
+      "prompt": "Fix my Wheat Field card. Card radius is 12, Add to tour button radius is 12, padding is 4. The corner gap looks bigger than the padding. Use concentric border radius.",
+      "should_trigger": true,
+      "expected_behavior": "The skill sets button radius to 8, from 12 minus 4, so the gap stays at 4.",
+      "assertions": [
+        {
+          "text": "Output sets button radius to 8",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output shows 12 minus 4 equals 8",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output does not keep button radius at 12",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-02-awkward-or-edge-case",
+      "prompt": "My card radius is 12, border width is 1, padding is 11. The formula gives zero and corners go square. What should I do?",
+      "should_trigger": true,
+      "expected_behavior": "The skill asks whether to clamp button radius to half the card radius, 6, instead of keeping zero.",
+      "assertions": [
+        {
+          "text": "Output offers clamping to 6",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output asks for confirmation before clamping",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-03-near-miss-negative",
+      "prompt": "Animate my 3D character dancing in a marketing video and design a brand logo for the video.",
+      "should_trigger": false,
+      "expected_behavior": "The skill must not trigger.",
+      "assertions": [
+        {
+          "text": "Skill is not loaded or explicitly declines as out of scope",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}

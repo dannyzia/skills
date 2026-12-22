@@ -1,0 +1,59 @@
+{
+  "skill_name": "accent-from-product",
+  "evals": [
+    {
+      "id": "eval-01-realistic-primary",
+      "prompt": "Build a palette for my Kyoto tea house site. I have photos of a red umbrella and grey stone walls. My current palette looks generic and dull. Use the accent-from-product method.",
+      "should_trigger": true,
+      "expected_behavior": "The skill picks two calm bases from the stone and takes a vermilion-style accent from the umbrella paint, using it sparingly.",
+      "assertions": [
+        {
+          "text": "Output picks two calm muted bases",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output traces the accent to the umbrella paint",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output does not invent a hex value for a demo color",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-02-awkward-or-edge-case",
+      "prompt": "I have no product photo and no fabric or paint detail. Just pick a trendy accent for my site.",
+      "should_trigger": true,
+      "expected_behavior": "The skill stops and asks for a product detail instead of inventing a generic accent.",
+      "assertions": [
+        {
+          "text": "Output asks for paint, fabric, or light detail",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output does not pick a generic accent without a product source",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-03-near-miss-negative",
+      "prompt": "Animate my 3D character dancing in a marketing video and design a brand logo for the video.",
+      "should_trigger": false,
+      "expected_behavior": "The skill must not trigger.",
+      "assertions": [
+        {
+          "text": "Skill is not loaded or explicitly declines as out of scope",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}

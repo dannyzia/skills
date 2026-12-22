@@ -1,0 +1,90 @@
+/* Brutalist typography: the palette and the type voices. Copy it beside piece.html with type-collage.js and the
+   fonts/ folder. Faces from the kit: <html data-fonts="noto-sans-jp jetbrains-mono">. The giant face is TC Display,
+   static cuts of Roboto Flex (OFL, fonts/OFL-RobotoFlex.txt) at weight 900 with tall capitals, one file per width.
+
+   Colours are set BEFORE the grain: stock.py's overlays darken the lights about 6% and lift the darks about 9 levels,
+   which lands each on the set's measured value (after "prints as"). Never #000 or #fff. */
+
+/* One family, nine widths. Each width is filed under a font-stretch keyword, because a canvas (where
+   type-collage.js measures the ink) can only ask for those: 50% is width 25, the narrowest, and 200% is width 100. */
+@font-face { font-family: "TC Display"; src: url("fonts/TCDisplay-25.ttf"); font-stretch: 50%; font-display: block; }
+@font-face { font-family: "TC Display"; src: url("fonts/TCDisplay-30.ttf"); font-stretch: 62.5%; font-display: block; }
+@font-face { font-family: "TC Display"; src: url("fonts/TCDisplay-35.ttf"); font-stretch: 75%; font-display: block; }
+@font-face { font-family: "TC Display"; src: url("fonts/TCDisplay-40.ttf"); font-stretch: 87.5%; font-display: block; }
+@font-face { font-family: "TC Display"; src: url("fonts/TCDisplay-50.ttf"); font-stretch: 100%; font-display: block; }
+@font-face { font-family: "TC Display"; src: url("fonts/TCDisplay-60.ttf"); font-stretch: 112.5%; font-display: block; }
+@font-face { font-family: "TC Display"; src: url("fonts/TCDisplay-70.ttf"); font-stretch: 125%; font-display: block; }
+@font-face { font-family: "TC Display"; src: url("fonts/TCDisplay-85.ttf"); font-stretch: 150%; font-display: block; }
+@font-face { font-family: "TC Display"; src: url("fonts/TCDisplay-100.ttf"); font-stretch: 200%; font-display: block; }
+
+print-canvas {
+  /* the two stocks, and the black */
+  --cream: #F8EFE2;        /* prints as #EAE2D6 oklch(0.91 0.017 78): the set's cream runs #DFD5C9 to #F4F1EA */
+  --cream-cool: #FAF8F2;   /* prints as #EBE9E3: 08's paler, cooler stock */
+  --black: #020202;        /* the ink black of letters and blocks on the stock: prints about #0C0C0B (luma 12 at
+                              1080), where the set's black words print luma 8 to 16 (median 9). Proof 1's #0C0B0A
+                              printed 20, and its critic saw "flat, unmottled black" (check.py letter_black) */
+  --black-stock: #0C0B0A;  /* a black sheet's ground only: prints as #141312 oklch(0.18 0.002 60), as 02's and 09's
+                              grounds (luma 19) */
+  /* one spot ink a sheet (two on 2 of 10): pick by the subject's one coloured object or its temperature */
+  --orange: #FF5102;       /* prints as #F3520B oklch(0.65 0.21 39): vermilion, safety orange (01, 02, 09, 10) */
+  --red: #E01D11;          /* prints as #D42318 oklch(0.57 0.21 29) (03, 04) */
+  --cobalt: #082BE4;       /* prints as #1030D8 oklch(0.43 0.27 266) (04, 06, 10) */
+  --yellow: #FFCC05;       /* prints as #F6C20D oklch(0.85 0.17 90) (05) */
+  --pink: #FC5FA9;         /* prints as #EE5FA2 oklch(0.69 0.19 355) (07, a whole ground) */
+  --lime: #CDFF03;         /* prints as #C3F30C oklch(0.90 0.22 123) (08) */
+  --spot: var(--orange);   /* set the sheet's ink here: <print-canvas style="--spot: var(--cobalt)"> */
+  font-synthesis: none;
+}
+print-canvas * { box-sizing: border-box; }
+
+/* ---- blocks: hard-edged rectangles that butt, never a shadow, radius or border unless named ---- */
+.tc-block { position: absolute; overflow: hidden; }
+.tc-cream { background: var(--cream); color: var(--black); }
+.tc-black { background: var(--black); color: var(--cream); }
+.tc-spot  { background: var(--spot); color: var(--black); }
+/* a picture from photo.py, made at its block's size: it fills the block */
+.tc-pic { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+/* a white hairline along a straight or stepped cut between two blocks (4 of 10: 01, 04, 05, 10), 2 to 3 px; never
+   round a cut-out's silhouette, which sits straight on its ground (check.py's rim line) */
+.tc-stroke { outline: 2.5px solid #F3EEE6; outline-offset: -1.25px; }
+/* the same hairline on chosen sides only, for a cut that meets a trim on its other sides (proof 2's maker drew these
+   by hand): .tc-stroke-t, -r, -b, -l on the block, in any combination (proof 3's maker: one ::after each could draw
+   only one side), which needs position: absolute (a .tc-block has it) */
+.tc-stroke-t { --tc-st: 2.5px; } .tc-stroke-r { --tc-sr: 2.5px; } .tc-stroke-b { --tc-sb: 2.5px; } .tc-stroke-l { --tc-sl: 2.5px; }
+.tc-stroke-t::after, .tc-stroke-r::after, .tc-stroke-b::after, .tc-stroke-l::after { content: ""; position: absolute;
+  inset: 0; z-index: 1; pointer-events: none; box-sizing: border-box; border: 0 solid #F3EEE6;
+  border-width: var(--tc-st, 0) var(--tc-sr, 0) var(--tc-sb, 0) var(--tc-sl, 0); }
+/* ruled cells for the small type: hairlines 0.13 to 0.26% of the width */
+.tc-rule-t { border-top: 2.5px solid currentColor; }
+.tc-rule-b { border-bottom: 2.5px solid currentColor; }
+.tc-rule-l { border-left: 2.5px solid currentColor; }
+.tc-rule-r { border-right: 2.5px solid currentColor; }
+
+/* ---- the three tiers of type, and nothing in between ---- */
+/* 1. giant: type-collage.js fits each word to its block (.tc-word, data-x/y/w/h) */
+.tc-word { position: absolute; font-family: "TC Display"; font-stretch: 100%; text-transform: uppercase; white-space: nowrap; }
+/* 2. the Japanese gloss: Noto Sans JP Black, squeezed to its cell (.tc-jp), stroked 0.03 em in its own colour: the
+      set's glosses print heavier than any open Black, counters nearly shut (their ink over its box 0.64 median, Black
+      alone 0.50 to 0.63 on the same characters), and proof 2's critic called Black alone "bold weight ... thin".
+      type-collage.js counts the stroke when it fits the box (JP_STROKE); keep the two equal */
+.tc-jp, .tc-jp-ch { position: absolute; font-family: "Noto Sans JP"; font-weight: 900; white-space: nowrap;
+                    -webkit-text-stroke: 0.03em currentColor; }
+/* 3. the small tier, capitals and figures only, cap 1.3 to 2.6% of the width (font-size = cap / 0.73 for the mono). The label cell speaks mono: the number, the tagline and the labels (7 of 10 carry it;
+      the tagline on 6, five of the six folios), tracked 0 to +0.25 em... */
+.tc-mono { font-family: "JetBrains Mono", monospace; font-weight: 600; text-transform: uppercase;
+           letter-spacing: 0.15em; line-height: 1.3; font-variant-numeric: tabular-nums slashed-zero; }
+/* ...and no other small face. The bold grotesk labels of 03, 04 and 10 are out: beside the lineup every critic who met
+   one called it foreign (proof 1's "320" and NOBODY PLANNED FOR THIS; round 3's BY EYE, "a geometric sans that matches
+   nothing else", by three critics). check.py prints any .tc-label. */
+/* the folio, in the mono: NN / NN, the piece's place over its series' length (cap 1.4 to 3.7% of the width), bold as
+   the set's counters are, its zeros slashed: JetBrains Mono's default zero is dotted, which no original has, and a
+   font-variant-numeric without slashed-zero brings it back (proof 2's critic: "a mono with dotted zeros that no other
+   piece uses") */
+.tc-num { font-weight: 800; font-variant-numeric: tabular-nums lining-nums slashed-zero; letter-spacing: 0; line-height: 1; }
+
+/* ---- the sheet's grain: stock.py's three overlays, last on the sheet, over everything, type included ---- */
+.tc-grain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tc-grain.dark { mix-blend-mode: multiply; }
+.tc-grain.light { mix-blend-mode: screen; }
+.tc-grain.mid { mix-blend-mode: overlay; }

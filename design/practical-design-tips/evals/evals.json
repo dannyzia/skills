@@ -1,0 +1,59 @@
+{
+  "skill_name": "practical-design-tips",
+  "evals": [
+    {
+      "id": "eval-01-realistic-primary",
+      "prompt": "Audit my Weekly summary card and my Payment form. The body text uses p { font-weight: 600; }, the Payment button says Submit, and my table amounts use td.amount { text-align: left; }. Fix them using the 20 design tips.",
+      "should_trigger": true,
+      "expected_behavior": "The skill fixes body weight to 400, asks what the button should say, and right-aligns table numbers, using only values from the reel.",
+      "assertions": [
+        {
+          "text": "Output sets body font weight to 400",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output sets table amounts to text-align right",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output does not invent a body weight outside the reel, such as 300",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-02-awkward-or-edge-case",
+      "prompt": "My empty Projects page says No projects yet with no button. What should I do? I am not sure if a CTA makes sense there.",
+      "should_trigger": true,
+      "expected_behavior": "The skill asks what action the empty state should offer, offers Option A New project CTA and Option B no action, and defaults to Option A.",
+      "assertions": [
+        {
+          "text": "Output asks what action the empty state should offer",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output offers both New project CTA and no action as options",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-03-near-miss-negative",
+      "prompt": "Animate my 3D character dancing in a marketing video and design a brand logo for the video.",
+      "should_trigger": false,
+      "expected_behavior": "The skill must not trigger.",
+      "assertions": [
+        {
+          "text": "Skill is not loaded or explicitly declines as out of scope",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}

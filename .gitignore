@@ -1,0 +1,17 @@
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+
+# packaging artifacts (skills are kept as plain folders)
+*.zip
+New_Skills/_source_archives/
+
+# nested repo - has its own git history
+Charles Skills/
+
+# runtime/editor noise
+node_modules/
+__pycache__/
+*.pyc

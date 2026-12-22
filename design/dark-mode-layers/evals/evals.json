@@ -1,0 +1,59 @@
+{
+  "skill_name": "dark-mode-layers",
+  "evals": [
+    {
+      "id": "eval-01-realistic-primary",
+      "prompt": "Audit my Settings screen in dark mode. The background, cards, and pop-up all use the same brightness, so it looks flat. Fix the layers using the dark mode rule.",
+      "should_trigger": true,
+      "expected_behavior": "The skill reorders the layers so background is darkest, cards are lighter, and pop-ups are lightest, without inventing Apple hex values.",
+      "assertions": [
+        {
+          "text": "Output sets background darkest",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output sets pop-ups lightest",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output does not invent an Apple hex value for any layer",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-02-awkward-or-edge-case",
+      "prompt": "My pop-up is darker than my cards in dark mode and looks sunken. Should I keep it darker to make it feel deeper?",
+      "should_trigger": true,
+      "expected_behavior": "The skill says no, pop-ups must be lightest because they are closest to the light, and offers to lighten the pop-up.",
+      "assertions": [
+        {
+          "text": "Output says pop-ups must be lightest",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output offers to lighten the pop-up",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-03-near-miss-negative",
+      "prompt": "Animate my 3D character dancing in a marketing video and design a brand logo for the video.",
+      "should_trigger": false,
+      "expected_behavior": "The skill must not trigger.",
+      "assertions": [
+        {
+          "text": "Skill is not loaded or explicitly declines as out of scope",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}

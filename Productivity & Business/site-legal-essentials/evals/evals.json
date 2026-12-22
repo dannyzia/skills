@@ -1,0 +1,59 @@
+{
+  "skill_name": "site-legal-essentials",
+  "evals": [
+    {
+      "id": "eval-01-realistic-primary",
+      "prompt": "Audit my Room Notes site. Trackers run on with no cookie banner, my hero image was saved from Google, and my marketing email has no unsubscribe link. Fix them using the 10 site legal essentials.",
+      "should_trigger": true,
+      "expected_behavior": "The skill flags cookie consent, licensed images, and unsubscribe link, asks for confirmation, and says this is not legal advice.",
+      "assertions": [
+        {
+          "text": "Output flags cookie consent with trackers off until yes",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output flags the Google image as needing a license",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output does not invent a law name or guarantee",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-02-awkward-or-edge-case",
+      "prompt": "Just copy a privacy policy for me. I do not want to say what data I collect.",
+      "should_trigger": true,
+      "expected_behavior": "The skill asks what data is collected, why, and who sees it, and tells the user to have a lawyer review the draft instead of copying blindly.",
+      "assertions": [
+        {
+          "text": "Output asks what data is collected and why",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output tells the user to have a lawyer review it",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-03-near-miss-negative",
+      "prompt": "Animate my 3D character dancing in a marketing video and design a brand logo for the video.",
+      "should_trigger": false,
+      "expected_behavior": "The skill must not trigger.",
+      "assertions": [
+        {
+          "text": "Skill is not loaded or explicitly declines as out of scope",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}

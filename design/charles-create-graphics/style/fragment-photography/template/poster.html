@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-fonts="">
+<head>
+<meta charset="utf-8">
+<title>Fragmented photography</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="fragment-photography.css">
+<style>
+  /* Nothing is placed yet: every position comes from this sheet's picture and fragment-photography.md's ranges. Place blocks with
+     left/top/right/bottom in cqw (shares of the sheet's width W: left: 4.4cqw; top: 3.6cqw); a type block's left
+     edge is its letters' left edge within a hair. Keep every data-layer: check.py finds the type through them
+     (render --layers). */
+</style>
+</head>
+<body>
+<!-- w and h: this canvas's size in CSS px; any other shape works, given to frag.py as
+     --sheet WxH. The class is the ink scheme: on-deep (white type on a deep sky or a busy ground) or on-pale (a black
+     title and slate small type on a pale hazy sky). ground-texture="flat": the set has no grain anywhere. -->
+<print-canvas class="on-deep" w="1080" h="725" ground="#7FA9C4" ground-texture="flat">
+
+  <!-- 1. THE PICTURE: frag.py cut's layer (the model's plain photograph, fitted by frag.py fit, cut into fragments). -->
+  <img class="layer" src="pic/fragments.png" alt="" data-bleed data-layer="picture" data-step="1">
+
+  <!-- 2. THE TITLE: two words of the subject, one a line (add class "cond" for the condensed light voice).
+  <div class="blk title" data-layer="title" data-step="3" style="left:4.4cqw; top:3.6cqw">Word<br>Word</div> -->
+
+  <!-- 3. THE SMALL TYPE: the subtitle (a short phrase under the title, broken after every word or two), the short
+       rule, then the lists and catalogue lines in their places (a corner column, the foot): labels, never a sentence.
+       Lines break with <br>. Words are this piece's own, from its subject.
+  <div class="blk sub" data-layer="small" data-step="4" style="left:4.4cqw; top:...cqw">Word<br>Word word<br>Word</div>
+  <div class="rule" data-layer="small" data-step="4" style="left:4.4cqw; top:...cqw"></div>
+  <div class="blk small" data-layer="small" data-step="4" style="left:...; top:...">Adjective noun<br>Noun / noun / noun</div> -->
+
+</print-canvas>
+</body>
+</html>

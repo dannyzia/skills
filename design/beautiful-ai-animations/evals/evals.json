@@ -1,0 +1,59 @@
+{
+  "skill_name": "beautiful-ai-animations",
+  "evals": [
+    {
+      "id": "eval-01-realistic-primary",
+      "prompt": "Audit my Options dropdown. It opens with ease-in over 600ms, the menu items appear together, and my Save changes button has no press feedback. The dropdown menu has Edit project, Duplicate, Archive. Fix it using the 20 animation rules.",
+      "should_trigger": true,
+      "expected_behavior": "The skill fixes the dropdown to ease-out inside 150 to 250ms, staggers rows, and adds press scale, using only values from the reel.",
+      "assertions": [
+        {
+          "text": "Output sets dropdown duration to a value inside 150 to 250ms",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output sets entrance easing to ease-out",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output does not invent a dropdown duration outside the reel, such as 1000ms",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-02-awkward-or-edge-case",
+      "prompt": "My Project settings panel wobbles a lot when it opens. I like bounce for my fun confetti screen but this is my everyday settings panel. Should I keep the bounce here?",
+      "should_trigger": true,
+      "expected_behavior": "The skill asks whether this is everyday UI or a playful moment, offers Option A no overshoot and Option B keep bounce, and defaults to no overshoot.",
+      "assertions": [
+        {
+          "text": "Output asks whether the panel is everyday UI or a playful moment",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Output offers both no overshoot and keep bounce as options",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "eval-03-near-miss-negative",
+      "prompt": "Animate my 3D character dancing in a marketing video and pick a color palette for the video background.",
+      "should_trigger": false,
+      "expected_behavior": "The skill must not trigger.",
+      "assertions": [
+        {
+          "text": "Skill is not loaded or explicitly declines as out of scope",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "bdjobs-cli",
+  "version": "1.0.0",
+  "description": "CLI for searching jobs on bdjobs.com (Bangladesh's largest job board) via its own JSON APIs — English and Bengali postings, no authentication, zero runtime dependencies. Personal use only (bdjobs robots.txt disallows automated access sitewide).",
+  "type": "module",
+  "main": "src/cli.ts",
+  "bin": {
+    "bdjobs-search": "src/cli.ts"
+  },
+  "scripts": {
+    "start": "bun run src/cli.ts",
+    "test": "bun test --timeout 30000",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/bun": "1.3.14"
+  }
+}

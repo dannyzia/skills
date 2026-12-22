@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-fonts="jetbrains-mono">   <!-- Chakra Petch loads from fonts/ (copy it beside this file) -->
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<script src="/kit/lib/fit.js"></script>
+<link rel="stylesheet" href="industrial-tech.css">
+<script src="industrial-tech.js"></script>
+<style>
+  /* A box of parts, not a layout: this file replaces the piece.html that `print.mjs new` writes. Nothing below has a place yet: industrial-tech.md's layout (step 2), the subject and the picture decide every
+     position, in px with left/top/width/height. Keep what the sheet needs and delete the rest. This sheet's own
+     rules go here. Never opacity, a blend mode, a blurred shadow, a radius, a filter or a gradient. */
+</style>
+</head>
+<body>
+<!-- THE SHEET: dark (ground="#161616") on 8 of 11; a half-pale sheet puts .it-panel.pale bands on it; a render sheet
+     lays the render full bleed as the first child. Always ground-texture="flat": the set has no grain or paper. -->
+<print-canvas w="1080" h="1440" ground="#161616" ground-texture="flat">
+
+  <!-- PANELS: opaque flat rectangles square to the sheet, butted or overlapping on shared edges, no gutters, some run
+       off the trim, of different widths so their edges step: never three stacked on one pair of edges (industrial-tech.md,
+       step 3). Tones: (none) g1 #1d1d1d, .g2, .g3, .g4, .g6, .pale, .orange, .ground
+  <div class="it-panel g3" style="left:640px;top:0px;width:300px;height:560px"></div>
+  <div class="it-panel orange it-cut" style="left:130px;top:980px;width:330px;height:260px;--cut:18px"></div>
+       A CARD across a panel's edge and the giant or the picture, its hard shadow a shade panel 10 px behind it where
+       it falls on the white giant or a pale panel (on dark, no shade; a sheet stacks in two or more places):
+  <div class="it-shade it-cut" style="left:610px;top:530px;width:300px;height:220px;--cut:16px"></div>
+  <div class="it-panel g4 it-cut" style="left:600px;top:520px;width:300px;height:220px;--cut:16px"></div>
+  -->
+
+  <!-- PATTERNS: a hatch block or band, a dot field, a hazard-stripe block at an edge. A band that meets type goes
+       BEFORE the giant or word in this file, so it lies behind and the letters stay whole
+  <div class="it-hatch" style="left:0;top:300px;width:84px;height:500px"></div>
+  <div class="it-hatch" style="left:190px;top:1230px;width:330px;height:60px;--tone:#ffffff"></div>
+  <div class="it-dots" style="left:700px;top:620px;width:300px;height:180px"></div>
+  <div class="it-stripes" style="left:820px;top:120px;width:260px;height:190px"></div>
+  -->
+
+  <!-- THE GIANT CODE: 2 to 4 characters, white or .dark (industrial-tech.md, step 3), broken into shapes: upright, whole on the
+       sheet under a card over part of two letters, type or a drawing across it, or a hatch band behind it; turned
+       (.it-turn), its panel's edge or the trim through a letter. A ghost or outline only behind a white giant.
+       Inside a panel its left/top are the panel's. font-size = cap / 0.705. With type near it, place it by its ink
+       with fit.js (the kit then judges its letters, not its line box):
+       <span class="it-giant fit" data-x="120" data-y="160" data-size="300" data-w="0" data-cap="0" data-track="-0.02">38</span>
+  <div class="it-panel g6" style="left:520px;top:400px;width:420px;height:560px">
+    <span class="it-giant it-turn" style="left:60px;top:520px;font-size:300px">38</span>   (turned: the panel cuts it)
+  </div>
+  <span class="it-giant ghost" style="left:40px;top:700px;font-size:320px">38</span>   (behind a white giant)
+  <span class="it-giant outline" style="left:40px;top:700px;font-size:320px">38</span>
+  -->
+
+  <!-- THE MONO: title, list, small block, codes
+  <div class="it-title" style="left:160px;top:560px">LINE ONE<br>LINE TWO</div>   (its place: What changes per piece)
+  <div class="it-list it-turn" style="left:160px;top:1300px"><div class="on">ITEM<span class="it-num">01.</span></div><div>ITEM<span class="it-num">02.</span></div></div>   (a menu reads up the sheet; upright only beside the cluster)
+  <div class="it-small" style="left:160px;top:300px">TWO SHORT<br>LINES</div>
+  <it-sq class="org" size="6" style="left:640px;top:571px"></it-sq><div class="it-code grey" style="left:658px;top:570px">AB.01</div>   (a designation, on a panel's top or a rule)
+  <div class="it-code it-turn" style="left:90px;top:900px">A LINE READING UP THE SHEET</div>
+  -->
+
+  <!-- MARKS: each says something true (a bar's value is a real share, a menu's numbers count its items)
+  <it-bar value="0.4" w="180" h="6" style="left:160px;top:280px"></it-bar>
+  <it-bar class="up" value="0.4" w="700" h="6" style="left:96px;top:300px"></it-bar>   (upright: a rule running down through bands, B; after the bands in this file)
+  <it-btn dir="right" size="34" style="left:960px;top:1300px"></it-btn>
+  <it-ring n="02" style="left:300px;top:1100px"></it-ring>   (33 px, its ring filled with the ground, on a dark or a pale band)
+  <it-plus size="14" style="left:600px;top:240px;color:var(--orange)"></it-plus>   (on a block, a cell, a hatch or a letter)
+  <it-sq size="5" style="left:620px;top:396px"></it-sq>   (2 to 13 on a dark sheet: the grid's points, a panel's or an empty box's corners, a rule's end)
+  <it-axis len="160" dir="down" angle="30" style="left:420px;top:1000px;color:#5a5a5a"></it-axis>   (angle: along the drawing's own axis)
+  <it-rule style="left:160px;top:360px;width:120px;height:6px"></it-rule>
+  <it-rule style="left:0;top:96px;width:1080px;height:2px;background:#464646"></it-rule>   (a header's hairline: put a bar, codes, an icon or a square on it)
+  <it-icon kind="circle-arrow" dir="right" size="17" style="left:940px;top:1180px"></it-icon>   (cube, diamond, globe, x; style="color:var(--label)" for grey)
+  -->
+
+  <!-- PICTURES (industrial-tech-pictures.md): a render in a panel or full bleed (asked at twice its box);
+       a line drawing from lines.py as two masks
+  <div class="it-panel" style="left:0;top:820px;width:560px;height:620px"><img class="it-pic" src="pic/render.png" style="left:0;top:0;width:560px;height:620px" alt=""></div>
+  <div class="it-lines" style="left:40px;top:900px;width:480px;height:480px;--src:url(pic/part-lines.png);color:#8a8a8a"></div>
+  <div class="it-fill" style="left:40px;top:900px;width:480px;height:480px;--src:url(pic/part-fill.png)"></div>
+  -->
+
+</print-canvas>
+</body>
+</html>

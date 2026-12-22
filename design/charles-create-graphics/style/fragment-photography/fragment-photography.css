@@ -1,0 +1,78 @@
+/* Fragmented photography: the sheet's parts, for a sheet of any shape. The canvas is a size container, so every size
+   here is a share of the sheet: 1cqw is 1% of its width (W), 1cqh 1% of its height (H). Sizes in px are CSS px
+   on the template's canvas and scale by the ratio of the widths.
+   The picture is one whole-sheet layer from frag.py (pic/fragments.png); everything else is live type in two voices
+   and a short rule. No grain, no frame, no tint: the type is one flat ink, and nothing in the picture touches it.
+   Faces live in fonts/ beside this file (copy the folder into the piece): Noto Serif Display (OFL) for the title,
+   Outfit (OFL) for the small type. */
+@font-face { font-family: "Noto Serif Display"; src: url("fonts/NotoSerifDisplay-wdth-wght.ttf"); font-weight: 100 900; font-stretch: 62.5% 100%; }
+@font-face { font-family: "Outfit"; src: url("fonts/Outfit-wght.ttf"); font-weight: 100 900; }
+
+:root {
+  /* inks, measured on the set at 1080 px wide. One ink scheme per sheet, chosen by the sky behind the type. */
+  --ink-black: #05090C;     /* oklch(0.12 0.01 240): the title on a pale hazy sky (01: #000305, L 0.09) */
+  --ink-slate: #1B3C49;     /* oklch(0.34 0.05 225): the small type beside a black title (01's cores) */
+  --ink-slate-2: #466D7F;   /* oklch(0.51 0.05 225): its lists and catalogue lines, paler (01: L 0.46 to 0.54) */
+  --ink-white: #F7FBFA;     /* oklch(0.99 0.004 180): the title on a deep sky or a busy ground (02 to 04: L 0.99) */
+  --ink-white-1: #EDF3F3;   /* oklch(0.96 0.006 200): the subtitle beside a white title (L 0.93 to 0.98) */
+  --ink-white-2: rgba(237, 243, 243, 0.86); /* the lists and catalogue lines, dimmer (02: L 0.81 against 0.94) */
+}
+
+print-canvas { container-type: size; font-synthesis: none; }
+print-canvas * { box-sizing: border-box; }
+
+/* ---------- the picture: frag.py's layer, the whole sheet at 2x, in register ---------- */
+.layer { position: absolute; left: 0; top: 0; width: 100cqw; height: 100cqh; max-width: none; }
+
+/* ---------- ink schemes: put one class on the canvas ---------- */
+print-canvas.on-pale { --t: var(--ink-black); --s1: var(--ink-slate); --s2: var(--ink-slate-2); }
+print-canvas.on-deep { --t: var(--ink-white); --s1: var(--ink-white-1); --s2: var(--ink-white-2); }
+
+/* ---------- a block of type: placed by its top left (or right/bottom) in cqw, flush left ---------- */
+.blk { position: absolute; text-align: left; }
+
+/* ---------- the title: two words, one a line, high-contrast didone capitals ----------
+   Cap 5.3 to 7.9% W (the set's 5.8, 5.3, 6.2, 7.8): set --cap to a share of W, and the font size follows
+   (Noto Serif Display's caps are 0.714 em). Lines 1.11 to 1.28 caps apart (--pitch). Letters nearly touching. */
+.title {
+  --cap: 5.8;              /* % of W */
+  --pitch: 1.18;           /* line pitch in caps */
+  font-family: "Noto Serif Display", "Didot", serif; font-weight: 430; font-stretch: 82%;
+  font-size: calc(var(--cap) / 0.714 * 1cqw); line-height: calc(var(--pitch) * 0.714);
+  letter-spacing: -0.004em; text-transform: uppercase; color: var(--t); white-space: nowrap;
+  font-kerning: normal; font-variant-numeric: lining-nums;
+  /* The set's title letters were drawn by an image model and came through a JPEG: their edges rise in 1.50 to 2.05 px
+     at 1080 (median 1.6), where live type rises in 0.96 after the blind set's own JPEG save. This blur, 0.45 px on a
+     1080-wide sheet, brings ours to about 1.6 (check.py measures it). The small type takes a hair too (below). */
+  filter: blur(0.042cqw);
+}
+/* the condensed light voice (03): the same family at its narrowest, light, with the letters tighter */
+.title.cond { font-weight: 300; font-stretch: 62.5%; letter-spacing: -0.015em;
+  /* its thinner strokes need a hair more softness to rise like the set's: proof 1's condensed title rose in 1.41 px
+     at 0.042cqw, under the set's 1.50 to 2.05 */
+  filter: blur(0.05cqw); }
+
+/* ---------- the small type: a wide geometric sans in capitals, tracked open ----------
+   Two small sizes: the subtitle at cap 0.74 to 1.02% W (--cap 0.92), lists and catalogue lines at 0.56 to 0.83% W
+   (--cap 0.72); title cap over the smallest cap 7.1 to 11.9. Letter gaps 0.38 to 0.64 of the cap (about 0.25 em).
+   Lines 1.6 to 2.4 caps apart (--pitch). One or two words a line: the subtitle's longest line is 32 to 44% of the
+   title's widest (the set's), and only a keyword line of nouns joined by slashes runs longer. Outfit's caps are
+   0.70 em. */
+.sub, .small {
+  font-family: "Outfit", "Futura", sans-serif; text-transform: uppercase; white-space: nowrap;
+  font-size: calc(var(--cap) / 0.70 * 1cqw); line-height: calc(var(--pitch) * 0.70);
+  letter-spacing: 0.25em;
+  /* a hair of softness: on round 1's skies the small type rose in 0.76 to 0.79 px unsoftened, under the set's 0.81 to
+     1.51, and two makers each added this blur to reach 0.89 */
+  filter: blur(0.018cqw);
+}
+.sub   { --cap: 0.92; --pitch: 2.0; font-weight: 500; color: var(--s1); }
+.small { --cap: 0.72; --pitch: 2.1; font-weight: 400; color: var(--s2); }
+/* the small type's lines: break them with <br> (the template does). Lines as <span class="ln"> blocks also work, but
+   the kit's overlap check then reads the subtitle's first line as inside the title's descender box */
+.sub .ln, .small .ln { display: block; }
+
+/* ---------- the short rule: 1.4 to 3.2% W long, 2 to 3 px at 1080 (0.19 to 0.28% W), in the small type's ink ---------- */
+/* print-canvas .rule: the kit's print.css gives .rule a 1 px border-top in its own dark ink, which drew a black line
+   along proof 1's white rule; none here */
+print-canvas .rule { position: absolute; width: 2.0cqw; height: 0.21cqw; background: var(--s1); border: 0; }

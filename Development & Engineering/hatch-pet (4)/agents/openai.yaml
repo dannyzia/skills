@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hatch Pet"
+  short_description: "Create and repair eight-direction desktop pets"
+  default_prompt: "Use $hatch-pet to create a Codex pet with all standard animations and 16 look directions."

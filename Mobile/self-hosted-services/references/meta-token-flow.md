@@ -1,0 +1,9 @@
+# Meta Graph API token via Graph API Explorer (working inputs)
+
+Only validated mechanics are listed here; the full token generation for the dP Relay Bot app was still pending at last session end (see SKILL.md 'Known deployments').
+
+- **Permission typeahead**: synthetic KeyboardEvent sequences do NOT open the suggestion dropdown, and text typed that way stays 'pending' (or replaces the previous entry). What works: `fill_input('input[placeholder="Add a Permission"]', '<perm>')` (trusted CDP typing opens the dropdown), then click the suggestion element by its DOM-rect coordinates. The chip commits and 'Generate Access Token' turns solid blue.
+- **Adding permissions app-wide**: App dashboard → Use cases → 'Customize the <use case> use case' → each permission row has an Add button; a DOM `.click()` on it works, and status flips to 'Ready for testing'. Standard access suffices for Pages the developer account administers — no App Review.
+- **The consent dialog**: the Explorer's Generate Access Token opens it in a POPUP. Synthetic `.click()` on the button produced only empty about:blank popups; a real user click on the blue button is required. If the user reports nothing happened, check the popup blocker for developers.facebook.com.
+- **Token capture**: after consent the explorer redirects with the token in the URL fragment; with a hand-built dialog the fragment lands on the redirect URL — read `location.href` from the browser. Long-lived exchange needs the App secret (Settings → Basic → Show — Meta makes the user re-enter their Facebook password; they must type it).
+- Page token: `GET /me/accounts?access_token=<user-token>` returns each Page's token; exchange for long-lived via `/oauth/access_token?grant_type=fb_exchange_token` + app secret, then `/<page-id>?fields=access_token`.
