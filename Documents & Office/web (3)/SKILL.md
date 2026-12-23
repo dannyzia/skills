@@ -1,6 +1,6 @@
 ---
 name: zoom-meeting-sdk-web
-description: |
+description: "Embed Zoom meeting capabilities into web applications with two integration options: Client View (full-page) or Component View (embeddable)."
   Zoom Meeting SDK for Web - Embed Zoom meeting capabilities into web applications. Two integration
   options: Client View (full-page, familiar Zoom UI) and Component View (embeddable, Promise-based API).
   Includes SharedArrayBuffer setup for HD video, gallery view, and virtual backgrounds.

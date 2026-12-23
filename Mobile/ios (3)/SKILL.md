@@ -1,6 +1,6 @@
 ---
 name: zoom-meeting-sdk-ios
-description: |
+description: "Use this skill when building iOS apps with embedded Zoom meeting capabilities."
   Zoom Meeting SDK for iOS native apps. Use when embedding Zoom meetings in iOS with
   default/custom UI, PKCE + SDK auth, host start with ZAK, and mobile lifecycle handling.
 ---

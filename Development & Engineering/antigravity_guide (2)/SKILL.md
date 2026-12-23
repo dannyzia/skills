@@ -1,6 +1,6 @@
 ---
 name: antigravity-guide
-description: >-
+description: "Google Antigravity is an AI-first development platform."
   Guide and live docs workflow for Google Antigravity (AGY, `agy` CLI, App,
   IDE, extensions, Python SDK). Activate for questions on Antigravity features,
   models, sign-in, plans, Google Workspace, Gemini for business (Team Standard

@@ -1,6 +1,6 @@
 ---
 name: pptx
-description: >-
+description: "Use this skill for PowerPoint .pptx work."
   Read, create, and edit PowerPoint PPTX/PPT presentations.
   Covers: parsing, summarizing, extracting content, inspecting themes/layouts, creating new decks with PptxGenJS, and editing existing PPTX while preserving formatting.
 descriptions:

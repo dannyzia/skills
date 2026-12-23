@@ -1,6 +1,6 @@
 ---
 name: pdf
-description: >
+description: "Unified PDF skill. The model chooses the route based on user intent; this SKILL.md is an index. Each route has its own guide in docs/ . Read the guide before authoring or running anything."
   Unified PDF skill — generate, reformat, fill, and read PDFs. Covers: text-to-PDF (reports,
   resumes, proposals, 可视化报告), LaTeX thesis, Markdown→PDF conversion, PDF form filling, and PDF
   reading/extraction/OCR. Trigger on any task with PDF as primary input or output. Not for DOCX or

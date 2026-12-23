@@ -1,6 +1,6 @@
 ---
 name: xlsx
-description: >-
+description: "A pragmatic, recipe-first guide for reading, editing, creating, and recalculating .xlsx / .xlsm / .csv / .tsv files. The default pairing is pandas for tabular data + openpyxl for formulas, styles, named ranges, and charts . Recalculation through scripts/recalc.py (scripts/recalc.py) (LibreOffice headless) is mandatory before delivery — openpyxl writes formulas as strings and ne"
   Spreadsheet skill — read, edit, create, and convert .xlsx/.xlsm/.csv/.tsv files.
   Trigger when a spreadsheet file is the primary input or output: editing columns, formulas, formatting, charting, cleaning messy data, or creating new spreadsheets.
   Not for Word/HTML/PDF deliverables even if tabular data is involved.

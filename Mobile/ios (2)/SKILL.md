@@ -1,6 +1,6 @@
 ---
 name: zoom-video-sdk-ios
-description: |
+description: "Use this skill when building custom iOS video session experiences."
   Zoom Video SDK for iOS native apps. Use when building custom iOS video sessions with
   full UI control, token-based session auth, and event-driven media/participant flows.
 ---

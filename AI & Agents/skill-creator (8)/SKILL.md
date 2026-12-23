@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: |
+description: "Turn a reusable workflow into a dense skill, then verify it against a real prompt."
   Create a new Mavis skill with a short eval-driven loop. Use when the user asks to
   create a skill, turn a repeated workflow into a skill, or build a new reusable procedure.
   Do not use for improving or fixing an existing skill (use skill-refiner instead),

@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: >
+description: "This skill turns complex questions into grounded, readable, deliverable final answers. It is not quick Q&A, and it is not a simple search summary. It requires confirming factual background first, then judging the question direction, then analyzing and planning, then searching and verifying, and finally synthesizing the final answer."
   Use this skill for complex, open-ended Deep Research tasks that require
   external information verification. It is suitable for market/industry
   analysis, technical research, competitor research, trend judgment,

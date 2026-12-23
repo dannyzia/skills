@@ -1,6 +1,6 @@
 ---
 name: zoom-meeting-sdk-android
-description: |
+description: "Use this skill when building Android apps with embedded Zoom meeting capabilities."
   Zoom Meeting SDK for Android native apps. Use when embedding Zoom meetings in Android with
   default/custom UI, PKCE + SDK auth, join/start flows, and Meeting SDK API integration.
 ---

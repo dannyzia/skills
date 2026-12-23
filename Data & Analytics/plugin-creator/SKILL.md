@@ -1,6 +1,6 @@
 ---
 name: plugin-creator
-description: |
+description: "Create a valid local MiniMax Plugin package and place it at {{DATA_DIR}}/plugins/<plugin-directory / . Use the active data directory exactly as rendered in this skill; do not assume ~/.minimax , because profiles may resolve to another directory."
   Create, update, and validate a local MiniMax Plugin V1 package inside the active MiniMax Code
   Desktop data directory. Use when the user asks to create a custom Plugin, combine MCP servers
   and Skills into a Plugin, or repair a locally imported MiniMax Plugin. The output lives under

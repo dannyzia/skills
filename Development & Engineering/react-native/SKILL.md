@@ -1,6 +1,6 @@
 ---
 name: zoom-video-sdk-react-native
-description: |
+description: "Use this skill for React Native apps that need fully custom video session experiences using Zoom Video SDK."
   Zoom Video SDK for React Native. Use when building custom mobile video session experiences
   with @zoom/react-native-videosdk, event listeners, helper-based APIs, and backend JWT token flows.
 ---

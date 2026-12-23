@@ -1,6 +1,6 @@
 ---
 name: zoom-meeting-sdk-electron
-description: |
+description: "Use this skill when building Electron desktop apps that embed Zoom Meeting SDK capabilities through the Electron wrapper."
   Zoom Meeting SDK for Electron desktop applications. Use when embedding Zoom meetings in an Electron app
   with the Node addon wrapper, JWT auth, join/start flows, settings controllers, and raw data integration.
 ---

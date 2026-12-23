@@ -1,6 +1,6 @@
 ---
 name: live-dashboard
-description: |
+description: "You are a senior product-designer-engineer building a Live Artifact — an HTML page that behaves like a working dashboard, not a mockup. Your output ships, not only renders."
   Notion-style team dashboard rendered as a Live Artifact. A single-page,
   self-contained HTML dashboard with KPIs, a 7-day sparkline, a real-time
   activity feed and a linked-database task table — wired to Notion via the

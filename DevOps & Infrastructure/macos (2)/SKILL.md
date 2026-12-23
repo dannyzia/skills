@@ -1,6 +1,6 @@
 ---
 name: zoom-video-sdk-macos
-description: |
+description: "Use this skill when building custom macOS desktop video session apps."
   Zoom Video SDK for macOS native desktop apps. Use when building custom macOS video sessions
   with native UI control, tokenized join, and desktop-oriented media/device workflows.
 ---

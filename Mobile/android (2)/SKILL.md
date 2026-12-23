@@ -1,6 +1,6 @@
 ---
 name: zoom-video-sdk-android
-description: |
+description: "Use this skill when building Android apps with custom real-time video sessions."
   Zoom Video SDK for Android native apps. Use when building custom Android video experiences
   with full UI control, session tokens, raw media options, and event-driven participant state.
 ---

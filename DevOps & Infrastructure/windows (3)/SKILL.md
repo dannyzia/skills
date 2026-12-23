@@ -1,6 +1,6 @@
 ---
 name: zoom-meeting-sdk-windows
-description: |
+description: "Embed Zoom meeting capabilities into Windows desktop applications for native C++ integrations and headless bots."
   Zoom Meeting SDK for Windows - Native C++ SDK for embedding Zoom meetings into Windows desktop
   applications. Supports custom UI architecture with raw video/audio data, headless bots, and deep
   integration with meeting features. Includes SDK architecture patterns and Windows message loop handling.

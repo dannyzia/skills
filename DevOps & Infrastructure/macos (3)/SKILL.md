@@ -1,6 +1,6 @@
 ---
 name: zoom-meeting-sdk-macos
-description: |
+description: "Use this skill when building macOS apps with embedded Zoom meeting capabilities."
   Zoom Meeting SDK for macOS native apps. Use when embedding Zoom meetings in macOS with
   default/custom UI, PKCE + SDK auth, host start/join flows, and desktop meeting feature controllers.
 ---

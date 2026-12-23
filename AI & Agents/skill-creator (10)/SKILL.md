@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: >-
+description: "This skill provides guidance for creating effective skills."
   Guide for creating effective skills. This skill should be used when users want
   to create a new skill (or update an existing skill) that extends Kilo's
   capabilities with specialized knowledge, workflows, or tool integrations.

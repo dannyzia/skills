@@ -1,6 +1,6 @@
 ---
 name: webapp-testing
-description: >-
+description: "To test local web applications, write native Python Playwright scripts."
   Toolkit for interacting with and testing local web applications using
   Playwright. Supports verifying frontend functionality, debugging UI behavior,
   capturing browser screenshots, and viewing browser logs.

@@ -10,7 +10,7 @@ metadata:
     - "GB/T 9704-2012 Layout Standard for Official Documents"
     - "IEEE / ACM / APA / MLA / Chicago / Turabian Style Guides"
     - "Springer LNCS / Nature / HBR Document Templates"
-description: >
+description: "Replace <skill_dir with the actual skill path shown by the loader."
   Unified DOCX skill — create, template-apply, edit/fill, read, repair, and compare Word documents.
   Use for formal Word deliverables and DOCX diagnosis. Not for PDF/PPT or casual plain-text drafting.
 descriptions:
