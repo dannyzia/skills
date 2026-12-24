@@ -30,9 +30,12 @@ it before any structural change. This skill is the operational workflow.
 
 ## Workflow: Charles Skills repo sync
 
-`python "_meta/sync_charles.py"` pulls skills from `Charles Skills\charles-skills\skills\`
+`python "_meta/sync_charles.py"` pulls skills from
+`New_Skills\_source_archives\Charles Skills\charles-skills\skills\`
 (repo wins on conflict). If the repo added a group folder, add it to GROUP_MAP
-in the script first. Never modify `Charles Skills\` itself.
+in the script first. Never modify the source repos in `_source_archives\`
+(`Charles Skills\`, `botble-codex-skills\`) — only the weekly update script
+pulls them.
 
 ## Always after structural changes
 
