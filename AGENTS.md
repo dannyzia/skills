@@ -23,9 +23,11 @@ Codex, Cursor, Gemini CLI, opencode, Hermes, or a human).
     ├── Uncategorized\               <- keyword-miss skills awaiting review
     ├── Video, Audio & Media\
     ├── Writing & Content\
-    ├── Charles Skills\              <- GIT REPO. NEVER modify, move or reorganize it.
     ├── New_Skills\                  <- INTAKE folder. Drop new skills here, then run
-    │                                    _meta\process_new_skills.py to file them.
+    │   │                                _meta\process_new_skills.py to file them.
+    │   └── _source_archives\        <- upstream source repos (git, auto-pulled weekly):
+    │                                    Charles Skills\, botble-codex-skills\.
+    │                                    NEVER modify these — only the weekly script pulls.
     ├── _meta\                       <- maintenance scripts (see below)
     ├── skill-catalog.html           <- self-contained catalog (open in any browser)
     ├── AGENTS.md                    <- this file (single source of truth)
