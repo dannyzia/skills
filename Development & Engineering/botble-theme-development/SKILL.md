@@ -62,7 +62,16 @@ uses — inspect its `composer.json` / `theme.json` and existing controllers bef
 - Name public routes with the `public.` prefix and controller methods `get*` / `post*`.
   Core and plugins rely on these conventions when filtering and generating URLs.
 - Wrap every user-facing string in `__('...')` and ship `lang/*.json`. Themes are
-  translated from the admin UI; hardcoded English breaks that workflow.
+  translated from the admin UI; hardcoded English breaks that workflow. Use `trans()`
+  only for plugin/package/core namespaces from theme code.
+- **Media paths go through RvMedia**: `RvMedia::getImageUrl($image, 'thumb')` — never
+  hand-build asset/media URLs. Pass editor-controlled images through RvMedia in shortcodes.
+- Prefer `ThemeSupport` helpers (`registerSocialLinks()`, `registerPreloader()`, …) over
+  duplicating those theme options by hand; use `Theme::getSiteTitle()` / `getLogo()` /
+  `getSiteCopyright()` instead of custom globals.
+- No CDN assets and no inline `<script>`/`<style>` blocks — declare everything in the
+  theme's asset pipeline (see `references/assets.md`). Split Blade views approaching
+  ~150 lines into partials; avoid DB queries in header/footer partials (use composers).
 - Print admin/user HTML with `{!! BaseHelper::clean($html) !!}`; escape everything else
   with `{{ }}`. This allows rich text without opening an XSS hole.
 - Guard plugin-dependent code with `is_plugin_active('blog')` etc. A theme must not

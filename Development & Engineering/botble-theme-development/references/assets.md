@@ -100,3 +100,25 @@ export default {
 
 `npm run dev` / `npm run production` from the project root, then publish. Vite minifies
 production output **without** adding a `.min` suffix — reference the `out` filenames.
+There is no watch mode or dev server in Botble's Vite pipeline — don't prescribe `npm run watch`.
+
+### Legacy themes on Laravel Mix (e.g. Martfury)
+
+Some themes (notably older marketplace themes like **Martfury**) build with **Laravel Mix**
+(`webpack.mix.js`) — sometimes alongside a leftover `vite.build.mjs`. For such themes:
+
+- **Preserve the theme's existing build pipeline.** Do not introduce a second toolchain and
+  do not convert Mix → Vite during small/clone work.
+- Check `package.json` scripts to see which pipeline is actually wired (`mix` vs `vite`).
+- Add new assets through the pipeline the theme already uses; declare them in
+  `webpack.mix.js` (Mix themes) or `vite.build.mjs` (Vite themes) — never both.
+
+### TailwindCSS v4 themes
+
+When the theme uses Tailwind v4, configuration lives in CSS, not `tailwind.config.js`:
+
+- Use `@source`, `@custom-variant dark`, and `@theme` directives.
+- Define design tokens with OKLCH colors.
+- Dark mode via a `.dark` class on `<html>`.
+
+(Build/Tailwind conventions adapted from zakblacki/botble-codex-skills, MIT.)
