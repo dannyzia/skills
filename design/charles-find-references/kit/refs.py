@@ -6,7 +6,7 @@
       like:<s03:12>        more like that picture (signed in): on its own page when it's from Cosmos or Pinterest, and
                            through Cosmos' search by picture when it's from anywhere else
       photo:<file>         Cosmos' search by picture (signed in). It uploads a 1600 px copy with no metadata
-      pin:<words>          search Pinterest (signed in)
+      pin:<words>          search Pinterest (signed in, and only through Aside)
       board:<address>      one board: /user/slug on Cosmos, /user/slug/ on Pinterest, or s03:12 for the Pinterest
                            board a pin sits on
       boards:<name>        the two biggest Cosmos boards with that name
@@ -24,11 +24,11 @@
   refs.py names                          CARI's index of named aesthetics, with dates
   refs.py sites                          which sites may be used, and which are signed in
   refs.py allow cosmos|pinterest         record the person's yes for a site (`deny` takes it back)
-  refs.py script cosmos|pinterest        the script to run in that site's page with a browser tool, when there is no Aside
+  refs.py script cosmos                  the script to run in Cosmos' page with a browser tool, when there is no Aside
 
 Dropped before you look: videos and ads, files under --min px (500 on the long side), anything this run has already
-shown, second copies of a piece (the larger file is kept), and pictures the site flags as AI or whose own credit, caption
-or link says so (--keep-ai keeps those).
+shown, second copies of a piece (the larger file is kept), and pictures the site flags as AI, whose own credit, caption or
+link says so, or that have the exact size ChatGPT makes (--keep-ai keeps those).
 """
 import argparse, base64, fcntl, hashlib, html, io, json, os, re, shutil, subprocess, sys, tempfile, threading, time
 import urllib.error, urllib.parse, urllib.request
@@ -44,6 +44,8 @@ Image.MAX_IMAGE_PIXELS = 300_000_000                                            
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "charles-find-references.json"
 LOCKS = [Path(tempfile.gettempdir()) / f"find-references-{i}.lock" for i in (0, 1)]   # two pages at a time, whoever asks
 PAGES = 16                                                                            # signed-in pages a run may open
+PIN = {"day": 75, "gap": 5}                       # Pinterest: pages a day (what a day of tests opened with no trouble), seconds between two
+PIN_LOCK = Path(tempfile.gettempdir()) / "find-references-pinterest.lock"
 TERMS = {"cosmos": "Cosmos' terms restrict automated tools, and signed-in pages are read on the person's own account",
          "pinterest": "Pinterest's terms forbid automated searching without permission, and it can suspend the account"}
 MU = threading.Lock()
@@ -52,6 +54,10 @@ MU = threading.Lock()
 AI_SAID = re.compile(r"mid ?journey|\bsref\b|\bai[ -]?(art|generated|made|expanded|enhanced|images?|posters?|designs?|designer|creator|artist|creative|visuals?|studio|video|film|fashion|photo|photography|anime|model|prompts?)\b|\b(made|created|generated) (with|by|using) ai\b|#ai\b|\baiart|gen ?ai\b|stable ?diffusion|dall[ -·]?e\b|nano ?banana|chat ?gpt|gpt[ -]?image|ideogram|adobe firefly|\bprompts?\b", re.I)
 AI_WHO = re.compile(r"\bAI\b|(?i:prompt|midjourney|sref|lovart|higgsfield|(^|[._])ai([._]|$)|aiart|ai_?art|_ai\b)")
 AI_SITE = re.compile(r"promptbase|prompthero|midjourney|lexica\.art|civitai|openart\.ai|krea\.ai|ideogram|lovart|higgsfield|leonardo\.ai|playground\.com|nightcafe|seaart|tensor\.art|youmind", re.I)
+
+# ChatGPT's picture tool writes these exact sizes, and both sites keep them. Of 16,144 finds, 100 had one and were posted
+# since it came out in April 2025: nearly all looked generated, and only 4 said so.
+GPT = {(1254, 1254), (1086, 1448), (1448, 1086), (1024, 1536), (1536, 1024), (941, 1672), (1672, 941), (1122, 1402), (1402, 1122)}
 
 # Runs in the page. Each tile's own data holds the file, size, date, credit and AI flag; `bare` is what is left if the
 # site changes how it stores them.
@@ -64,6 +70,8 @@ const cosmos = () => { const out = new Map(); for (const el of document.querySel
 const pinterest = () => { const out = new Map(); for (const el of document.querySelectorAll('[data-test-pin-id], [data-test-id="pin"], [data-grid-item]')) { let e = null; for (const n of [el, ...el.querySelectorAll('*')].slice(0, 30)) { e = up(n, v => v.images && (v.images.orig || v.images['736x']) && v.id, 60); if (e) break; } if (!e || out.has(String(e.id))) continue; const o = e.images.orig || e.images['736x'], d = e.created_at ? new Date(e.created_at) : null;
   out.set(String(e.id), { id: String(e.id), site: 'pinterest', kind: e.is_promoted ? 'ad' : e.videos ? 'video' : 'StaticImage', url: o.url, thumb: (e.images['474x'] || e.images['736x'] || o).url, w: o.width, h: o.height, ai: false, date: d && !isNaN(d) ? d.toISOString().slice(0, 10) : '', caption: ((e.title || e.grid_title || '').trim() || (e.description || '').trim() || e.auto_alt_text || '').slice(0, 220), src: e.link || '', by: (e.pinner || {}).full_name || '', handle: (e.pinner || {}).username || '', board: (e.board || {}).url || '' }); } return [...out.values()]; };
 const boards = () => { const out = []; for (const el of document.querySelectorAll('[data-testid="cluster-tile"]')) { const c = up(el, v => 'slug' in v && 'numberOfElements' in v, 40); if (c) out.push({ path: '/' + ((c.owner || {}).username || '?') + '/' + c.slug, n: c.numberOfElements || 0, followers: c.followersCount || 0 }); } return out; };
+const trouble = () => { const bad = /(unusual|suspicious|strange) (activity|behaviou?r)|(verify|confirm|prove) (that )?you.{0,4}re (a )?(human|not a robot)|not a robot|security (check|challenge)|captcha|account (has been |was |is )?(suspended|deactivated|locked|limited|restricted)|temporarily (blocked|limited|restricted)|too many requests|access denied|safe mode/i, seen = e => { const r = e.getBoundingClientRect(); return r.width > 100 && r.height > 100 && getComputedStyle(e).visibility !== 'hidden'; };
+  const said = [...document.querySelectorAll('[role="dialog"], [role="alertdialog"]')].filter(seen).map(d => d.innerText).join(' ').match(bad) || (document.querySelector('[data-test-pin-id]') ? null : `${document.title} ${document.body ? document.body.innerText.slice(0, 3000) : ''}`.match(bad)); return said ? said[0] : [...document.querySelectorAll('iframe[src*="captcha"], iframe[src*="arkose"]')].some(seen) ? 'a captcha' : ''; };
 const signedOut = () => location.host.includes('pinterest') ? !document.querySelector('[data-test-id="header-profile"], [data-test-id="header-avatar"]') : !!document.querySelector('a[href="/login"]');
 """
 
@@ -80,7 +88,8 @@ try {
   else {
     for (let i = 0; i < 40; i++) { rows = await ask(A.site); if (rows.length > 3) break; if (pin && i > 8 && i % 6 === 0) { await pg.mouse.move(640, 500); await pg.mouse.wheel(0, 1500); } await sleep(500); }
     const shut = await ask('signedOut'); out('AUTH', { in: !shut });
-    if (!(shut && A.login)) {
+    const stop = pin ? await ask('trouble') : ''; if (stop) out('STOP', stop);
+    if (!stop && !(shut && A.login)) {
       if (A.photo) {
         await fs.mkdir('./artifacts', { recursive: true }); await fs.writeFile('./artifacts/photo.jpg', Buffer.from(A.photo, 'base64')); const was = rows.map(r => r.id).join();
         await pg.locator('[data-testid="search-page-search-by-image-btn"], button[aria-label="Visual search"]').first().click(); await sleep(1500);
@@ -114,7 +123,9 @@ def config():
 
 def keep(c):
     CONFIG.parent.mkdir(parents=True, exist_ok=True)
-    CONFIG.write_text(json.dumps(c, indent=1) + "\n")
+    new = CONFIG.with_name(f"{CONFIG.stem}.{os.getpid()}.{threading.get_ident()}.new")
+    new.write_text(json.dumps(c, indent=1) + "\n")
+    os.replace(new, CONFIG)                                                    # whole or not at all: another run may be reading it
 
 
 def aside_bin():
@@ -181,6 +192,31 @@ def signed_out_chrome(url):
     return rows
 
 
+def pinterest(url, args, profile=None):
+    """One Pinterest page, only ever looked at: one at a time on this computer, with a short pause between. A captcha or a
+    warning turns Pinterest off until the person has had a look."""
+    with open(PIN_LOCK, "a") as h:
+        fcntl.flock(h, fcntl.LOCK_EX)
+        c, today = config(), time.strftime("%Y-%m-%d")
+        was = c.get("pinterest", {})
+        n = was.get("pages", 0) if was.get("day") == today else 0
+        if not profile and "pinterest" not in c.get("allow", []):
+            raise RuntimeError("Pinterest has just been turned off. Go on without it")
+        if n >= PIN["day"]:
+            raise RuntimeError(f"{n} Pinterest pages today is plenty. Go on without it")
+        time.sleep(max(0, was.get("last", 0) + PIN["gap"] - time.time()))
+        note = lambda **k: keep({**(now := config()), **k, "pinterest": {**now.get("pinterest", {}), "day": today, "pages": n + 1, "last": round(time.time(), 1), **k.get("pinterest", {})}})
+        note()                                                                 # counted before it opens, in case this is cut short
+        got = aside("pinterest", {"url": url, "login": True, **args}, profile)
+        note()
+        if got.get("STOP") and not profile:
+            note(allow=[s for s in config().get("allow", []) if s != "pinterest"], pinterest={"stopped": f"{today}, it showed {got['STOP']!r}"})
+            raise RuntimeError(f"Pinterest showed {got['STOP']!r}, so it's off now. Don't open it again, here or any other way. Tell the person, who can look at the account and turn it back on")
+    if not profile and "ROWS" not in got:
+        raise RuntimeError("Pinterest is signed out in this browser. Ask the person to sign in there, and go on without it")
+    return got
+
+
 def page(run, site, path, login=False, **args):
     """One page of a site, in the browser the person is signed in to."""
     url = {"cosmos": "https://www.cosmos.so", "pinterest": "https://www.pinterest.com"}[site] + path
@@ -191,8 +227,12 @@ def page(run, site, path, login=False, **args):
         if run.s["pages"] >= run.limit:
             raise RuntimeError(f"{run.limit} site pages is this run's limit, to keep use light. `--more` doubles it, only when the person asked for more")
         run.s["pages"] += 1
+    if site == "pinterest":
+        if not aside_bin():
+            raise RuntimeError("Pinterest is read only through Aside, and there's no Aside here. Go on without it")
+        return pinterest(url, args)["ROWS"]
     if aside_bin() and yes:
-        got = aside(site, {"url": url, "login": login or site == "pinterest", **args})
+        got = aside(site, {"url": url, "login": login, **args})
         if "ROWS" not in got and "BOARDS" not in got:
             raise RuntimeError(f"{site} is signed out in this browser. Ask the person to sign in there, then `refs.py allow {site}` again")
         return got.get("ROWS", got.get("BOARDS"))
@@ -204,13 +244,22 @@ def page(run, site, path, login=False, **args):
 def cmd_allow(a):
     c = config()
     c["allow"] = sorted(set(c.get("allow", [])) | {a.site})
+    if a.site == "pinterest":
+        c.get("pinterest", {}).pop("stopped", None)
+    keep(c)
     if aside_bin():
         ids = re.findall(r"^([0-9a-f-]{36})", subprocess.run([aside_bin(), "host", "profiles"], capture_output=True, text=True, timeout=60).stdout, re.M)
-        for pid in ids or [None]:
-            home = "https://www.cosmos.so/explore" if a.site == "cosmos" else "https://www.pinterest.com/"
+        known = c.get("profile", {}).values()                     # the profile that's signed in to the other site goes first
+        for pid in sorted(ids, key=lambda i: i not in known) or [None]:
             try:
-                if aside(a.site, {"url": home, "want": 1}, pid)["AUTH"]["in"]:
+                got = aside("cosmos", {"url": "https://www.cosmos.so/explore", "want": 1}, pid) if a.site == "cosmos" else pinterest("https://www.pinterest.com/", {"want": 1}, profile=pid)
+                c = config()
+                if got.get("STOP"):
+                    print(f"Pinterest showed {got['STOP']!r}. Tell the person before anything opens it again")
+                    return cmd_deny(a)
+                if got["AUTH"]["in"]:
                     c.setdefault("profile", {})[a.site] = pid
+                    keep(c)
                     print(f"{a.site}: allowed, and signed in (Aside profile {pid})")
                     break
             except (RuntimeError, KeyError, subprocess.TimeoutExpired):
@@ -218,8 +267,7 @@ def cmd_allow(a):
         else:
             print(f"{a.site}: allowed, but no Aside profile is signed in. Ask the person to sign in, then run this again")
     else:
-        print(f"{a.site}: allowed. There's no Aside here, so read it with a browser tool: `refs.py script {a.site}`")
-    keep(c)
+        print("cosmos: allowed. There's no Aside here, so read it with a browser tool: `refs.py script cosmos`" if a.site == "cosmos" else "pinterest: allowed, but it's read only through Aside, and there's no Aside here")
 
 
 def cmd_deny(a):
@@ -234,8 +282,13 @@ def cmd_sites(a):
     for s in ("cosmos", "pinterest"):
         if s in c.get("allow", []):
             how = "signed in through Aside" if c.get("profile", {}).get(s) else "allowed, no signed-in Aside profile found"
+            if s == "pinterest":
+                p = c.get("pinterest", {})
+                how += f", {p.get('pages', 0) if p.get('day') == time.strftime('%Y-%m-%d') else 0} pages opened today"
         else:
             how = ("signed-out search and boards only (no `like`, no `photo`)" if s == "cosmos" else "off") + f". {TERMS[s]}. The person's yes: `refs.py allow {s}`"
+            if s == "pinterest" and c.get("pinterest", {}).get("stopped"):
+                how = f"off since {c['pinterest']['stopped']}. Only the person turns it back on, after a look at the account: `refs.py allow pinterest`"
         print(f"{s}: {how}")
     print("always on: cari, open, arena, web")
 
@@ -337,12 +390,24 @@ def open_collections(words):
 
 clean = lambda s: re.sub(r"\s+", " ", re.sub(r"</?n>", "", s or "")).strip()
 named = lambda r: [clean(n) for n in re.findall(r"<n>(.*?)</n>", r.get("caption") or "")]
-says_ai = lambda r: bool(r.get("ai") or AI_SAID.search(clean(r.get("caption"))) or AI_WHO.search(f"{clean(r.get('by'))} {r.get('handle') or ''}") or AI_SITE.search(r.get("src") or ""))
+when = lambda r: (re.search(r"\d{4}(-\d\d)?", str(r.get("date") or "")) or ["9999"])[0]
+gpt_size = lambda r: (r.get("w"), r.get("h")) in GPT and when(r) >= "2025-04"
+says_ai = lambda r: bool(r.get("ai") or gpt_size(r) or AI_SAID.search(clean(r.get("caption"))) or AI_WHO.search(f"{clean(r.get('by'))} {r.get('handle') or ''}") or AI_SITE.search(r.get("src") or ""))
+
+
+def own(log):
+    """Is this list of saved pieces one this tool wrote, or none at all? Other tools keep a refs/refs.json too."""
+    try:
+        return not log.exists() or all("found_by" in x for x in json.loads(log.read_text()))
+    except (ValueError, TypeError):
+        return False
 
 
 class Run:
     def __init__(self, path, more=False):
         self.dir, self.work = Path(path), Path(path) / "work"
+        if not own(self.dir / "refs" / "refs.json"):
+            raise SystemExit(f"{self.dir / 'refs'} holds pieces this tool didn't save, and `save` would replace them. Give --run a folder of its own")
         self.work.mkdir(parents=True, exist_ok=True)
         if not (self.dir / ".gitignore").exists():                             # other people's work never goes into a repository
             (self.dir / ".gitignore").write_text("*\n!.gitignore\n!LOOK.md\n")
@@ -429,7 +494,7 @@ def draw(rows, big=False, known=None, most=99):
     def one(r):
         try:
             im = Image.open(io.BytesIO(view(r, big)))
-            if not r.get("w") and (r.get("true_size") or not r.get("thumb")):
+            if not r.get("w") and r["site"] != "cosmos" and (r.get("true_size") or not r.get("thumb")):
                 r["w"], r["h"] = im.size
             im = im.convert("RGB")
             if big:
@@ -487,12 +552,13 @@ def cmd_go(a):
             return job, None, str(e), None, None
         except Exception as e:
             return job, None, f"{e.__class__.__name__}: {e}" if not isinstance(e, RuntimeError) else str(e), None, None
-        n = {"found": len(rows), "AI": 0, "small": 0, "seen before": 0}
+        n = {"found": len(rows), "videos and ads": 0, "AI": 0, "small": 0, "seen before": 0}
         with MU:
             seen = set(run.s["seen"])
         fresh = []
         for r in rows:
             if not r.get("url") or re.search("video|gif|^ad$", r.get("kind") or "", re.I):
+                n["videos and ads"] += 1
                 continue
             if r["id"] in seen or r["url"] in seen:
                 n["seen before"] += 1
@@ -600,6 +666,8 @@ def cmd_save(a):
         except Exception as e:
             print(f"{ref}: the full-size file didn't load ({str(e)[:60]}). Save again and only this one is fetched")
             continue
+        if gpt_size({**r, "w": im.width, "h": im.height}):
+            print(f"{ref}: exactly a size ChatGPT makes. Keep it only if its link shows who made it")
         score, why = (int(why[0]), why[1:].lstrip(" :,-")) if re.match(r"[0-3]\b", why) else (None, why.strip())
         maker = re.search(r"(?:^|,? )by ([A-Z0-9][^,;]{2,60})$", why)
         host = urllib.parse.urlsplit(r.get("src") or "").netloc.replace("www.", "")
@@ -616,7 +684,7 @@ def cmd_save(a):
         year = re.search(r"(?:,|\(|\bin|\bfrom|\bc\.) ?((?:1[5-9]|20)\d\d)\b(?!s)", clean(r.get("caption"))) if site else None   # "..., 1988", never "1993 Print"
         home = {"cosmos": f"https://www.cosmos.so/e/{r['id']}", "pinterest": f"https://www.pinterest.com/pin/{r['id']}/"}.get(r["site"], r.get("src"))
         out.append({"file": name, "score": score, "why": why[:maker.start()].rstrip(" ,") if maker else why, "maker": maker.group(1) if maker else None, "posted_by": clean(r.get("by")), "caption": clean(r.get("caption")),
-                    "date": (year.group(1) if year else "") if site else r.get("date", ""), **({"posted": r.get("date", "")} if site else {}), "source": r.get("src") or home, "page": home, "size": list(im.size), **({"licence": licence(r)} if r.get("licence") else {}), "found_by": run.s["sheets"][ref.strip().split(":")[0]]["job"]})
+                    "date": (year.group(1) if year else "") if site else r.get("date", ""), **({"posted": r.get("date", "")} if site else {}), "source": r.get("src") or home, "page": home, "size": list(im.size), **({"licence": licence(r)} if r.get("licence") else {}), "ref": ref.strip(), "found_by": run.s["sheets"][ref.strip().split(":")[0]]["job"]})
     if not out:
         raise SystemExit("nothing saved")
     for f in old - {x["file"] for x in out}:
@@ -653,8 +721,8 @@ def main():
         s.add_argument("--run", required=True)
     sub.add_parser("names")
     sub.add_parser("sites")
-    for c in ("allow", "deny", "script"):
-        sub.add_parser(c).add_argument("site", choices=["cosmos", "pinterest"])
+    for c, sites in (("allow", ["cosmos", "pinterest"]), ("deny", ["cosmos", "pinterest"]), ("script", ["cosmos"])):
+        sub.add_parser(c).add_argument("site", choices=sites)
     a = ap.parse_args()
     globals()[f"cmd_{a.cmd}"](a)
 

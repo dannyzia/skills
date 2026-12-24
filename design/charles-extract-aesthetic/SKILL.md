@@ -91,28 +91,45 @@ What did they give?
 │     (references/looking.md, "Websites")
 ├── A video → a still at every cut (E frames <video> --scenes 0.3 --out refs/frames) and each shot's length
 └── One image, or only a look's name ("grainy gradient poster") → search for the look (below). A look with a
-      history (Swiss style, Bauhaus) takes its canonical pieces from museum collections first, each with its
-      source, because a search returns today's copies of it
+      history (Swiss style, Bauhaus) takes the period's own pieces first, each with its source, because a search
+      returns today's copies of it
 ```
 
-**Fewer than 12 pieces: search for the look.**
+**Fewer than 12 pieces: search for the look, once.** When charles-find-references is installed
+(`<skill>/../charles-find-references/SKILL.md`), run it as its page says: one fresh agent, 10 to 17 minutes. Give that
+agent:
 
-1. `E search "<the look's name>" --out work/search/<words>`, then again with the words for what it looks like
-   ("blurred sprinter poster"). It searches Cosmos signed out and saves every result at full size, with a sheet.
-   Pinterest shows no pins to a script: search it only in a browser the session already has, signed out, and never
-   make a script pass for a browser. Why: a site that turns scripts away has said no.
+- the request: "more finished <posters, covers: what the set is made of> in the look of these", with any name or
+  words the person gave the look. For a look with a history, add "the period's own pieces, never today's copies";
+- the pieces you have, as its photos, and "never upload them" (no `photo:` job) unless the person has said it may;
+- `work/find/` as its `DIR`, and `--min 800` on every `go`. Why: step 2 measures texture, and a small copy has lost it.
+
+Then copy its 3s into `refs/`, each with its `refs.json` entry, and never a 2, even when that leaves fewer than 8. Why: a
+2 has something off, and step 4 would count that as the look. Blind judges put 71% of its 3s squarely in the look and 5%
+of its 2s, and a run that added four 2s to reach 8 took all four out again.
+
+Don't open its wall: step 2's shows the finds beside the person's own pieces. Its `LOOK.md` gives step 3 a name to check,
+never a rule, because nothing in it was measured.
+
+Without charles-find-references, search Cosmos signed out, for at most 20 minutes:
+
+1. `E search "<one piece you could picture>" --out work/search/<words>`, five times, each a different thing the look is
+   made for, then two or three things you'd see on it: "a 2000 magazine advertisement, person alone in a modern glass
+   interior, pale cyan daylight, small white sans serif headline". Never only the look's name, a mood or a list of
+   designers. Why: 43 searches by names and loose words kept none of 1,208 pictures.
 2. Look once at each `sheet.jpg`, and keep only finished pieces in the same look: posters, covers, stamps. Never
    wallpapers, textures, mockups, inspiration packs or photographs that only share a subject.
-3. Copy each piece you keep into `refs/`, with its `refs.json` entry from `search.json`.
-4. Stop at 12 pieces or 20 minutes, whichever comes first, and write each search in LOG.md with how many pieces it
-   gave.
+3. Copy each piece you keep into `refs/`, with its entry from `search.json`, and write each search in LOG.md with how
+   many pieces it gave.
+
+Never gather from Pinterest with a script: its terms forbid automated searching.
 
 Why search and not the maker: the person wants the look of the pieces in front of them, and a look shows in many
 makers' work. A set from many hands also keeps one maker's habits out of the rules. One run read a single maker's
 archive for 1 hour 47 minutes, looked at about 2,800 images and added nothing to its 4 pieces.
 
-- 12 to 30 pieces, never fewer than 8 without saying so. Why: an aesthetic is what repeats, and below 8 a rule can't
-  be told apart from one piece's subject.
+- 12 to 30 pieces. Still under 8 after the search? Go on with what there is, count every rule out of it, and say so.
+  Why: an aesthetic is what repeats, and below 8 a rule can't be told apart from one piece's subject.
 - Full-size files, never feed screenshots: a screenshot halves the resolution and adds the app's compression, which
   measures as grain and blur that aren't in the work.
 - Every file goes in `refs/refs.json` (`fetch` writes it; add entries by hand for saved files): file, source, maker,
@@ -123,7 +140,9 @@ archive for 1 hour 47 minutes, looked at about 2,800 images and added nothing to
 
 1. **The wall.** `E sheet refs --labels --out work/wall.jpg`. Look once and write in LOG.md the 3 things
    every piece shares and the 3 that change most, before measuring anything. Why: thumbnails show what repeats, and
-   a first impression written down early gets tested later instead of quietly confirmed.
+   a first impression written down early gets tested later instead of quietly confirmed. A find that doesn't belong
+   beside the person's own pieces goes to `work/left-out/` with its entry, once you've seen it 1080 px wide: a
+   thumbnail hides blur and grain.
 2. **The set's numbers.** `E set refs --width 1080 --json work/set.json`. Read across the rows: a column with a
    narrow range is a candidate rule (near-black in all of them, 45 to 60% flat ground). A shared aspect is not: it is
    the test sheet's shape (step 6). Measure at 1080 px wide, the size the critics see: two runs had to measure their
@@ -154,10 +173,10 @@ archive for 1 hour 47 minutes, looked at about 2,800 images and added nothing to
    Why: one agent tagging 30 pieces drifts, and a second look that tries to disprove catches the misreads. Those
    five words are read off whole sheets: one run wrote "every solid and every ramp is clean" after measuring only
    the solids. A rule is a count across the set, which doesn't need every piece tagged in depth.
-6. **The critic's reading.** Before any rule, one fresh critic reads 8 to 12 originals that span the set, alone
-   (blind-rounds.md, "The critic's reading"). Write its answer in LOG.md. Why: in 8 runs, round 1's same-hand critic
-   named the decision the guide had missed ("sharp hairlines always meet grainy, soft-focus light"), and that cost a
-   round to learn.
+6. **The critic's reading.** Before any rule, one fresh critic reads 8 to 12 originals that span the set (all of a
+   smaller one), alone (blind-rounds.md, "The critic's reading"). Write its answer in LOG.md. Why: in 8 runs, round 1's
+   same-hand critic named the decision the guide had missed ("sharp hairlines always meet grainy, soft-focus light"),
+   and that cost a round to learn.
 
 ## 3. Name it
 
@@ -187,11 +206,13 @@ rules (copies made before any rule cost one run 75 minutes): the guide is tested
    8. the idea;
    9. the words: which facts, which years, whose names, and where they come from. Why: invented words (a fictional
       museum, a year still to come, a dummy barcode) gave ours away in 7 runs.
-2. **Keep a decision as a rule** when it holds in at least 80% of the set (count it: "17 of 20"). A decision the
-   critic's reading names is counted like any other, and goes in only if it holds. Then delete every rule a good
-   designer follows anyway ("the type is legible", "one focal point"): it costs the maker attention and changes
-   nothing. Why: the decisions that make a look are the ones a capable model misses, and everything else it already
-   knows. One run took a critic's "sheet-wide wear" without counting it, and only 3 of its 12 originals had it.
+2. **Keep a decision as a rule** when it holds in at least 80% of the set (count it: "17 of 20"), or in all of the
+   person's own pieces when they gave 3 or more ("4 of 4", theirs). Why the second: theirs are the look they asked for,
+   and finds can outnumber them (9 of 13 in one run). A decision the critic's reading names is counted like any other,
+   and goes in only if it holds. Then delete every rule a good designer follows anyway ("the type is legible", "one
+   focal point"): it costs the maker attention and changes nothing. Why: the decisions that make a look are the ones a
+   capable model misses, and everything else it already knows. One run took a critic's "sheet-wide wear" without
+   counting it, and only 3 of its 12 originals had it.
 3. **Write each rule as one line with a number and a why.**
    - Colour: OKLCH and hex with its share.
    - Type: size as a share of the canvas width, tracking in em.

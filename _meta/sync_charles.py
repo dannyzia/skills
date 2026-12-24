@@ -17,7 +17,7 @@ import shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "Charles Skills" / "charles-skills" / "skills"
+SRC = ROOT / "New_Skills" / "_source_archives" / "Charles Skills" / "charles-skills" / "skills"
 GROUP_MAP = {
     "design": "Design",
     "drops": "Design",

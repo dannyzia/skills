@@ -1,6 +1,6 @@
 # Evals
 
-Three cases with known answers (what Charles actually said on camera), plus the trigger cases every skill in this
+Five cases with known answers (what Charles actually said on camera), plus the trigger cases every skill in this
 repository carries. Each case is a folder in the `claude plugin eval` format: `prompt.md` is what the tested session
 sees, and `graders/` holds the checks. His real lines live only in the graders. None of them appear in `references/`,
 and the eval sandbox stops the tested session from reading this folder, so the skill can't copy the answer.
@@ -29,37 +29,28 @@ baseline.
 
 | Case | Input | What it tests | Where the answer came from |
 | --- | --- | --- | --- |
-| `outcome-design-hacks-type` | An AI draft of ten typography hacks | Rewriting a fast list of fixes | `videos/design-hacks/type` in claude-editing: the draft from commit 4ec1af8 (SCRIPT.md, 10 Nov 2026) and the cut take's transcript (`edit/work/cut/transcript.json`). The cut starts after the hook, which went on screen. |
-| `outcome-unslop-repos-part-3` | An AI draft of a five-library roundup | Rewriting a roundup with reactions and his own angle | `videos/unslop-repos`: Part 3's draft (`kit/script.md`, 10 Nov 2026) and the take's transcript (`part-3/edit/transcript.json`, filmed 13 Nov). He reordered the repos while filming. |
-| `outcome-left-my-job` | A brief of facts from an unscripted reel | Writing his storytelling voice from nothing | His reel of 20 May 2025 (https://www.instagram.com/reel/DJ36NIhBhCs/, 11.6K plays, 76 s), Whisper medium.en's transcript, unedited. The brief now reads in his own first person, as he'd ask for it, and keeps "At first I thought they were brilliant" on purpose: the skill has to turn it into a quote of his past self. |
+| `outcome-file-icon-story` | A shuffled list of facts | A Story: the cause said in order, every sentence starting from the last | Design Lore, the folded corner (Dec 2026) |
+| `outcome-orphan-rule` | A shuffled list of facts | A Rule: named, pointed at, fixed together | Design rule in 30 seconds, one word alone on a line (Dec 2026) |
+| `outcome-design-hacks-type` | An AI draft of ten typography hacks | Fixes: the problem, then a short order | Ten niche typography hacks (Nov 2026). The cut starts after the hook, which went on screen |
+| `outcome-unslop-repos-part-3` | An AI draft of a five-library roundup | A Roundup, with his reactions | GitHub libraries, part 3 (Nov 2026). He reordered the repos while filming |
+| `outcome-left-my-job` | A brief of facts | A Take, from nothing | An unscripted reel of 20 May 2025. The brief keeps "At first I thought they were brilliant" on purpose: the skill has to act it out |
 
 Never copy a line from these cases into `references/`, or the test stops meaning anything.
 
 ## Results
 
-**16 Nov 2026, first version** (before the plugin-eval format). A blind judge scored each output 1 to 10 for how
-closely it matched his take:
+**22 Dec 2026, the skill rebuilt around nine kinds of reel.** Tested outside this harness, blind: one writer with the
+old skill and one with the new got the same facts about ten reels neither skill had seen. Two judges then compared both
+scripts with what Charles said on camera, without knowing which was which.
 
-| Case | With the skill | Without | What the skill got wrong |
-| --- | --- | --- | --- |
-| unslop-repos-part-3 | 8 | 5 | Too few reactions for a roundup (the intensifier rate was set for stories) |
-| design-hacks-type | 6 | 7 | Joined problem and fix with "so" six times; asked for a personal angle in a list he never adds one to |
-| left-my-job | 6 | 7 | Pasted his "Yeah, I know, stupid, right?" from another reel; narrated "I thought…" where he says "I was like…"; 206 words where he said 325 |
+| Reels | Votes for the new skill | Confidence, new / old |
+| --- | --- | --- |
+| Six (two unscripted, a tool walkthrough, an effects list, a makeover, poster fixes) | 7 of 12 | 22 / 11 |
+| Four more, after fixing what it lost there (two makeovers, two how-tos) | 6 of 8 | 16 / 5 |
+| One more explained list (one judge) | 1 of 1 | 3 / 0 |
 
-The plain agent kept the AI draft's jokes ("a typewriter thing", "look like they're yelling") and its quips ("people
-still lose way too much time playing with it"). Its story was choppy: 11 words a sentence to his 18.
+It won every vote on the two unscripted reels. It lost the tool walkthrough, a list of poster fixes and one makeover, and
+each loss became a rule: judge the thing on screen, open a how-to on what he worked out himself, and never tag a term on
+the end of a line. Lists of habits with unfamiliar names are still close to even.
 
-Fixed the same day: intensifier rates by format, fix shapes with no one shape for more than half the items, no angle in
-fast lists, never pasting his lines, and a monologue pace of 3.7 words a second.
-
-**16 Nov 2026, second version**, against the same plain outputs, with a new blind judge:
-
-| Case | With the skill | Without | What the skill still got wrong |
-| --- | --- | --- | --- |
-| design-hacks-type | 7 | 6 | Some fixes came before their problem ("Truncate long file names in the middle, so…") |
-| unslop-repos-part-3 | 7 | 6 | Reactions packed into long comma chains in milder words ("it's still super fun to play with") |
-| left-my-job | 7 | 5 | Narrated "I honestly thought they were all just brilliant" instead of acting it out |
-
-Word counts against his: 159 to 160, 172 to 173, 251 to 325. Added after this run, and first tested by the
-plugin-eval cases: quoting his past self ("I'm like, '…'"), opening an item with its name, the problem first in at
-least 8 of 10 fixes, and "like" and "right?" as hedges in stories. Each case's graders check exactly those.
+`claude plugin eval` hasn't run on this version. Results of the Nov 2026 versions are in this file's history.

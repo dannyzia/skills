@@ -14,7 +14,7 @@ Feels: <one line: what a viewer feels, and why>
 
 ## The rules
 1. <one line, with a number>. Why: <one clause>.
-   (3 to 8 rules, each held by at least 80% of the set)
+   (3 to 8 rules, each kept by SKILL.md step 4's count)
 
 ## What changes per piece
 - <the variable>: <its range>. Decided by <the subject / the idea / the format>.

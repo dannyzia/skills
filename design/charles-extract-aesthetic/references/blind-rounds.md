@@ -156,8 +156,10 @@ be a new folder, and a VOID's new critic reads the same one.
     pieces a critic already caught prove the next critic's eye, and no piece is made only for the control.
 - **The lineup.** Before a run's first round, fix the originals and the weak control every round is judged beside,
   once: `E lineup <work> --real <4 to 6 originals> --weak <2 pieces>`, with `--match` as below, or for a run with
-  scored rounds `--from-key keys/rK.json` with its best round's key. Pick the originals from the set's strongest,
-  across its range (`variables`), never only the ones nearest ours. Why the same ones every round: drawn anew each
+  scored rounds `--from-key keys/rK.json` with its best round's key. Take the person's own pieces first, then the set's
+  strongest, across its range (`variables`), never only the ones nearest ours. Why theirs first: they are the look the
+  person asked for, and the same-hand critic is told most of the pieces are one designer's, which pieces a search added
+  are not. Why the same ones every round: drawn anew each
   round, the originals moved the score more than the climb did (one run's rank gap went 1.33, 1.50 and 2.00 while
   ours stayed at a mean place of 6.67). Why the strongest across the range: a critic shown only the plainest
   originals passes anything.

@@ -52,23 +52,32 @@ Codex, Cursor, Gemini CLI, opencode, Hermes, or a human).
    The Design category's real directory name is lowercase `design`. Resolve it
    as `D:\My Projects\Skills\design\`; display it as "Design" via CAT_LABEL in
    rebuild_catalog.py.
-5. Never move, rename, delete or git-modify `Charles Skills\`. It is a separate
-   repository the user updates manually. Only `_meta\sync_charles.py` reads
-   from it.
+5. Never modify, rename or git-reorganize the source repos in
+   `New_Skills\_source_archives\` (`Charles Skills\`, `botble-codex-skills\`).
+   They are upstream git repositories; only the weekly update script pulls
+   them, and `sync_charles.py` reads from Charles Skills.
 6. Do not delete `_meta\` — it contains the maintenance scripts.
 7. Leave `Skills.md` and `new 4.md` alone — they are the user's notes.
 
 ## Maintenance scripts (_meta\)
 
     python "_meta/process_new_skills.py"   # file New_Skills inbox + rebuild catalog
-    python "_meta/sync_charles.py"         # pull latest skills from Charles Skills repo
+    python "_meta/sync_charles.py"         # pull Charles skills into categories
     python "_meta/rebuild_catalog.py"      # rescan all folders, regenerate catalog
+    "_meta/update-source-skills.bat"       # weekly scheduled job: pull source repos,
+                                           # sync, file, rebuild, commit & push
 
-sync_charles.py copies `Charles Skills\charles-skills\skills\<group>\<skill>`
-into its category (repo copy REPLACES the existing copy). GROUP_MAP at the top
-maps repo groups: design -> Design, drops -> Design, editing -> Video, Audio &
-Media, qol -> Productivity & Business. If the repo adds a group, add it to
-GROUP_MAP first. Run rebuild_catalog.py afterwards.
+Source repos live in `New_Skills\_source_archives\`:
+- `Charles Skills\charles-skills` (github.com/LemonFace0309/charles-skills)
+- `botble-codex-skills` (github.com/zakblacki/botble-codex-skills) — its
+  `skills\*` folders are copied into New_Skills by the weekly script.
+
+The Windows Task Scheduler task "SkillSources-WeeklyUpdate" runs
+`_meta\update-source-skills.bat` every Sunday 09:00. It logs to
+`_meta\update-sources.log`. Recreate with:
+
+    schtasks /Create /TN "SkillSources-WeeklyUpdate" /SC WEEKLY /D SUN /ST 09:00 ^
+      /TR "D:\My Projects\Skills\_meta\update-source-skills.bat"
 
 After ANY structural change (add / remove / rename / re-categorize / sync),
 run rebuild_catalog.py so the catalog matches the disk.

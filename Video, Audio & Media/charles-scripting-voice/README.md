@@ -1,7 +1,7 @@
 # charles-scripting-voice
 <!-- text-only -->
 
-Writes the words you say on camera so they sound like you talking, not like an AI script.
+Writes the words you say on camera so you can film them without changing a line.
 
 ```bash
 npx skills add LemonFace0309/charles-skills --skill charles-scripting-voice
@@ -10,25 +10,30 @@ npx skills add LemonFace0309/charles-skills --skill charles-scripting-voice
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or
 `~/.agents/skills/` (Codex).
 
-## What it does
+## Why AI scripts sound like AI
 
-- Writes each line from its job: the hook, the next item in a list, a turn in a story, the ask at the end
-- Cuts what I cut from every AI draft I filmed: jokes about the topic, clever closing clauses, punchy verdicts and
-  clipped grammar
-- Adds what I add, fits the script to the clock (about 3.3 words a second over demos, 3.7 talking), and reads every
-  line out loud before handing it over
+This skill comes from every line an AI wrote for me next to what I actually said on camera, about 1,700 lines, plus
+every note I sent back. You'd expect my changes to make a script more casual. They don't.
 
-## Examples
-
-Lines an AI wrote for me, and what I actually said on camera:
+When I change a line I make it more exact. I make it longer almost twice as often as I make it shorter. I put the
+reason back in, say the proper term, and point at the thing on screen. What I take out is the clever stuff: the
+slogans, the pictures, the neat little endings.
 
 | AI draft | What I said |
 | --- | --- |
-| When a password's wrong, don't just turn it red. Shake it, like your mum saying no. | When a password's wrong, don't just turn it red, shake it too so it's obvious. |
-| HSL lies about lightness. Build your palettes in OKLCH, and the same lightness actually looks the same. | Our eyes perceive brightness differently, so HSL isn't optimal. Use OKLCH instead. |
+| This sidebar has six, which is a lot for your eye to follow. | You can see here that this sidebar has 6, which makes it chaotic and ugly. |
+| That space belongs to the list, not to a link. | The gap causes your cursor to blink while hovering between navigation items. |
+| Put a real sky behind it. Now it belongs somewhere. | It's a flight tracker so let's add a sky background. Now it feels immersive. |
+| HSL lies about lightness. | Our eyes perceive brightness differently, so HSL isn't optimal. |
 
-`references/edits.md` has 22 of these rewrites, and `references/lines.md` has my real lines for each job, with the
-reel and its views.
+## What it does
+
+- Picks who you're being first. A fast list is robotic on purpose, a story isn't, and they need different sentences.
+  There are nine kinds, each with its own recipe and whole scripts to read
+- Explains the thing in full, then cuts whole parts to fit the time. It never squeezes a sentence
+- Makes the changes I'd make while filming, before I film
+- Asks five questions of every line: can they follow it, could they use it, would I defend it, would I say it, does it
+  earn the next one
 
 ## Try it
 
@@ -39,14 +44,14 @@ reel and its views.
 
 ## Make it yours
 
-It's tuned to me. To make it sound like you, swap `references/lines.md` and `references/edits.md` for your own lines
-and your own rewrites of AI drafts, then swap the three known-answer cases in `evals/` for three of your own reels and
-test the change (below).
+It's tuned to me. To make it sound like you, swap the three files in `references/` for your own: `scripts.md` (whole
+scripts as you said them), `edits.md` (lines an AI wrote for you and what you said instead) and `lines.md` (your openers,
+turns and sign-offs). Then swap the known-answer cases in `evals/` for reels of your own and test the change.
 
 ## Test a change
 
-`evals/` holds three of my reels with known answers: an AI draft or a brief as the input, and what I actually said on
-camera, which only the graders see. Run them before keeping a change to the skill:
+`evals/` holds reels of mine with known answers: a brief as the input, and what I actually said on camera, which only the
+graders see. Run them before keeping a change to the skill:
 
 ```bash
 node scripts/eval.mjs charles-scripting-voice outcomes

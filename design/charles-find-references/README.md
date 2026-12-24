@@ -17,7 +17,8 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 - Works out what your look is, and what people call it when it has a name. Blue-green CD covers and early phone ads
   turned out to be Gen X Soft Club.
 - Searches twice. The second round uses the words that worked in the first, and follows the best finds to more like them.
-- Drops AI pictures. A script removes the ones that admit it, and the rest get caught by eye.
+- Drops AI pictures. A script removes the ones that admit it or come in ChatGPT's exact sizes, and the rest get caught by
+  eye.
 - Scores every piece, keeps only what belongs, and never pads the set.
 - Writes down what the pieces share, with counts ("one hue plus black: 14 of 16"), so you know which part is the look.
 
@@ -42,8 +43,9 @@ line, signed in to [Cosmos](https://www.cosmos.so). Any browser tool that can ru
 neither, it still searches Cosmos signed out through Chrome, but it can't follow a piece to more like it.
 
 Cosmos and Pinterest both limit automated tools in their terms, so it asks before it uses your account, opens at most 16
-pages a run, and leaves Pinterest off unless you turn it on. In blind tests Pinterest added about one good piece in
-sixteen.
+pages a run, and leaves Pinterest off unless you turn it on. Pinterest finds the most, but its terms forbid automated
+searching, so it could cost you the account. That's your call. Turned on, it's read in Aside, one page at a time, and it
+stops if Pinterest shows a captcha or a warning.
 
 A run takes 10 to 30 minutes. It costs nothing beyond your agent.
 

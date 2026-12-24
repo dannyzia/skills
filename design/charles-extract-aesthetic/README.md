@@ -44,6 +44,8 @@ is much quicker.
 
 ## Pairs with
 
+- **charles-find-references** finds the rest when you give it fewer than 12 pieces, or only a look's name. Install both
+  and this one uses it by itself.
 - **charles-create-graphics** makes posters in the looks it already has. A new look's guide from here can become one
   of them.
 - **charles-color-analysis** goes deeper when the colour is the question.

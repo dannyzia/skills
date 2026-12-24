@@ -10,7 +10,7 @@ Good pieces per sheet of 40, scored blind on six looks (posters, branding, recor
 | Job | Good per sheet | Sheets with none | Reach for it when |
 |---|---|---|---|
 | `cari:` | 3.8 | 38% | the look is on CARI's list |
-| `pin:` | 1.9 | 19% | the person has allowed Pinterest |
+| `pin:` | 1.9 | 19% | always, when Pinterest is on |
 | `like:` | 1.2 | 35% | you have a find with type, layout and a picture |
 | `photo:` | 1.0 | 33% | the person gave photos and is happy to upload one |
 | `cosmos:`, one piece described | 0.9 | 52% | always. Half come back empty, which is why a round has five |
@@ -33,10 +33,13 @@ Good pieces per sheet of 40, scored blind on six looks (posters, branding, recor
 
 ## Pinterest
 
-Only after `R allow pinterest`. It reads keywords, not sentences: 6 to 12 of them, the format, what it's made for and the
-visible things (`pin:robotics brand guidelines black orange monospace typography isometric line drawing`). Designers' names
-do work here (`pin:Kazumasa Nagai Mitsuo Katsui poster 1980s glowing light gradient`). Use searches; its `like:` drifts to
-phone wallpapers and came back with nothing good half the time.
+On once the person has allowed it, and then the best single source: 11 or 12 good pieces of 12 on every look tested, where Cosmos
+ranged from 5 to 12. How to word a `pin:` search is in SKILL.md, step 2. A pin's `like:` follows its shape: from a
+bare gradient it brought phone wallpapers.
+
+It's the person's own account, so the tool opens one page at a time and only ever looks. A captcha or a warning about the
+account turns Pinterest off: don't open it again, and tell the person what it showed. Read it only with this tool, in Aside:
+another route has none of that.
 
 ## Named aesthetics (CARI)
 

@@ -1,104 +1,163 @@
 ---
 name: charles-scripting-voice
-description: "Writes or rewrites the words Charles says on camera (hooks, item lines, explanations, calls to action) so they sound like him talking, not like an AI script, built from his real rewrites. Use when a session drafts a reel script, voiceover or hook, adapts someone else's reel into his words, or he says a line sounds AI or stiff. Written prose such as post captions or READMEs is out of scope."
+description: "Writes or rewrites the words Charles says on camera (hooks, item lines, explanations, stories, calls to action) so he can film them without changing a line, built from what he changes in AI drafts. Use when a session drafts a reel script, voiceover or hook, adapts someone else's reel into his words, or he says a line sounds AI, stiff or unclear. Written prose such as post captions or READMEs is out of scope."
 ---
 
 # Goal
 
-Charles reads a script once, to his phone, and it has to sound like him telling a friend about something he found: plain words, his own reactions and facts, sentences that keep going with "and then", "so" and "which". Every AI draft he has filmed, he rewrote while filming. He cut the jokes, softened the punchy claims and put his own angle in (`references/edits.md` has 22 of those rewrites, line by line). Write the version he would have said, so he can read it straight.
+Charles reads the script once, to his phone, and changes nothing: not while he films, not in a note afterwards.
 
-This skill covers spoken words only. On-screen text and editing belong to charles-claude-editing. Written prose (READMEs, post captions) is out of scope and gets plain writing without these rules: they're built for speech, and a caption written like a spoken run-on reads badly.
+He hears it the way a viewer does: one time, mid-scroll, with no design background. A line comes back when he can't follow it, can't see using it, wouldn't defend it, wouldn't say it, or doesn't need it. Making it sound casual fixes none of those. When he changes a line he makes it more exact: a fuller sentence, the proper term, the reason, and words that point at the screen. So write the clear explanation first.
 
-# Steps
+This covers spoken words only. Text on screen, editing and written prose (captions, READMEs) belong elsewhere.
 
-Walk all six for every script, even a single hook.
+# 1. Choose who he's being
 
-## 1. Load the format and the facts
-
-- When the repository has format playbooks (claude-editing's `formats/README.md` lists them) and the video is in one of those formats, read its playbook. Keep a format's fixed lines word for word, such as the Day N opener "This is the ___ AI gives you." with its "Now it feels ___." payoffs, and the accent reels' "___ and ___. <verdict>. Add a little ___. Now ___." Without playbooks, keep word for word any fixed line Charles gives you. Steps 2 to 6 apply to every other line.
-- Before writing a line, list the facts each item needs: the name, a number, who made it, what it does on screen, and what Charles himself uses, built or found. If you have no angle of his for the video, ask him for one ("Do you use any of these?") rather than inventing it. When charles-reel-plans runs you, write the draft line its step 5 asks for instead, and name it as his to change. A fast list of hacks or terms carries no angle, so don't ask (step 4).
-
-Why: a line sounds like him when it carries a fact only he has ("I personally have two of these at home", "it was actually created by my co-founder"). An AI fills that gap with a joke, and the joke is the first thing he cuts.
-
-## 2. Write each line from its job
+He's robotic on purpose in some reels and himself in others. Pick one before you write a word:
 
 ```
-What is this line for?
-├── The hook (the first sentence)
-│   ├── He dug into something himself → "I reverse engineered ___ to see how ___." Put the surprising number in the same sentence ("…can make $1.9 billion a year, which is nearly twice what Duolingo makes.")
-│   ├── Something that happened to him → the fact first, with its number: "I just left my 300,000 a year new grad job, and now I'm just a disappointment." / "<N> days ago, I ___."
-│   ├── News he's reacting to → his reaction, then the news: "I've literally never been this terrified of AI in my life. So OpenAI just ___." / "___ just released ___, and the results are genuinely terrifying."
-│   ├── Advice → "Here's how ___." / "In 60 seconds, I'm gonna show you how ___." / "I don't know who needs to hear this, but if you're ___, ___." / "<N>% of people are ___, and it's ___."
-│   ├── A roundup (tools, libraries, deals) → "These are some insane ___ for ___." or "Ten out of ten insane ___ if you are a ___." Name who it's for.
-│   ├── A set of fixes → "Here are ten ___ hacks that will make your ___ feel like ___."
-│   └── A fixed-format opener → the playbook's words, unchanged
-├── Bringing in the next item → in this order: "So first off, X." → "Next is X." / "Next up, X." / "Then there's X." → "And last, X." / "And lastly, X." Or skip the transition and open with the name: "GL Transitions, it has over a hundred transition templates just like this." (three of the ten items in Parts 1 and 2). In advice and stories: "Number one, ___. Number two, ___." / "Reason number one was ___."
-├── What he thought back then → quote his past self, don't narrate it: "I'm like, 'I need to provide for my children.'" / "But low key, I was kinda like, ___." Never "I thought ___."
-├── Moving a story along → "It all started ___ when ___." / "Fast forward ___, ___." / "But then ___. So then ___. And then before we knew it, ___."
-├── A question he answers himself → "So why did I ___? ___." / "What does that mean? ___." / "So what's the lesson from all of this? ___." About one per 400 words, as in his monologues.
-├── The viewer's doubt → "I know what you're thinking. You're probably like, '___.' Well, ___."
-├── A joke → about himself ("call me superficial, but ___", "Yeah, I know, stupid, right?") or a roast in his slang ("a personal website that doesn't look like dog water"), and only from a fact he gave you. Never a simile or a punchline comparison about the topic.
-├── What it is or does → present tense and a plain verb ("It renders…", "It puts shaders into…"). When the screen is showing it, end with "just like this" or open with "You can see here that…"
-├── A design move or property → its proper term (grotesk, kerning, opacity, chroma, halftone, svh), never an everyday paraphrase of it, and never dropped because a listener might not know it. When the term is what the video teaches (the rule, the fix, the setting), name it and define it in his own plain words once, in the same line or the next: "You can fix this with a setting called text wrap." / "This is called optical alignment: lining things up by eye, not by the numbers." A term the video only passes through doesn't stop to be defined; the screen shows what it means. He'd rather sound reputable than dumbed down.
-├── What the viewer can do with it → "You can…", "You can just…", "You can think of it as like ___, but for ___."
-├── Why it matters → join it to the sentence before with "so", "which" or "because". Never give it its own punchline sentence.
-├── A hard idea or a pile of numbers → say it plainly once: "In super simple terms, ___ basically ___." / "AKA, ___." Run money math out loud, one step at a time: "say you're making like $100,000 a month, 30% of that goes to Apple, so you have $70,000, then…"
-├── Something he doesn't know → say so and move on: "I couldn't figure out ___, but it's probably ___." / "I don't know how ___ works, that's just how it was." / "I'm gonna butcher his name, but ___."
-├── A fix (hacks, Day N) → most often two sentences, the problem and then the fix as an order: "A thin icon looks sloppy beside bold text. Match the stroke to the font weight." Mix in "If ___, ___ to ___.", "___, so ___." and "___ is slow because ___. ___ instead to keep it smooth." No one shape for more than half the items; his hack reels use all four. Say the problem or the condition before the fix in at least 8 of 10 items, as his hack reels do.
-├── His take → "In my opinion, ___, at least for now." / "I personally ___." / "I recommend ___." / "The best part is ___."
-├── Evidence (explainers) → "I dug through the code and found ___." / "To test this, I ___."
-├── A turn → "But it gets a lot more sneaky, because ___." / "But that's only half of it, because ___." / "But let's say you ___." / "The catch is, ___." / "But, you know, what does this mean for you?"
-├── A reaction → at most one per item, in his words: insane, super dope, really cool, stunning, "this has a special place in my heart", "Use it, love it", "and then bang"
-├── The wrap (explainers) → "So yeah, apparently ___." / "These are the concrete ways ___."
-└── The ask (the last line) → "Comment "<word>" and I will send you <the thing>." Add "and follow for part two" only inside a series. With no keyword: "Follow for more." For a story he's still living: "If you wanna see ___, follow along."
+What is the reel?
+├── Items read out: try ___, slop signs, colour pairs, poster steps → List
+├── Named things, each with what it is: effects, frameworks, terms → List, explained
+├── Things to fix on your own page, each with how: hacks, tips → Fixes
+├── A weak thing on screen, judged or made better: a before and after, a rating → Makeover
+├── One principle, shown on one example → Rule
+├── Tools or products worth knowing, each on screen → Roundup
+├── How to do or make something, step by step → Walkthrough
+├── Why a thing is the way it is, or how something works underneath → Story
+└── His own life, his opinion, the news → Take
 ```
 
-`references/lines.md` has his real lines for each job, with the reel and its views. Pick the closest one and adapt its shape to the new facts. Never paste one of his lines word for word into a new video: his followers have heard it, and a repeated joke or hook makes the reel feel recycled. The exceptions are a format's fixed lines and the item openers ("So first off", "Next up"). When the repository has `research/charles-voice/` (claude-editing does), it holds every reel he's posted, transcribed, for more examples of a job.
+A reel that changes halfway (ten names, then how it's done) changes register with it. Step 4 has how each one goes. `references/scripts.md` has whole scripts of each, as he said them: read yours before you write. `references/lines.md` has his openers, turns and sign-offs.
 
-## 3. Cut what he cuts
+If the repository has format playbooks (claude-editing's `formats/README.md`), read the video's. Keep a format's fixed lines word for word.
 
-Check every free line against this list, in order. Each one comes from his rewrites in `references/edits.md`.
+# 2. Get the facts that explain it
 
-1. **A joke or simile about the topic, there to be witty** ("like your mum saying no", "like it's never seen a form", "your real buttons can shatter like glass or catch on fire"): delete it. He cut every one of these. Keep an analogy only if it explains how the thing works ("add resistance, just like a rubber band", "Photoshop, but for shaders"). His own jokes are about himself, and they come from his facts (step 2).
-2. **A clever closing clause** ("which is probably why it has 51K stars", "which is more than most startups have users", "so your slideshow stops looking like a PowerPoint from 2007"): delete it, and end on a plain fact or a reaction instead.
-3. **A punchy verdict or personification** ("HSL lies about lightness", "buttons feel broken", "borders look pasted on"): say the plain cause, softened with "can" ("Our eyes perceive brightness differently, so HSL isn't optimal", "Solid hex backgrounds can look ugly", "Waiting for every tooltip can feel slow").
-4. **A verdict with no verb** outside a fixed format line ("Solid.", "Freezing.", "A broken bowl."): say it as a full sentence or cut it. His verbless lines are other kinds: the answer to a question he just asked ("…they blew up for two reasons. UGC and influencer marketing."), a label for what's on screen ("Mini fridge, 500 bucks."), a reaction ("Let's go."). Short sentences with a verb are fine too: "Use OKLCH instead."
-5. **Compressed grammar** ("World Labs, Fei-Fei Li's company"; "like this Kyoto temple you scroll through"): put the small words back ("World Labs, which is Fei-Fei Li's company"; "just like this Kyoto temple that you can scroll through").
-6. **Em dashes, semicolons and colons** inside a spoken line: use a comma or a full stop. None of his speech uses them, and they make a line read like writing.
-7. **"Real" as an intensifier** ("the real reason", "the real story"): AI writes it that way and he doesn't. Say "actually" instead ("It was actually…"). "Real" in its plain sense (a real page, not a copy) stays.
-8. **"As a designer"**: he doesn't call himself one, so it's out. Keep at most one in a batch, only where it lands as a pattern interrupt. Where his angle helps, it's an engineer's ("As an engineer, this is the part I love").
-9. **"One ___" as a mark of restraint** ("one word breaking the grid", "one orange block", "one deep colour", "one loud colour"): name the thing that's on screen instead, its colour as he'd say it or the actual element ("a lime green background", "black, cream and burgundy"). It reads as an AI tell, and the name tells the viewer more.
-10. **List items built differently** ("Try fonts like X, Y or Z" on one item and "Try A, B or C" on the next; "or a font called The Future"): give every item the same build, so the list keeps its rhythm ("Try GT Maru, Nunito, or The Future").
+For everything you'll name, write down what it is, who made it and when, its proper term, what the viewer sees, and what it's for. For a person, also what they were trying to do and what was in the way. Those two are what our drafts leave out and he puts back.
 
-Why: these are what he took out of every AI draft he filmed (7 and 8 are his notes of 14 Dec, 9 and 10 of 21 Dec). Wit he didn't come up with sounds rehearsed when he says it, and compressed grammar sounds like a narrator, not a person.
+For a Roundup, a Story or a Take, find what's his: what he uses, tried, noticed or thinks. If you have nothing of his, ask him, or write a draft line and name it as his to change. Never invent it. The others don't need any.
 
-## 4. Add what he adds
+# 3. Explain it, then cut
 
-- **"You can"**: say what the viewer can do with the thing. He used it nearly three times as often as the drafts did.
-- **The small words**: "which is", "that you can", "and then", "so", "because". In his own scripts a sentence runs 21 words on average, chained with these. In stories, about one sentence in nine starts with "So".
-- **The screen**: "just like this", "You can see here that…" whenever the edit shows the thing he's talking about.
-- **One fact of his own per video, at least**: what he uses, built, tested or thinks ("I personally have two of these at home on all the time", "In my opinion, hardware is still a moat with AI, at least for now"). The exception is a fast list (hacks, list reels): there he sticks to the items and never says "I", so don't ask him for an angle.
-- **His intensifiers, at his rate for the format**: "literally", "basically", "actually", "really" and "super", all five counted together, come about 2 times per 100 words in a roundup, where he's reacting to each thing (Parts 1 and 2 of the GitHub libraries series), about once per 100 words in stories and explainers, and not at all in a list of fixes (the hack reels). Going past his rate reads like an impression of him, not like him.
-- **"Actually" on the turn**: he puts it in front of the line that overturns what the viewer assumed, to make it land as a shock ("The first design actually had it in the bottom left", "And yet Apple actually called double-clicking a shortcut "for the expert user""). Two or three a video at most, never twice in a row, and inside his intensifier rate below.
-- **The viewer's tools**: tie the thing to what his audience builds with ("paste it straight into your Claude Code", "export it as code to your AI agent").
-- **His hedges in stories**: a "like" in front of a rough number ("a startup of like seven people", "say you're making like $100,000 a month"), and once a reel, "right?" on an obvious point ("Yeah, he still has to sustain himself, right?").
+Write the explanation before the script. Someone smart, who isn't a designer, asks you "wait, why?" Answer in plain whole sentences, each one starting from the last, until they'd get it. Let it run twice as long as the reel.
 
-## 5. Fit it to the clock
+Then cut to the clock by taking out whole parts and whole sentences. Never shorten a sentence by dropping its cause, its subject or its small words, and never chop one thought into two.
 
-- He speaks about 3.3 words a second in a cut with demos on screen (Parts 1 and 2 of the GitHub libraries series: 192 and 185 words in 57.6 and 56.3 s) and about 3.7 in a talking monologue (the median of 40 of his reels; most fall between 3.3 and 4.1). Words = target seconds × that rate, so a 30 s demo reel is about 100 words and a 75 s story about 275.
-- In list reels, each item is a name or a short order of 2 to 7 words ("Delete filler badges."). In hack reels, each line (the problem, then the fix) runs 7 to 19 words, about 16 on average (the design, animation and mobile reels). In explainers and roundups, most sentences run 15 to 35 words; his reverse-engineered scripts average 21. Stories, news and advice reels mix long run-ons with short reactions and average about 17 (41 of his monologues, 2025 to 2026).
-- To shorten, cut a whole item or a whole clause. Never cut the small words from step 4 to save time.
+Why: every script he called hard to follow or AI-sounding was a good explanation with the joins squeezed out, and he put them back by hand.
 
-Why: the cut removes his pauses, not his words, so the word count sets the length. Trimming connectors gives back the AI's clipped rhythm.
+> Ours: A designer named Norm Cox had about 16 by 16 pixels to draw one button that means "more".
+>
+> His: A designer named Norm Cox tried solving this problem. But due to the limited resolution of computer screens at the time, he only had a 16 by 16 pixel grid to try and create an intuitive button that could hide these extra commands.
 
-## 6. Read it out loud
+What he added is what the man was trying to do, why it was hard, and what the button was for. In his words: "I would rather you cut things out of the story completely than try and fit a lot of things", and "Continue using words that conjoin two sentences. Don't just remove those things."
 
-Read every line aloud at speaking speed. Fix any line where you trip, run out of breath, or sound like you're reading.
+# 4. Write it in that register
 
-- Write numbers the one way he'd say them: "$779", "51,000" (not "51K"), "0.97". On-screen text can abbreviate; the script can't.
-- If a name is hard to say, add how to say it in brackets after it, once.
-- Screen notes go after the line in angle brackets, the way he marks his own scripts: `<show the GitHub card>`.
+**List.** Every item has the same build, 3 to 11 words, so any two could swap places. No spoken hook (the title is on screen), no "so", no "I", no reactions. "Try butter, raspberry, and eggplant for a Japanese Swiss aesthetic." Stop on the last item, "Follow for more." or "Happy designing."
+
+**List, explained.** No spoken hook. If the format wants an opening line, it's one order in the title's own words: "If you're designing an app, stop randomly adding a bunch of colors just because it looks cool." The name, then one whole sentence of 12 to 18 words that says what it does and why you'd want it, two at the most. "Reframing. An example is when L'Oréal cost more than Clairol, so they made an ad, "Because I'm worth it", which justified the price."
+- A name a stranger would get stands on its own: "Liquid distortion." "Reframing."
+- One they wouldn't (a habit, a mistake, jargon) comes in with a lead-in and an example, then what happens and what to do instead: "So first off, ___, like ___." "Then there's ___. That's when you ___, so ___ instead." Or drop it in passing: "you can cut that ___, because ___." Don't stop to define it ("A ___ is a type of ___"), and don't leave it out: it's what they'd search for.
+- A term the reel teaches gets what you'd see: "Bokeh is when out-of-focus lights turn into soft discs, just like this."
+- An effect: what you do, then what happens. "As you scroll, the photo ripples and melts into the next section." "Hover one photo and it stretches open, while the rest squeeze to make room." "You" is the person using it, never "people" or "visitors".
+- Something beautiful: say what it makes you feel or think of. "The shades of blue and the sea feel so calm." "This one reminds me of Lord of the Rings." Don't describe what they can already see.
+
+**Fixes.** No names, no hook. It's advice for their own page, so it's "your" heading, and a problem "can" happen. About half of them say the problem, stop, and give the fix its own short order: "Our eyes perceive brightness differently, so HSL isn't optimal. Use OKLCH instead." The rest are one line, "If ___, ___." or "___, so ___.": "Small icons can be hard to tap on a phone, so enlarge the pixel hit area." The problem is something you'd see or feel on the page ("looks sloppy", "hard to tap"), never what professionals do. Trade words stay as they are ("layout shift", "toasts", "HSL").
+
+**Makeover.** The weak one is right there, so he judges that one ("the page", "this poster"), not "your page": how it looks to him, softened, then the fix joined on.
+- "The dashboard feels a bit boring so let's animate the data so it feels alive."
+- "The orange here is doing a lot. Fade it to peach. Now the ice cream is the first thing you see."
+- Rating it: "This is a 2 out of 10 because it uses outcome-oriented messaging instead of just listing its features."
+- A verdict after a step is always built the same way ("Now the page feels fun."), and the next fix follows straight on, with no new complaint in between.
+
+**Rule.** 70 to 95 words. In order:
+- the rule as an order, as general as it stays true: "Align items by eye, not just by pixels."
+- its name, in the same sentence as what it means or does: "This is because of the law of proximity, which says things that stay close together look like they belong together."
+- what's wrong here, pointed at: "You can see here that this sidebar has 6, which makes it chaotic and ugly."
+- the fix, done together, with its reason: "So let's nudge it up until it looks centered." If it's a setting, introduce it before you use it: "You can fix this with a setting called ___."
+- what you get, then "Follow for more design tips."
+
+**Roundup.** The name runs straight into one full sentence that says what it does or what it's for, then where to look (about one item in two: "just like this") or what he thinks. If two items would get the same sentence, say what this one has that the other doesn't. Don't stop after the name, don't say what kind of library it is first, and don't explain a term he isn't teaching.
+- "GL Transitions, it has over a hundred transition templates just like this."
+- "It's great for mobile app screen inspo, and I personally use it when creating onboarding flows."
+- Move on with "So first off", "Next up is", "Then there's", "And last", or just the name.
+- He reacts here, about one thing in two, to something you can see: "super dope", "really nice", "literally", "this has a special place in my heart".
+
+**Walkthrough.** Open with what they'll be able to do. If he worked it out himself, that and the promise share one sentence: "I reverse engineered Tinder to see how a free dating app can make $1.9 billion a year." Then what they do, not what you did, in the order their hands do it, two or three actions to a sentence: "You can just create a free account on Instagram or TikTok, scroll, and try and find formats that are naturally going viral already."
+- Friendly, never commanding: "First, you want to ___", "you can ___ by ___ing ___", "let's", "Once you have that, ___", "And lastly, you can ___".
+- Say what a step is for ("make the button bigger so it's easier to click"), or what goes wrong without it ("make sure to ___, because otherwise ___").
+- Nothing interrupts the steps. An offer or a price waits until they're done.
+- The steps of a poster are closer to a List: orders of 7 to 12 words, joined by "and". When it's a how-to, each one ends on what it does: "Use a strong camera angle so the photo feels dramatic."
+
+**Story.** About 14 words a sentence, two thirds of them with a second clause, one in six a question he answers.
+- Open: "Ever wonder why ___?", about something they've noticed in their own life, then why it matters. The series line goes where the curiosity peaks. Don't give away the answer, or a piece of it, before that.
+- Every sentence starts from the last one: "But there was a problem." "That gets slow, so ___." "And it stayed that way until 2009, when ___." If two neighbours could swap places, a join is missing.
+- Put the puzzle to the viewer before you solve it: "So where would you put the refresh button?" Break it into short beats. Don't pack it in one line.
+- Compare with today: "just like websites do on your phone today".
+- "Actually" goes on the two or three lines that overturn what they'd assume.
+- When the answer lands, stop. Then what he likes or wonders about it, and the follow line. No leftover fact, no second mystery, no quip, no moral, no next episode.
+
+**Take.** He's talking to a friend. Sentences run on "and", "so" and "but" for 15 words or more, then a short reaction. His slang lives here and almost nowhere else ("gonna", "wanna", "cracked", "cooked", "holy moly"), mostly in a reaction or a thought he acts out.
+- Open with the fact and its number, or his reaction and then the news.
+- He counts his reasons ("Reason number one was ___"), acts out what he thought in the words he'd have used right then ("and I'm like, 'I need to provide for my children'", "I was kinda like, ___", never "I thought ___"), reasons in a flat if and then ("if I did, you definitely can do it too"), jumps in time ("Fast forward one year"), hedges a rough number ("a startup of like seven people") and checks the obvious ("he still has to sustain himself, right?").
+- Jokes are about himself.
+
+**Asking.** By default there's no comment ask. With a keyword from the brief it's the last line: "Comment ___ and I'll send you my ___."
+
+# 5. Make his changes first
+
+These are the changes he makes with the script in front of him, everywhere but in a List.
+
+| What he does | Ours | His |
+| --- | --- | --- |
+| Joins two thoughts about the same thing | A border around everything can make your page feel boxed in. Remove the unnecessary hairlines. | A border around everything can make the page feel boxed in so let's remove the unnecessary hairlines. |
+| Points at it before he judges it | On Spotify, the green is basically just the play button. | You'll notice that on Spotify, the green is basically just used on the play button. |
+| Uses the proper term | The headline sells the outcome. | It uses outcome-oriented messaging. |
+| Says the noun again, not "it" | People still see it as AI slop. | People still see purple as AI slop. |
+| Picks the exact verb, not a cute one | Every big browser after it kept the blue. | Every big browser after that adopted the same standard. |
+| Keeps the small words | like this Kyoto temple you scroll through | just like this Kyoto temple that you can scroll through |
+| Drops the trivia, keeps the use | Gemini CLI has an ASCII gradient logo, so it suits AI and developer tools. | This goes really well with AI and developer tools. |
+| Ends on what you get | Now your eye has half as many to follow. | Now the sidebar looks much more organized, and your eyes have less things to follow. |
+| Softens a judgment ("a bit", "kinda", "might") | The border radius on the corners here are wrong. | You might notice that the border radius on the corners here might look a bit off. |
+| Never softens what happens | So the answer, it comes in word by word, and each one kind of fades in. | The answer comes in word by word with a fade-in animation. |
+
+The words that tell a listener how to take the next thing: **because, that's because** (the reason) · **but the thing is, the only problem was, the catch is** (the problem) · **actually** (you assumed wrong; Stories and Takes, hardly ever elsewhere) · **basically, which is basically** (in plain words) · **instead, so let's** (the fix) · **personally, honestly, that makes me wonder** (this is me) · **you see, well, back then, interestingly enough, as you can imagine** (keep listening; Stories only).
+
+# 6. Ask five questions of every line
+
+A line that fails one gets rewritten from the explanation in step 3, not patched. `references/edits.md` has sixty lines that failed, question by question, with what he said instead.
+
+**1. Can they follow it the first time?** Make the thing itself the subject, then what it causes and what they'd see: "The gap causes your cursor to blink while hovering between navigation items", not "That space belongs to the list, not to a link." Introduce a thing before you use it, as "a ___ called ___": "an app called Tweetie, because Twitter didn't have its own app", not "his Twitter app". If they'd have to ask "which one?" or "set what?", say it. A part that needs hearing twice gets explained properly or cut whole.
+
+**2. Could they use it on their own thing?** Give an instruction as a plain verb and the thing's ordinary name, so it would work typed into Claude: "Add a sky background", not "Put a real sky behind it". Say the general thing, not your example's: "your product", "an option", "navigation items", not the ramen or the coin (a Makeover is about the one on screen). Say the proper term, never a paraphrase or one you made up: he'd rather sound reputable than dumbed down. It comes in as the thing to do ("Add motion blur to the background so it looks fast"), as "a setting called ___", or on its own line after ("This is called optical alignment."). It's never tagged on the end (", which is called ___"), and a term you only pass through isn't defined at all.
+
+**3. Would he defend it in the comments?** A claim goes only as far as the screen or a source shows: "Now it's finally polished", not "Now nobody thinks AI made it". Let general claims bend: can, usually, tends to. Keep a true "only", because "mostly" kills the line. Leave out "steal", "regenerate", calling his own example slop, praising a brand twice in a row, and "as a designer" (he's an engineer).
+
+**4. Would he say it out loud?** Not these shapes:
+
+| He sends back | Like | Say |
+| --- | --- | --- |
+| A picture instead of the thing | Now the scoop's the hero. | Now the ice cream is the first thing you see. |
+| A slogan | AI doesn't have a favourite colour. It has a default. | So for years, if you never picked a colour, AI would default to purple. |
+| A neat result tacked on | …which is more than most startups have users. | Stop at the fact. |
+| A reveal in pieces | And the very first question that jury had to answer? The bounce. | So they sued Samsung for copying the iPhone, right down to the bounce. |
+| A joke or simile about the topic | Shake it, like your mum saying no. | Shake it too so it's obvious. |
+| "Real", "quiet" or "one ___" for effect | one word breaking the grid | letters breaking out of the grid |
+
+No dashes, semicolons or colons inside a line either: use a comma or a full stop.
+
+**5. Does it earn the next line?** Each line builds curiosity, explains, or pays something off. "Every line needs to fight to be there." Cut the obvious, the second example, the proof nobody asked for, the recap, and "here's what to use and when".
+
+# 7. Fit the clock and read it out
+
+- Words = seconds × his pace: 3.6 a second in explained lists and rules, 3.9 in poster steps, 3.7 in stories, 3.3 in roundups, about 2.4 in a list of names.
+- Too long: cut a whole item or a whole part, then read the join again.
+- A line is a breath: past 25 words he runs out, unless it breaks at a comma.
+- Give each line one word to lean on, near the end: the turn, the contrast or the noun. Without one it sounds read.
+- Read each line once at speaking speed, look away, and say what it meant. If you had to think, so will he.
+- Write numbers the way he'd say them.
 
 # Deliver
 
-The script as he'll read it: one sentence or beat per line, hook first, the ask last, screen notes in angle brackets. Give the target length and the word count under it. Nothing else goes inside the lines.
+A block with only the words he says, one sentence per line, because he pastes it into a teleprompter: no title, no text hook, no item numbers, no stage directions. Under the block: the word count and length, notes for the screen, how to say any hard name, and any line that's his to change.

@@ -1,41 +1,99 @@
-# What Charles changed in AI scripts
+# What he changed in our lines, and why
 
-Each row is a line an AI wrote for him and what he actually said on camera. Every change was his. Three reels are kept out of this file on purpose, so they can test the skill.
+Contents: He couldn't follow it, It was no use to the viewer, He wouldn't defend it, He wouldn't say it, It wasn't needed, How it starts and ends. Ours on the left, his on the right, from scripts he sent back and lines he changed while filming. His own words are in quotes.
 
-## The moves, by how often he made them
+## He couldn't follow it
 
-| Move | AI draft | What he said |
-| --- | --- | --- |
-| Cuts the joke or simile | When a password's wrong, don't just turn it red. Shake it, like your mum saying no. | When a password's wrong, don't just turn it red, shake it too so it's obvious. |
-| Cuts the joke or simile | First off, if your inputs are under 16 pixels, iPhone zooms in every time you tap one, like it's never seen a form. Make them 16. | iPhone zoom in when you tap on an input under sixteen pixels, so make it at least sixteen pixels. |
-| Cuts the clever closer | And last, React Bits. It's 63 animated backgrounds you just copy and paste, which is probably why it has 51K stars. | And last, React Bits. It's sixty-three animated backgrounds that you can just copy and paste. Use it, love it, and it literally has fifty-one thousand stars on GitHub. |
-| Cuts the clever closer | After that, GL Transitions. It has over 100 transitions like these, so your slideshow stops looking like a PowerPoint from 2007. | GL Transitions, it has over a hundred transition templates just like this. You can add them to whatever app or slideshow that you're building, and then bang, you'll instantly have 10X better presentations. |
-| Cuts the clever closer, adds who made it | Then there's Pretext. It wraps text around anything that moves, and it's just a text layout library with 51K stars, which is more than most startups have users. | Then there's Pretext. It was created by Chung Lu. If you know, you know, he had a significant contribution in also creating React. But with Pretext, you basically can wrap anything in an ultra-responsive way with text to achieve really cool effects like this. |
-| Swaps the punchy claim for plain cause and fix | HSL lies about lightness. Build your palettes in OKLCH, and the same lightness actually looks the same. | Our eyes perceive brightness differently, so HSL isn't optimal. Use OKLCH instead. |
-| Swaps the punchy claim for plain cause and fix | Never animate top or left, the browser repaints every single frame. Animate transform instead, and it skips all that. | Animating top or left is slow because the browser repaints every frame. Animate transform instead to keep it smooth. |
-| Swaps the punchy claim for plain cause and fix | Buttons that don't react to a press feel broken. Scale them down to 0.97 while they're held. | Also, scale buttons down to zero point nine seven when they're pressed, so it feels more responsive. |
-| Softens an absolute | Solid hex borders look pasted on. Use alpha borders, and they blend into whatever's behind them. | Solid hex backgrounds can look ugly depending on the background. Use alpha borders and they'll blend into whatever is behind them. |
-| Softens an absolute | Tooltips should wait before the first one shows, but after that, show the rest instantly as you move along. | Waiting for every tooltip can feel slow. Only delay the first one and make every one after snappy. |
-| Adds his own angle | Next is Bambu Lab. Their 3D printers are up to $450 off for Black Friday, and they start at $199. Hardware is still a moat with AI, so if you want to get into hardware, a 3D printer is a good way to start. | Next up is Bambu Lab. If you know, you know, their three-D printers are up to four hundred and fifty dollars off on Black Friday, and they start at a hundred and ninety-nine dollars. In my opinion, hardware is still a moat with AI, at least for now. So if you want to get started with it, a three-D printer is a good place to start. |
-| Adds his own angle | I leave mine on at home all the time, so I can run AI agents on it and do work from anywhere. | I personally have two of these at home on all the time, so I can run my AI agents and do work from anywhere. |
-| Adds his own angle (and swapped in his co-founder's library) | Then there's Liquid Glass JS. It's Apple's liquid glass on the web, and it actually bends what's behind it instead of just blurring it. | Glice, this has a special place in my heart. It's basically Apple Liquid Glass, but built for the web. It was actually created by my co-founder because he was frustrated that there weren't any good Liquid Glass packages online, so he decided to create one himself. |
-| Adds a reaction | Next up, Pokémon Cards CSS. These holographic foil cards are pure CSS, so just swap the Pikachu for your pricing cards. | Next up, Pokemon Card CSS. These holographic foil cards are pure CSS, and they look super dope. You can just swap out the Pikachu for, like, a welcome card or a discount card, something like that. |
-| Points at the screen | Next is Canvas UI. It puts shaders on your actual HTML, so your real buttons can shatter like glass or catch on fire, and they still work. | Next is Canvas UI. It puts shaders into your actual HTML. You can see here that you can get some really cool effects like ASCII object art or dithering. |
-| Says what you can do with it | Next is Shader Lab, which is basically Photoshop for shaders. You stack effects like halftone, dither and CRT on any image or video, then export it as code. | Next is ShaderLab. You can think of it as like Photoshop, but for shaders. You can stack effects like halftone, dither, or CRT on any image or video, and then export it as code to your AI agent. |
-| Ties it to the viewer's tools | And last, ShaderGradient. You design these grainy moving gradients in their editor, then paste them straight into React or Framer. | And last, Shader Gradient. You can design some stunning grainy moving gradients right in the editor, copy it, and then paste it straight into your Claude Code. |
-| Un-compresses the grammar | So first off, Spark. It renders real 3D scans in your browser, then dissolves them into dust like this. It's from World Labs, Fei-Fei Li's company. | So first off, Spark, it renders real 3D scans in your browser and then dissolves it into dust just like this. It's also from World Labs, which is Fei-Fei Li's company. |
-| Calls out who it's for | 10/10 of the most insane Black Friday tech deals. | Ten out of 10 insane Black Friday tech deals if you are a Claude code maximalist. |
-| Replaces the formula hook with a sentence | 10/10 niche GitHub libraries to unslop your AI designs. | These are some insane visual effect libraries for vibe coding. |
-| Recommends, and names the best part | If you design landing pages, you can make the hero image with Nano Banana Pro, then turn it into a video with Seedance 2.5. And you can even use it right inside Claude. | If you have a website or an app, I recommend designing the landing page using NanoBanana Pro and then turning it into a video using Seedance 2.5. The best part is you can do all of this within Claude itself. |
-| Shortens the CTA | Comment "deals" and I'll send you the links to all three, including up to 60% off Higgsfield. | Comment "Deals" and I will send you the link to all three. |
+He names the thing, says what causes what, and puts the join back. His version is often longer.
 
-## Word swaps in the accent reels
+| Ours | His |
+| --- | --- |
+| That space belongs to the list, not to a link. So the hover blinks off as you move down, and a click there does nothing. | The gap causes your cursor to blink while hovering between navigation items. |
+| Basically, give each gap to the link below it. | Instead, assign each gap to the link below it so the entire list remains clickable. |
+| If you cut them at the end, they all look the same. But in the middle, you can tell them apart. | If you cut them at the end, you lose valuable details. Like the file extension or version numbers at the end of a file name. |
+| Every blue in your app should be the same blue, just lighter or darker. ("Idek what your script is saying sometimes") | Don't use different hues of the same color. Colors with similar but different hues look off when combined. |
+| If it's all the same dark, it looks flat, because shadows barely show. The closer it is, the lighter it gets. | This is because elements that are "above" are closer to the metaphorical light source and so should be brighter. |
+| Another one is this button, the arrow side looks like it has more space. | And on this button, the word and arrow look off-center. |
+| Then Xerox built the Star. | Then Xerox built the Star computer. |
+| So he drew three lines, a tiny picture of the list that pops out when you click it. | So he drew three lines, which was supposed to resemble a miniature version of the list that would appear when you click on it. |
+| You see, in 2008, Loren Brichter was building a Twitter app called Tweetie. ("What is a Twitter app?") | It all goes back to 2008, from a guy named Loren Brichter, who built an app called Tweetie because Twitter didn't have its own app. |
+| So the AI companies banned purple. | In response, the AI companies banned purple. |
+| So what even is OKLCH? ("We can't go straight into" that "when we didn't introduce that anywhere yet") | These colors use OKLCH instead of HSL. |
+| Then there's full-frame defocus, where everything's soft. | Full-frame defocus means nothing's in focus, so you just see shapes and colour. |
 
-The accent format's lines are fixed fragments ("Glacier blue and navy. Clean."), and he still swapped words for plainer ones: "Looks calm" became "Looks good", "Now you'd want to stay" became "Now you want to stay", "One touch of aurora green" became "Add a touch of aurora green". He added "Kind of generic", "Pretty plain", "But the contrast sucks" and "Add a little bit of turquoise".
+## It was no use to the viewer
 
-## Sources
+| Ours | His |
+| --- | --- |
+| Put a real sky behind it. Now it belongs somewhere. | It's a flight tracker so let's add a sky background. Now it feels immersive. |
+| Then fly through it to your ticket. Now logging in is the best part. | Add a slick fly in animation. Now logging in feels rewarding. |
+| Draw the plan as a hill and ask before touching the calendar. Now you're in control. | Make the plan interactive and pre-empt the next action. Now it feels proactive. |
+| Scrolling breaks the ramen apart into labeled ingredients. ("You want to generalize") | Scrolling breaks your product apart into labeled parts, and it all comes back together. |
+| Fix hover flicker. ("people don't know what the actual fix is") | Put hover on a parent that doesn't move. |
+| Blur when all else fails. | Use blur when transitioning between icons. |
+| 44px tap targets. | Enlarge the tap area for small buttons. |
+| Page transition. ("not descriptive enough") | Curved wipe transition. |
+| Telescopes put these cross flares on bright stars, so use it for space or sleep. | This gives very space-like aesthetics. |
+| Images can make your page jump as they load. | Images can create a layout shift as they load. |
+| On Pinterest, the red is just the Save button. | On Pinterest, the red is basically just used on the save button. |
+| Particle penguin. ("too hyper specific") | Particle disintegration. |
+| Make the headline bold. ("It's better to sound reputable than dumb everything down") | Add a grotesk headline. |
+| And swap the busy pattern for empty space, which designers call negative space. | Swap the busy pattern for empty space, and now nothing competes with the chair, so it stands out. |
+| When the page feels cramped, open up the leading and spacing so the components can breathe. | The page feels a little bit cramped so let's open up the leading and the spacing so the components can breathe. |
+| Then make it way darker. | Then drop the exposure. |
+| Add a giant number in the corner. | Add a header in the corner. |
+| This aesthetic is called dark photo manipulation. ("Find a more commonly accepted design name") | This aesthetic is called ethereal. |
+| It's so pale that dark text sits right on the photo. ("The art is what's creating wow factor") | This one reminds me of Lord of the Rings. |
 
-- `videos/unslop-repos/kit/script.md` against `videos/unslop-repos/part-1/` and `part-2/edit/transcript.json`
-- `videos/higgsfield-black-friday/SCRIPT.md` at commit 5d57c0d against `edit/take/scribe.json`
-- `videos/design-hacks/design/`, `motion/` and `mobile/`: `SCRIPT.md` at commit 4ec1af8 against `edit/work/cut/transcript.json`
-- `videos/accent-heroes/SCRIPT.md` ("Filmed Nov 9" notes)
+## He wouldn't defend it
+
+| Ours | His |
+| --- | --- |
+| Now nobody thinks AI made it. ("invites criticism") | Now it's finally polished. |
+| Now it could win Site of the Day. | Now it's production ready. |
+| Check real breaches instead of counting symbols. … Now it's honest. | Enforce strict rules and no common passwords. Now it's honest and secure. |
+| but it mostly reached English-speaking countries. ("Use only") | but it only reached English-speaking countries. |
+| Linear did this so their app feels calmer. ("sound forced") | Cut: his own example is enough |
+| Now regenerate at golden hour. | Now reposition them at golden hour. |
+| Honestly, as a designer, I'd have made the same call. ("I'm not actually a designer") | Cut, or "As an engineer" |
+
+## He wouldn't say it
+
+| Ours | His |
+| --- | --- |
+| Now the scoop's the hero. ("what does this mean?") | Now the ice cream is the first thing you see. |
+| Now it feels like race day. | Now it has dramatic effect. |
+| One font file, any weight. ("Stop with these ai sounding remarks") | Cut |
+| AI never picks. | AI would default to purple. |
+| Bell Labs built a video phone with real eye contact. ("AI loves using "real"") | In 1963, Bell Labs actually built a video phone that solved this problem. |
+| And the very first question that jury had to answer? The bounce. ("I don't get this line") | So they sued Samsung for copying the iPhone right down to the bounce. |
+| HSL lies about lightness. | Our eyes perceive brightness differently, so HSL isn't optimal. |
+| Buttons that don't react to a press feel broken. | Also, scale buttons down to zero point nine seven when they're pressed, so it feels more responsive. |
+| Tooltips should wait before the first one shows, but after that, show the rest instantly. | Waiting for every tooltip can feel slow. Only delay the first one and make every one after snappy. |
+| It's from World Labs, Fei-Fei Li's company. | It's also from World Labs, which is Fei-Fei Li's company. |
+| So arc paths is when the photo flies to your cart in a curve. | The name speaks for itself, it's when objects move in arcs. |
+| When you delete the photo, it breaks apart and falls faster and faster, which is kind of crazy. | When you delete the photo, it breaks apart and falls faster and faster, which is kind of a cool effect. |
+| huge headlines with tiny text, a grid of boxes, and one word breaking the grid | huge headlines with tiny text, a grid of boxes, and letters breaking out of the grid |
+
+## It wasn't needed
+
+| Ours | What he did |
+| --- | --- |
+| Your cursor stirs a fluid simulation that uncovers a second image underneath, like someone behind a mask or in a new outfit. | Stopped at "underneath": "No need to over elaborate" |
+| And I only filmed each of these once. ("that's obvious") | Cut, straight to "Here's how I did this." |
+| And every page has an end, so Apple made them all bounce. | Cut |
+| This uses an aesthetic called brutalism. It's basically named after those raw concrete buildings, so… | Stopped at "brutalism." |
+| Here's what to use and when. | Cut |
+| It's 63 animated backgrounds you just copy and paste, which is probably why it has 51K stars. | It's sixty-three animated backgrounds that you can just copy and paste. Use it, love it, and it literally has fifty-one thousand stars on GitHub. |
+
+## How it starts and ends
+
+| Ours | His |
+| --- | --- |
+| Portrait mode on your phone is just one of eight types of blur. So first off, foreground blur… ("we should just go straight into it") | Foreground blur, it happens when something close to the lens loses focus. |
+| Here are ten website effects that don't feel like AI slop. | Cut: "Just go straight to the effects" |
+| Here's how to fix a button that looks off even with equal padding, using optical alignment. ("so specific people won't bother") | Align items by eye, not just by pixels. |
+| Why is the menu icon three lines? | Ever wonder why the menu icon is three lines? |
+| Small effects first. Big effect last. ("not a good takeaway") | A design principle they can use |
+| But should your phone be allowed to change your face without asking? ("No one really cares") | I love discovering niche everyday things like this that we take for granted and breaking down why they work. |
+| Comment "PINTEREST" and I will send you the links to all six. | Have fun designing. |

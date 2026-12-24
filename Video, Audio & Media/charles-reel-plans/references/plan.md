@@ -119,7 +119,7 @@ Before there's a cut, `kit/build.py` estimates each line:
 
 - `list`: 0.17 s a syllable plus 0.45 s, and at least 0.9 s so a one-word item's card can be read. That reproduces 22 Backgrounds exactly: 22 labels of about 4 syllables in 24.9 s.
 - `end`: 0.17 s a syllable plus 0.9 s. A list reel's sign-off, which is read slower and held.
-- `talk`: 3.3 words a second, his pace in a finished cut (charles-scripting-voice, step 5). Numbers count as said aloud.
+- `talk`: 3.3 words a second, his pace in a finished cut with demos (charles-scripting-voice, step 7, has it by kind of reel). Numbers count as said aloud.
 
 Once the editing session writes `edit/cuts.json`, each line takes its real length, and the page says the times are from the cut. That file is either `[{"s": start, "e": end}]`, one per beat in seconds on the cut, or the cutter spec (`{"phrases": ...}`, what charles-claude-editing cuts the take from), in which case the times come from its result, `edit/work/cut.cuts.json`: each kept line's `cut_start` and `cut_end`, one per beat.
 
