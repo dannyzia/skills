@@ -1116,7 +1116,8 @@ def cut_music(plan, vd, length, tag=""):
         title, artist = (re.split(r" [-—] ", stem, maxsplit=1) + [""])[:2] if re.search(r" [-—] ", stem) else (stem, "")
         out = folder / f"{k + 1}-{re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')}{tag}.mp3"
         at = float(e.get("at") or 0)
-        stamp = {"file": str(path), "at": at, "length": round(length, 2)}
+        st = path.stat()       # a song cut again keeps its name and length, so its size and time say it's a new one
+        stamp = {"file": str(path), "at": at, "length": round(length, 2), "size": st.st_size, "mtime": int(st.st_mtime)}
         side = out.with_suffix(".json")
         if not (out.exists() and side.exists() and json.loads(side.read_text()) == stamp):
             fade = f"afade=t=in:d=0.03,afade=t=out:st={length - 1.8:.2f}:d=1.8"

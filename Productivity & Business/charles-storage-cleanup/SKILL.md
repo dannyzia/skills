@@ -34,7 +34,7 @@ Free real space on the Mac's data volume without losing anything someone still n
 
 1. **Baseline.** Record the local time, the data volume's free bytes (`df -k /System/Volumes/Data`), earlier cleanup receipts, mounts and what's running. Keep the audit private and outside every Git repository, in `~/Library/Logs/storage-cleanup/<date-time>/`. Start with directory sizes that stay on one filesystem (`du -x`), hidden folders and shared app data included, then go deeper only into the large branches, with time limits on each probe.
 2. **Cover every family** (broad audits). Mark each one measured, absent, excluded or not fully inspected. Follow configured cache and SDK locations, sibling projects and agent workspaces. After a big removal, look again at the smaller stores it was hiding. A path already deleted, or an old measurement, isn't a new opportunity.
-3. **Check the batch.** Group by producer and purpose. Check processes, working folders, open files, scheduled work and reservations. Recheck activity and file identity immediately before removal. Exclude anything the new writer uses and continue elsewhere.
+3. **Check the batch.** Group by producer and purpose. Check processes, working folders, open files, scheduled work and reservations. If several people or agents are cleaning, agree who owns each folder and share the full list of what must stay. Name which copy survives before either side removes a duplicate. Recheck activity and file identity immediately before removal.
 4. **Delete in measured batches.** Log each exact path, its size, the reason, what rebuilds it and how it was removed.
    - Prefer a native command whose actual selection fits the approved set. If a prune would also clear a live environment, use a narrower selector or remove only independently disposable entries. Leave the rest.
    - For a direct removal, check the exact path, never follow a symlink to its target, and keep any custom data or local patches inside it. Write every target as a literal absolute path: agent safety checks refuse recursive removals built from shell variables, because an empty variable widens the target to its parent.
@@ -56,9 +56,9 @@ If only part passes, remove that part now. A large directory often mixes one ind
 
 | Candidate | Evidence it also needs |
 | --- | --- |
-| Dependencies and builds | It's known generated output; the lockfiles and inputs needed for a reinstall stay. No tracked or custom file goes with it |
+| Dependencies and builds | Verify the inputs for a reinstall. Keep lockfiles, tracked files and local changes. Clean a retired build with the tool's scoped clean command or remove its whole disposable build directory. Never remove individual files that an incremental build database still tracks. |
 | Working files | Verify readable inputs and the steps that made each layer. Check which later jobs read it and how they handle a missing file. |
-| Installers, APKs, IPAs | It's obsolete or a duplicate; the current release, the builds reviewers use and any unique analysis evidence stay |
+| Installers and builds | Clear obsolete downloads and disposable test builds. Keep the last copy of each signed release or beta, its archive, symbols and mappings unless the person explicitly retires it. |
 | Emulators and simulators | It's a known throwaway test device with no current task or data on it. Being shut down isn't enough |
 | Git temporary packs | Git classifies it as garbage; its size and inode stay the same across separate checks; no live writer or open handle; history stays readable |
 | Model and package caches | Check the exact version and platform. Keep logins, live models, persistent data and anything that backs a retained environment through a link |

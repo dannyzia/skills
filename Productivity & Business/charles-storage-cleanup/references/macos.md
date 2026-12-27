@@ -61,11 +61,20 @@ Record script/manifest identity, the actual privileged child's UID, start/comple
 - Within Git, check ignore status and `git ls-files -- <candidate>`; preserve tracked material. Require real project/build markers and reconstruction inputs. Keep pinned package/Pod lockfiles and workspace files. Save Python environment/package metadata before removing an idle environment when useful.
 - Preserve active checkout dependencies and linked/custom package data. An inactive disposable installation can be removed without deleting its checkout, branch, worktree registration, or uncommitted source. State that dependencies must be reinstalled before reuse.
 - When an obsolete worktree itself is selected, inspect tracked changes, untracked and ignored files, configuration and nested repositories before native Git removal. Preserve unique work privately and record its location. Do not mistake backing up settings for backing up all app state, and do not delete the worktree's branch/refs as an incidental cleanup step.
-- Inspect scratch directories and app-managed build caches, including old `Claude/simulator-builds/*/DerivedData`. Validate the DerivedData metadata and source workspace; exclude anything a current build/runner uses.
+- Match each DerivedData folder to its workspace, including custom paths passed with `-derivedDataPath`. If another session will resume the build, leave its compiler files together. Xcode can fail on a missing dependency scan and leave yesterday's app ready to launch.
+- For a retired build, check what the clean command covers. If it would touch another target, look for a separate disposable build directory. Keep archives, symbols and test evidence still in use. When testing recovery, check the build's exit status and verify the rebuilt product before trusting a screenshot.
 - Closed old `.xcresult` bundles under `DerivedData/*/Logs/Test` can be disposable logs. Validate bundle metadata and absence of active test/build writers; preserve current results and evidence still needed by an investigation.
 - Old `Library/Application Support/Caches/*-updater/pending` archives can be redundant downloads. Check package metadata, installed versions/age, and updater activity. Do not confuse them with installed applications or live profile databases.
 - Use native package-manager cache cleanup where possible. For Conda, `clean --tarballs --index-cache --dry-run --json` distinguishes cached archives from installed packages. The CLI's `--packages` mode does not detect every symlink-backed environment; never force-remove its entire package directory.
 - Preserve credentials, auth caches, active runtime distributions, container volumes, Docker disks, VM images, app databases, chat history, and offline content with unconfirmed disposability. A re-downloadable model cache differs from a custom trained model or active model installation.
+
+### Repeated files in Git worktrees
+
+Several branches can each check out the same gigabytes of old screenshots. If the owner allows a smaller checkout, keep the main copy and use `git sparse-checkout` in secondary worktrees. Deleting tracked files by hand would leave changes for the next commit.
+
+1. Check each worktree's actual branch. Match the files on disk to the index, `HEAD` and the retained copy. Keep branch-specific files, local edits, ignored and untracked files, and anything a build, test or live link needs.
+2. Save existing sparse rules. Preview the proposed rules against every tracked path with `git sparse-checkout check-rules`. It lists **included** paths. Apply only if the missing paths exactly match the approved copies.
+3. Verify the branch, staged contents and remaining files stayed intact. Record how to restore the prior rules. Use `git sparse-checkout disable` only for a formerly full checkout whose rules haven't changed since.
 
 ## Android, iOS, and downloaded builds
 
@@ -85,7 +94,7 @@ xcrun simctl list runtimes --json
 - Before removing an Apple runtime, run `xcrun simctl runtime delete <id> --dry-run` and check the exact target. Immediately recheck `xcrun simctl list devices --json` across **all** platforms and look for simulator builds, tests and recordings. If any device is outside `Shutdown`, a job is active or a check is incomplete, defer the runtime. CoreSimulator can shut down an unrelated device when it reloads its runtimes. Once clear, remove only the approved ID with `xcrun simctl runtime delete <id>` and verify the remaining devices and runtimes.
 - Simulator runtime downloads live in `/System/Library/AssetsV2/com_apple_MobileAsset_iOSSimulatorRuntime/*.asset` and carry the `restricted` (SIP) flag. One that `xcrun simctl runtime list` doesn't show, such as an old runtime left after `simctl runtime delete` or one only mounted from there, can't be removed by `simctl runtime delete` (with or without `--unusable` or `--outdated`), and an administrator batch can't remove it either. Point the user to Xcode Settings › Components if it is listed there, or leave it and report it; never disable SIP. Its dyld cache in `/Library/Developer/CoreSimulator/Caches/dyld/<host build>/` belongs with it.
 - Current booted devices and their runtimes remain. Dormant devices can still hold unique app state. Avoid broad simulator wipes and deleting physical device support required by the paired phone.
-- For APK/IPA/AAB/APKS/XAPK/installers, combine dates, version metadata, current task/release use, and duplicates. A matching byte hash with a retained artifact is strong duplicate evidence. Keep the latest required reviewer/distribution formats; different formats or device splits are not automatically equivalent.
+- Separate disposable test builds from signed distributions, including betas that never shipped. Check inside staging folders for the only copy. Match each APK, AAB, IPA or device split by SHA-256 against the copy that stays. For an archive, compare every file and verify the app signature and symbol UUIDs. A commit, a successful upload or the ability to install a beta won’t recover the exact signed files.
 
 ## Git temporary pack recurrence
 
